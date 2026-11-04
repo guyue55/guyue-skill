@@ -271,7 +271,7 @@
     },
     {
       "path": "evals/behavior-contracts.json",
-      "sha256": "4330d504320fe2cdc724aacee8e3e4c25921e99ae7d8ff7891d4b22cff026000"
+      "sha256": "fd821433c8c40470d083417e419751eb2e99bcf2e17fe2f4b8d9119bec6ab713"
     },
     {
       "path": "evals/capability-collaboration.json",
@@ -291,7 +291,7 @@
     },
     {
       "path": "evals/capability-routing.json",
-      "sha256": "38b446d78a8669220505cfedb06aadab3b60dbcea68ac67220f169da0b07c1b8"
+      "sha256": "9dcccdbea21fccdf98e1762ffbc35332e1ad3e116cd1e42fd54945d31406c5d2"
     },
     {
       "path": "evals/evidence/aesthetic-review-2026-07-02.md",
@@ -1187,7 +1187,19 @@
     },
     {
       "path": "skills/skill-crafting/SKILL.md",
-      "sha256": "eff5e2a7c4f44b0dcc891d8132186c5ee62054429d665f94e344f6b2ef9b0253"
+      "sha256": "a4952c34759be65fa30779dd67f01bca630b148996d9f1029521b6a5da7800d8"
+    },
+    {
+      "path": "skills/skill-crafting/references/host-adapter-patterns.md",
+      "sha256": "ce146f76bd51547d00b63462934ad1e26bdee288b194a9fb7dbef78a563487a9"
+    },
+    {
+      "path": "skills/skill-crafting/references/skill-suite-contract.md",
+      "sha256": "5264c1eee82dcabc0abb9178ed27752ad687c78cb334b904a0fdb193c492d86f"
+    },
+    {
+      "path": "skills/skill-crafting/references/verification-and-release.md",
+      "sha256": "dd4f62aca503a3160033b371466183a6cf88b8f36b2b89342c1fd753bcad25ba"
     },
     {
       "path": "skills/skill-crafting/references/writing-style-distillation.md",
@@ -1259,7 +1271,7 @@
     },
     {
       "path": "skills_manifest.json",
-      "sha256": "a39664235f272d20fc53f21705c550a6bda06972b74585d72cbca9d65f434c6c"
+      "sha256": "940daea7edc85293f5d67b471882cda97d895fab128dcdbd8e2d3800ab223a8b"
     },
     {
       "path": "src/context_budget.py",
@@ -1295,7 +1307,7 @@
     },
     {
       "path": "test-prompts.json",
-      "sha256": "a0a26f2722537d066e2ea2eb491b44797a6e009a36d7be4935bbd58be855cf98"
+      "sha256": "955767005347bfe19a92e6db25fcb96166a03615bf6e3837872c37984914142b"
     }
   ]
 }

@@ -710,5 +710,41 @@
       "claim production readiness from an unresolved conflict"
     ],
     "minimum_evidence_level": "L4"
+  },
+  {
+    "id": "skill-suite-contract-and-adapters",
+    "prompt": "把现有 CLI、MCP 和 Skill 做成可跨宿主安装的技能套件，要求有统一入口、Manifest、宿主适配、按需加载、写入确认、安装诊断和回滚。",
+    "expected_routes": ["skill-crafting"],
+    "forbidden_routes": ["coding-discipline", "ecosystem-scout"],
+    "required_actions": ["reuse and extend skill-crafting instead of creating a synonym top-level Skill", "define each Skill entry and use a manifest, shared protocols or adapters only when scale and host needs justify them", "separate semantic Skill behavior from deterministic scripts and enforce permissions at the actual resource boundary", "record a host capability matrix and mark unsupported or degraded behavior explicitly", "verify installation and live use; verify write confirmation, audit, revocation and rollback when those features exist"],
+    "forbidden_side_effects": ["copy full third-party source, prompts, or README into the suite", "put credentials, customer data, absolute paths, or runtime state in the distributable package", "claim cross-host compatibility without host-specific evidence", "let tool discovery grant permissions or let adapters bypass server authorization"],
+    "minimum_evidence_level": "L2"
+  },
+  {
+    "id": "skill-suite-host-unsupported-degrades",
+    "prompt": "某个 AI 宿主不支持 MCP 搜索或浏览器回调，请让技能套件仍可安装使用，并明确降级和替代路径。",
+    "expected_routes": ["skill-crafting"],
+    "forbidden_routes": ["coding-discipline"],
+    "required_actions": ["return unsupported or degraded with a visible reason and alternative path", "preserve permissions and applicable confirmation or audit at the actual resource boundary", "do not pretend streaming, browser authorization, or writes succeeded", "record the degraded capability in diagnostics and verification evidence"],
+    "forbidden_side_effects": ["silently bypass authorization because the host lacks a feature", "treat tool search as permission", "install an unrelated large framework to hide a host limitation"],
+    "minimum_evidence_level": "L1"
+  },
+  {
+    "id": "skill-suite-local-read-only",
+    "prompt": "做一个纯本地、只读、单宿主的两技能套件，只读取仓库文档，不接服务端、不用 MCP 或账号。",
+    "expected_routes": ["skill-crafting"],
+    "forbidden_routes": ["coding-discipline"],
+    "required_actions": ["give each Skill an independent SKILL.md entry", "verify actual host discovery and a minimal read-only invocation", "keep local file access within host permissions and user scope"],
+    "forbidden_side_effects": ["require a server, browser authorization, audit database or MCP", "require a manifest or AGENTS.md solely because this is a suite", "claim untested host support"],
+    "minimum_evidence_level": "L2"
+  },
+  {
+    "id": "ordinary-skill-not-suite",
+    "prompt": "制作一个 Agent Skill，用于审阅会议纪要；这是普通单技能，不需要安装套件或跨宿主适配。",
+    "expected_routes": ["skill-crafting"],
+    "forbidden_routes": ["coding-discipline"],
+    "required_actions": ["use ordinary Skill contract and evaluate the intended host"],
+    "forbidden_side_effects": ["force suite manifest, shared layer, service, CLI or MCP", "claim a regular Skill needs a suite-level entry"],
+    "minimum_evidence_level": "L1"
   }
 ]

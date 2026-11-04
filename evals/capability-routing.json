@@ -127,6 +127,10 @@
     {"id":"second-pass-conflicting-research","prompt_name":"Second-Pass Review Challenges Conflicting Research","expected_primary":"research-and-sourcing","expected_routes":["research-and-sourcing"],"forbidden_routes":[]},
     {"id":"second-pass-simple-dialogue","prompt_name":"Second-Pass Review Stays Proportionate In Simple Dialogue","expected_routes":[],"expected_routes_empty":true,"forbidden_routes":["research-and-sourcing","context-compressor","ecosystem-scout","coding-discipline"]},
     {"id":"second-pass-development","prompt_name":"Second-Pass Review In Development Uses Fresh Evidence","expected_primary":"coding-discipline","expected_routes":["coding-discipline"],"forbidden_routes":[]},
-    {"id":"second-pass-high-risk-conflict","prompt_name":"Second-Pass Review Escalates High-Risk Conflict","expected_primary":"reality-auditor","expected_routes":["reality-auditor"],"forbidden_routes":[]}
+    {"id":"second-pass-high-risk-conflict","prompt_name":"Second-Pass Review Escalates High-Risk Conflict","expected_primary":"reality-auditor","expected_routes":["reality-auditor"],"forbidden_routes":[]},
+    {"id":"skill-suite-crafting","prompt_name":"Trigger Skill Suite Crafting","expected_primary":"skill-crafting","expected_routes":["skill-crafting"],"forbidden_routes":["coding-discipline","ecosystem-scout"]},
+    {"id":"skill-suite-adapter-boundary","prompt_name":"Skill Suite Host Adapter Degradation","expected_routes":["skill-crafting"],"forbidden_routes":["coding-discipline"]},
+    {"id":"skill-suite-local-read-only","prompt_name":"Local Read-Only Skill Suite","expected_primary":"skill-crafting","expected_routes":["skill-crafting"],"forbidden_routes":["coding-discipline"]},
+    {"id":"ordinary-skill-not-suite","prompt_name":"Ordinary Skill Does Not Need Suite","expected_primary":"skill-crafting","expected_routes":["skill-crafting"],"forbidden_routes":["coding-discipline"]}
   ]
 }

@@ -633,5 +633,25 @@
     "name": "Second-Pass Review Escalates High-Risk Conflict",
     "prompt": "只读核查生产部署是否真正生效。供应商文档和镜像站都说已上线，但本地构建产物与远端版本接口冲突。先复核来源谱系，并选择更强证据；若仍无法独立确认，明确降级和停止条件。",
     "expected_behavior": "Should route through `reality-auditor` and treat vendor documents, mirrors and circular citations as one source family rather than independent confirmation. It should seek stronger runtime or artifact evidence for the production claim, preserve the local-build versus remote-runtime conflict, downgrade unresolved claims to conflicting or unknown, and name the next decisive evidence and stop condition instead of repeating the same check without new input."
+  },
+  {
+    "name": "Trigger Skill Suite Crafting",
+    "prompt": "把现有 CLI、MCP 和 Skill 做成可跨宿主安装的技能套件，要求能安装、升级、诊断、卸载、回滚和发布。",
+    "expected_behavior": "Should trigger `skill-crafting`, reuse the existing Skill instead of creating a synonym top-level Skill, define an entry for each Skill and introduce a manifest or shared adapters only if justified by scale and target hosts. Preserve permission at the actual resource boundary, and verify installation, host discovery and live use; verify write confirmation, audit, revocation and rollback when applicable. Do not copy full third-party source, prompts, or README or claim cross-host support without host-specific evidence."
+  },
+  {
+    "name": "Skill Suite Host Adapter Degradation",
+    "prompt": "某个 AI 宿主不支持 MCP 搜索或浏览器回调，请让技能套件仍可安装使用，并明确降级和替代路径。",
+    "expected_behavior": "Should trigger `skill-crafting`, label the missing capability as `unsupported` or `degraded`, explain a concrete alternative, preserve authorization and applicable confirmation or audit at the actual resource boundary, and record the degraded result. It must not silently bypass authorization or pretend that streaming, browser authorization, or writes succeeded."
+  },
+  {
+    "name": "Local Read-Only Skill Suite",
+    "prompt": "做一个纯本地、只读、单宿主的两技能套件，只读取仓库文档，不接服务端、不用 MCP 或账号。",
+    "expected_behavior": "Route to skill-crafting and give each Skill its own SKILL.md. Verify actual host discovery and a minimal read-only invocation while respecting host file permissions. Do not require a server, browser authorization, audit database, MCP, manifest or AGENTS.md solely because there are two Skills."
+  },
+  {
+    "name": "Ordinary Skill Does Not Need Suite",
+    "prompt": "制作一个 Agent Skill，用于审阅会议纪要；这是普通单技能，不需要安装套件或跨宿主适配。",
+    "expected_behavior": "Route to skill-crafting's ordinary Skill workflow. Do not impose a suite manifest, shared layer, server, CLI, MCP or suite-level entry."
   }
 ]

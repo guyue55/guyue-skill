@@ -1529,9 +1529,15 @@
                 "动态工作流",
                 "外部方法晋级",
                 "方法晋级与退役",
-                "古月能力升级"
+                "古月能力升级",
+                "技能套件",
+                "Agent 技能套件",
+                "跨宿主技能",
+                "Skill Suite",
+                "安装技能套件",
+                "发布技能套件"
             ],
-            "description": "Workflow for creating, upgrading, auditing, validating, promoting, rolling back, and retiring Agent Skills or learned methods, or packaging stable inputs, verifiers, stop conditions, and budgets as Skill, Custom subagent, Hook, Automation, or CI gate; not ordinary docs, task SOPs, or unverified self-improvement.",
+            "description": "Workflow for creating, upgrading, auditing, validating, promoting, rolling back, and retiring Agent Skills or installable cross-host skill suites, or packaging stable inputs, verifiers, stop conditions, and budgets as Skill, Custom subagent, Hook, Automation, or CI gate; not ordinary docs, task SOPs, one-off CLI/MCP work, or unverified self-improvement.",
             "root_exposure": "explicit",
             "evidence_profile": "E3-lineage",
             "activation_policy": "model-or-explicit",
