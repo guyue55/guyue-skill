@@ -191,6 +191,16 @@ def main() -> int:
         in find_project_fingerprint_matches(private_permission_identifier),
         "private project identifiers must be blocked from public release payloads",
     )
+    # 校验 sk- 秘钥检测与连字符英文词边界防误报
+    fake_sk_key = "sk-" + "proj-" + ("Ab12" * 6)
+    require(
+        "provider API key" in find_secret_matches(fake_sk_key),
+        "real-shaped provider API keys must still be detected",
+    )
+    require(
+        not find_secret_matches("modernize-risk-based-confirmation-stepup"),
+        "hyphenated identifiers containing 'risk-based' must not trigger sk- false positives",
+    )
 
     print("Security scanner regression tests passed.")
     return 0
