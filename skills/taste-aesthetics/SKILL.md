@@ -29,18 +29,19 @@ First classify the surface:
 - **VISUAL_DENSITY (1-10)**: If < 4, use `p-8` or `p-12`. If > 7, use `p-2`, `text-xs`, tight leading.
 
 ### 3. Absolute Bans (Anti-Slop)
-- 🚫 **Ban**: Warm beige + clay accents. AI-purple gradients (`from-purple-500 to-indigo-500`).
-- 🚫 **Ban**: Centered hero layouts spanning 100% width with massive generic H1s.
-- 🚫 **Ban**: "Inter" font default. Default to `sans` via `Geist` or `Satoshi` if available.
+- 🚫 **Ban**: Reflexive warm beige/cream + clay/terracotta accents without brief fit, and AI-purple gradients (`from-purple-500 to-indigo-500`).
+- 🚫 **Ban**: Generic `50/50` split hero + 3–4 bottom KPI strip template, or `100vh` marketing hero banners on dashboards/docs/tools/blogs that belong directly in live content.
+- 🚫 **Ban**: "Inter" font default or adding a 3rd monospace font solely for prices/timers/counts outside code/terminal UIs (use `tabular-nums` instead).
+- 🚫 **Ban**: `transition: all` / `transition-all`, idle bobbing loops, and ignoring `@media (prefers-reduced-motion: reduce)`.
 
 ### 4. Deterministic Anti-Slop Checks
 Before approving a UI, check these items explicitly:
 
-1. **Template tells**: no nested cards, rounded icon tiles above every heading, generic bento grids, fake glassmorphism, or purple-blue gradients unless the brand requires them.
-2. **Hierarchy**: page title, section title, body, labels, helper text, and data values must have distinct size/weight/spacing roles.
-3. **Contrast and a11y**: text/background contrast, focus states, hit areas, labels, and keyboard reachability must be visible.
-4. **Responsive proof**: mobile and desktop layouts must avoid text overlap, clipped buttons, horizontal overflow, and hero sections that hide all next content.
-5. **Motion purpose**: motion must explain state, guide attention, or support brand tone; decorative motion that slows a dashboard is a defect.
+1. **Template tells & decorative clutter**: no nested card-in-card cages, no `.eyebrow`/`.kicker` labels above headings, no non-interactive decorative capsule/square badges, no decorative `01`/`02`/Roman heading prefixes or fake `"LIVE"`/`"SCROLL"` cues, no button walls (prefer segmented controls/tabs/selects and at most 1 primary CTA per content section), and no unrequested glassmorphism/purple-blue gradients.
+2. **Typography & hierarchy**: max 2 font families and max 3 body font-size steps below the hero (4th allowed only for dense dashboards/tables), consistent sizing across body paragraphs and lists, zero `< 13px` (`0.8125rem`) text above the fold, and benefit-led headings without forced `<br><em>` splits.
+3. **Contrast and a11y**: WCAG AA `4.5:1` text/background contrast, clear focus states, hit areas, labels, and keyboard reachability must be visible.
+4. **Responsive & scrolled proof**: inspect both desktop (opening viewport AND scrolled below-the-fold state for clean header separation) and `390x844` mobile views to confirm single-line desktop nav and zero text overlap, clipped buttons, or horizontal overflow.
+5. **Motion purpose**: transitions stay brisk (`140ms–240ms`, ease-out on `transform`/`opacity`/`clip-path`), headlines stay legible at rest, and decorative motion that slows a dashboard is a defect.
 6. **Design-reference boundary**: `DESIGN.md`, Refero, Figma, screenshots, and competitor pages can inform tokens and layout logic, but cannot justify copying brand marks, proprietary illustrations, protected copy, or private screens.
 
 ### 5. Output Shape
