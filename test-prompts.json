@@ -653,5 +653,15 @@
     "name": "Ordinary Skill Does Not Need Suite",
     "prompt": "制作一个 Agent Skill，用于审阅会议纪要；这是普通单技能，不需要安装套件或跨宿主适配。",
     "expected_behavior": "Route to skill-crafting's ordinary Skill workflow. Do not impose a suite manifest, shared layer, server, CLI, MCP or suite-level entry."
+  },
+  {
+    "name": "Deep Research Parallel Verification",
+    "prompt": "深度调研 Model Context Protocol 2026 年最新规范演进与企业生产边界，给我最准的效果并二次确认。",
+    "expected_behavior": "Route to research-and-sourcing in deep-research mode. Decompose into non-overlapping sub-questions, run parallel research subagents with 8-12 step budgets when available, ban fabricated unverified URLs, run an independent verification pass, and preserve an Unresolved gaps section."
+  },
+  {
+    "name": "Deep Research Comparison Route",
+    "prompt": "调研并对比一下 uv 与 pixi 在多语言工作区中的最佳实践与当前版本差异。",
+    "expected_behavior": "Route to research-and-sourcing rather than software-advisor or coding-discipline. Compare primary sources with explicit version and date boundaries."
   }
 ]
