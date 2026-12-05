@@ -703,33 +703,55 @@ def resolve_routes(
             and str(dependency.get("name", "")).strip()
         ]
     )
+    local_by_name = {
+        str(item.get("name", "")).strip(): item
+        for item in (local_capabilities or [])
+        if isinstance(item, dict) and str(item.get("name", "")).strip()
+    }
+    has_local_probe = local_capabilities is not None
     external_candidates = []
     for decision in sorted(
         (item for item in external_decisions if item["reason"] == "matched"),
         key=lambda item: (-item["score"], item["name"]),
     )[:limit]:
         dependency = external_by_name[decision["name"]]
-        external_candidates.append(
-            {
-                **decision,
-                "state": "external_candidate",
-                "url": str(dependency.get("url", "")),
-                "ref": str(dependency.get("ref", "")),
-                "package_id": str(dependency.get("package_id", "")),
-                "relationship": str(dependency.get("relationship", "")),
-                "evidence_profile": str(dependency.get("evidence_profile", "")),
-                "requires": [
-                    "source_check",
-                    "installation_check",
-                    "security_check",
-                    "action_specific_authorization",
-                ],
-                "boundary": (
+        local_entry = local_by_name.get(decision["name"])
+        if local_entry and local_entry.get("path_available") is True:
+            install_status = "installed"
+        elif has_local_probe:
+            install_status = "missing"
+        else:
+            install_status = "unknown"
+        install_command = str(dependency.get("command", ""))
+        candidate_payload = {
+            **decision,
+            "state": "external_candidate",
+            "install_status": install_status,
+            "install_command": install_command,
+            "url": str(dependency.get("url", "")),
+            "ref": str(dependency.get("ref", "")),
+            "package_id": str(dependency.get("package_id", "")),
+            "relationship": str(dependency.get("relationship", "")),
+            "evidence_profile": str(dependency.get("evidence_profile", "")),
+            "requires": [
+                "source_check",
+                "installation_check",
+                "security_check",
+                "action_specific_authorization",
+            ],
+            "boundary": (
+                "External dependency is NOT installed locally. Stop and prompt the user "
+                "for install authorization or explicit built-in fallback; never pretend it is installed."
+                if install_status == "missing"
+                else (
                     "Candidate only; this result does not prove installation, "
                     "safety, authorization, or activation."
-                ),
-            }
-        )
+                )
+            ),
+        }
+        if install_status == "missing":
+            candidate_payload["missing_gate"] = "STOP_AND_PROMPT_INSTALL_OR_FALLBACK"
+        external_candidates.append(candidate_payload)
     contract = manifest.get("routing_contract", {})
     collaboration_version, collaboration_candidates = _resolve_collaborations(
         manifest,

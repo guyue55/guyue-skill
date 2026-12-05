@@ -24,7 +24,7 @@ description: Implement or upgrade frontend pages, UI/UX, interaction, accessibil
 ## 决策启发式 (Decision Heuristics)
 
 - **复杂时序才使用 GSAP**：滚动叙事、多元素编排或现有项目已经采用 GSAP 时，优先复用 `gsap.timeline()` / `ScrollTrigger`；简单过渡使用 CSS，后台和表单页默认不增加动效依赖。
-- **外部美学工作流按需参考**：只有当前环境已具备、项目技术栈兼容且任务确有需要时，才参考 `gsap-core` 或 `ui-ux-pro-max`；缺失时不为了补齐工具而打断交付。
+- **外部美学工作流按需参考（未安装禁止冒充）**：调用 `gsap-core`、`ui-ux-pro-max`、`taste-skill` 等外部依赖前，必须先核验本地是否已安装并实际读取其 `SKILL.md`；若本地缺失但任务确需该外部能力，**必须显式提示缺失技能与安装命令（`python3 scripts/install_optional_dependencies.py --install --only <name>`）并询问用户授权安装或确认仅用古月内置规范继续**，严禁静默假装已使用该外部技能。
 - **外部 Skill 先分层再使用**：`frontend-design` 和 `taste-skill` 适合破除模板味；Impeccable 适合做确定性 UI 检查；`awesome-design-md` 和 Refero Styles 适合做设计系统参考；`gsap-skills` 只在动画真实需要时使用；网页复刻类请求必须转 `ai-website-cloner` 并先过授权边界。
 - **长报告按信息量选择导航**：内容确实跨多个稳定章节时再使用目录和锚点联动；短报告保持线性阅读，避免为导航引入额外复杂度。
 - **数据比对先保证可读与可访问**：表格、差异高亮和摘要通常优先；只有交互能帮助判断时才加入雷达图、拖拽滑块等动态视图，并提供等价文本或表格。
