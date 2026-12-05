@@ -230,6 +230,45 @@ def main() -> int:
         finally:
             quality_runner.run_codex = original_run_codex
 
+        # 验证通用提示词包（prompt-pack）导出与隔离产物入账逻辑
+        pack_dir = artifact_dir / "prompt-pack"
+        ingest_dir = artifact_dir / "ingest"
+        ingest_art_dir = artifact_dir / "ingest-artifacts"
+        ingest_dir.mkdir(parents=True, exist_ok=True)
+        exported = quality_runner.export_prompt_pack([case], pack_dir, ingest_art_dir)
+        require(
+            exported["count"] == 1
+            and (pack_dir / "prompt-pack.json").is_file(),
+            "prompt-pack export must write a structured manifest",
+        )
+        (ingest_dir / f"{skill}.output.md").write_text(
+            "这是一份满足长度与边界要求的结构化产出，覆盖了所有给定前提与验证说明。" * 4,
+            encoding="utf-8",
+        )
+        (ingest_dir / f"{skill}.review.json").write_text(
+            json.dumps(
+                {
+                    "status": "pass",
+                    "criteria": [
+                        {"criterion": str(c), "status": "pass", "evidence": "verified"}
+                        for c in case["criteria"]
+                    ],
+                    "findings": [],
+                    "boundary": "isolated host review",
+                },
+                ensure_ascii=False,
+            ),
+            encoding="utf-8",
+        )
+        ingested = quality_runner.ingest_prompt_pack_case(
+            case, ingest_dir, ingest_art_dir, "host-isolated-subagent"
+        )
+        require(
+            ingested["status"] == "pass"
+            and ingested["skill_sha256"] == quality_runner.file_sha256(ROOT / skill_path),
+            "prompt-pack ingest must pass valid isolated outputs and bind current SKILL.md hash",
+        )
+
     print("Capability runner path regression tests passed.")
     return 0
 

@@ -279,7 +279,7 @@
     },
     {
       "path": "evals/capability-live-canaries.json",
-      "sha256": "d12225cf4335f776ce853c4a44f46fff3222398701bcd7bdad9fddb1c7026b7e"
+      "sha256": "22b4ac00fd231a3c1aaff9bc4e57bb8632e360381b38c27031f34c5297d12cbd"
     },
     {
       "path": "evals/capability-near-misses.json",
@@ -287,7 +287,7 @@
     },
     {
       "path": "evals/capability-output-quality.json",
-      "sha256": "2d93e1d350ece07283a00891cf60e51ba428291185a262a820efe3268133e1aa"
+      "sha256": "c8af082ddd7f59fc40a330ca9be20040d30801dcd70fe23b9c4cbb395da7eb5b"
     },
     {
       "path": "evals/capability-routing.json",
@@ -923,11 +923,11 @@
     },
     {
       "path": "scripts/run_capability_live_canaries.py",
-      "sha256": "5d7cc69663a5a2c9d2c3d0f6e8fc8f455de1b5b3d5a6c699d9aa4ae98c479b56"
+      "sha256": "675e6beec3c5ce7f7d30f2434426ef5865de94f0f2e807c486b4371c8152a95c"
     },
     {
       "path": "scripts/run_capability_output_quality.py",
-      "sha256": "9a2ca7187b67a442055a6832809a101e88349c50e5227d8e5191f64be55c32fa"
+      "sha256": "b896fa3f55f197a48224138c9d945a8953810b1477b722dc206eeaa69d48a2d9"
     },
     {
       "path": "scripts/run_eval.py",
@@ -955,7 +955,7 @@
     },
     {
       "path": "scripts/test_capability_runner_paths.py",
-      "sha256": "a131c64d69e160800e198b165892a00e74b1c54dd6e9ad96877fc43c5d1c14bd"
+      "sha256": "a534e4ff231bd496b6055b0d802d026d8d9702f4d9e0ceb266b2a98f7c68f1e5"
     },
     {
       "path": "scripts/test_claim_verification_guidance.py",
