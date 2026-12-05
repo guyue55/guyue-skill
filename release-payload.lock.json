@@ -894,6 +894,10 @@
       "sha256": "09286d4af41de9a20130ff28e7747526c4018ebd79c604bec93d1298b5b3ecb0"
     },
     {
+      "path": "scripts/eval_runner_adapters.py",
+      "sha256": "015fe5cbbd13807ea12a8bbae5951578fbe2775a8f619257d1762e88c0bce26a"
+    },
+    {
       "path": "scripts/explain_route.py",
       "sha256": "a338e458889041d3e9598325451edb665c37997609fee942663498780a5bef48"
     },
