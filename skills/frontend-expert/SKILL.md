@@ -102,6 +102,10 @@ export function initHeroAnimation() {
 ## Anti-Slop 强制纪律 (Aesthetic Anti-Slop)
 - **布局服从信息**：避免机械填满十二栅格；后台可采用稳定规则网格，品牌页可使用非对称构图，选择依据是内容层级、扫描效率与响应式表现。
 - **禁止框架依赖堆砌**：对于单页面或弱状态页面，不新增 Redux/Zustand 或庞大的全栈框架；优先使用浏览器原生能力和项目已有依赖，只有明确收益时才增加 Tailwind、GSAP 等工具。
-- **动效收敛与无障碍减动效**：常规交互过渡保持 `140ms–240ms` 与平滑 ease-out（如 `cubic-bezier(0.22, 1, 0.36, 1)`），**严禁使用 `transition: all` / `transition-all`**；仅对 `transform` / `opacity` / `clip-path` 做动画，静止首帧必须可见（不卡在 `opacity: 0`），并强制遵守 `@media (prefers-reduced-motion: reduce)`。
+- **动效收敛与无障碍减动效**：常规交互过渡保持 `140ms–240ms` 与平滑 ease-out（如 `cubic-bezier(0.22, 1, 0.36, 1)`），**严禁使用 `transition: all` / `transition-all`**；仅对 `transform` / `opacity` / `clip-path` 做动画，静止首帧必须可见（不卡在 `opacity: 0` 或 `visibility: hidden`）。平滑滚动（`scroll-behavior: smooth`）与位移动效必须放在 `@media (prefers-reduced-motion: no-preference)` 内，**禁止粗暴使用 `* { animation: none !important; transition: none !important; }`** 以免误伤焦点环等交互状态反馈。
+- **现代 CSS 与 WCAG 2.2 AA 布局防坑**：
+  - 固定/吸顶导航页面须为 `:target, [tabindex="-1"]` 设置响应式 `scroll-margin-top: calc(var(--header-height) + 20px)`，防止锚点跳转与键盘聚焦被顶栏遮挡；
+  - 容器查询（`@container`）默认使用 `container-type: inline-size` 而非 `size`，防止 200% 字体缩放时高度锁死截断多行文本；
+  - 交互控件（图标按钮、紧凑标签）保证至少 `24x24px` 触控/点击热区（必要时用 `padding` + 负 `margin` 补偿）。
 - **硬性无障碍约束**：图标按钮等无可见名称的控件必须提供可访问名称；所有交互控件必须具备键盘可达性和清晰的 focus 状态，不能机械地给已有可见名称的按钮重复添加 `aria-label`。
 - **多视口真实验收 (Visual Critique)**：有浏览器或截图工具时，启动本地服务加载完整字体与静态资源，**同时核查桌面端（首屏与滚动后下半屏）及移动端 `390x844` 渲染结果**，确认单行桌面导航、滚动后顶栏清晰分离、无文字遮挡/截断/横向溢出。
