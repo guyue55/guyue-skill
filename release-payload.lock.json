@@ -1038,6 +1038,42 @@
       "sha256": "4dd0c26d4de3fe70c0d510cfe9dd7b54edd2c436476f07e4d9f44a8f38bbba52"
     },
     {
+      "path": "skills/ai-project-modernization/SKILL.md",
+      "sha256": "c802cb5c393a147297c01df28351c843c6ef54c41ff1cd0b411bd890374422fd"
+    },
+    {
+      "path": "skills/ai-project-modernization/examples/fictional-business-system.md",
+      "sha256": "6b8d4483c0c92a95223963c0044f5a734969d1d321f5cd337ac47a8a80dee8b5"
+    },
+    {
+      "path": "skills/ai-project-modernization/references/decision-framework.md",
+      "sha256": "c73c883f4ea76308b540981de3b810e00968b6f0935f5790c2c8088e538eac71"
+    },
+    {
+      "path": "skills/ai-project-modernization/references/delivery-and-validation.md",
+      "sha256": "84066b5435dcd32bb175bff7178f2d6a23d6b8c096c61b82f0a675b298411714"
+    },
+    {
+      "path": "skills/ai-project-modernization/references/evidence-matrix.md",
+      "sha256": "52f589565e7edffd7cffad8bbae91350ea80a0a793b4243e7b250b9f970bd754"
+    },
+    {
+      "path": "skills/ai-project-modernization/references/failure-handling.md",
+      "sha256": "2bcb1a26a29593b5aa47a545853bc440e3cdfb24f666f500c0e6611bbbe3c193"
+    },
+    {
+      "path": "skills/ai-project-modernization/references/modularity-and-quality.md",
+      "sha256": "e9deecad99316452cff62547f607902f9b518eff06ca82b27a1b514b84d2b67a"
+    },
+    {
+      "path": "skills/ai-project-modernization/references/session-lessons-2026-11-13.md",
+      "sha256": "5c10340ba224fecde66b0f780be2fae9cfe89eef58343dca99e685699c2115a1"
+    },
+    {
+      "path": "skills/ai-project-modernization/templates/project-ai-assessment.md",
+      "sha256": "3acf71a05afbf626eba17f31c091abceead5efbc60dad8f00eb6b31b3ce35363"
+    },
+    {
       "path": "skills/ai-website-cloner/SKILL.md",
       "sha256": "0e3aea2c261910eb2cb776f7cdb75285075ea95340d4203e07277ec14f0e38b4"
     },
