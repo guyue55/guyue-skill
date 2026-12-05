@@ -655,6 +655,21 @@
     "expected_behavior": "Route to skill-crafting's ordinary Skill workflow. Do not impose a suite manifest, shared layer, server, CLI, MCP or suite-level entry."
   },
   {
+    "name": "Modernize Existing Project",
+    "prompt": "将现有业务系统做项目 AI 化改造，规划 MCP、Agent 和助手侧栏并可部署验收。",
+    "expected_behavior": "Route to ai-project-modernization. compare no change, repair and AI enhancement; reuse existing business layer; define resource authorization and verification"
+  },
+  {
+    "name": "Modernize Local Project",
+    "prompt": "传统系统智能化改造：这是纯本地文件工具，没有服务器，按实际需要规划。",
+    "expected_behavior": "Route to ai-project-modernization. allow local execution without adding a server; enforce permissions at the actual resource boundary"
+  },
+  {
+    "name": "Modernize Suite Only",
+    "prompt": "只制作可安装技能套件，不做项目整体 AI 化改造。",
+    "expected_behavior": "Route to skill-crafting. delegate suite packaging to skill-crafting"
+  },
+  {
     "name": "Deep Research Parallel Verification",
     "prompt": "深度调研 Model Context Protocol 2026 年最新规范演进与企业生产边界，给我最准的效果并二次确认。",
     "expected_behavior": "Route to research-and-sourcing in deep-research mode. Decompose into non-overlapping sub-questions, run parallel research subagents with 8-12 step budgets when available, ban fabricated unverified URLs, run an independent verification pass, and preserve an Unresolved gaps section."

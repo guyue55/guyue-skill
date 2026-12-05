@@ -1435,7 +1435,10 @@
                 "可回滚的小问题",
                 "切成两个组件",
                 "git 提交",
-                "提交 git"
+                "提交 git",
+                "开发加速",
+                "文案小修",
+                "按钮错别字"
             ],
             "description": "Risk-adaptive Full-stack implementation and commit discipline for frontend, backend, data, scripts, configuration, infrastructure, and documentation changes, including lightweight/standard/strict lanes, public test seams, vertical behavior tests, two-axis spec-and-quality review, best practices, necessary comments, high cohesion, low coupling, modularity, loop contracts for long-running agent workflows, backend-owned permission checks with frontend permission presentation, build/lint/test validation gates, Chinese conventional commits, dirty-worktree commit slicing, and reuse-first checks for functions, models, tables, parameters, API contracts, permissions, components, constants, dialogs, prompts, scripts, and shared logic; use frontend-expert only when UI work is involved, and use code-minimalism when the primary job is reducing overdesign.",
             "root_exposure": "explicit",
@@ -2171,6 +2174,30 @@
             "description": "Distill scattered client logs, meeting transcripts, or project directory docs into a 15-30s scannable, business-oriented follow-up record (progress/bottleneck/next steps) with strategic reflection plus-factors (FDE reuse value, ROI lessons, compliance warnings, resource coordination).",
             "root_exposure": "explicit",
             "evidence_profile": "E2-change",
+            "activation_policy": "model-or-explicit",
+            "live_canary_required": true
+        },
+        {
+            "name": "ai-project-modernization",
+            "path": "skills/ai-project-modernization/SKILL.md",
+            "routing_priority": 38,
+            "trigger_intent": [
+                "项目 AI 化改造",
+                "项目 AI 化",
+                "系统 AI 化",
+                "传统系统智能化改造",
+                "业务系统智能化改造",
+                "将传统系统改造为 AI 项目"
+            ],
+            "negative_intent": [
+                "只制作可安装技能套件",
+                "仅开发一个 MCP",
+                "只优化单个页面",
+                "不做项目整体 AI 化改造"
+            ],
+            "description": "按项目实情编排 AI 化评估、MCP/Agent/助手边界、最小交付与部署验收，不预设运行位置。",
+            "root_exposure": "explicit",
+            "evidence_profile": "E3-lineage",
             "activation_policy": "model-or-explicit",
             "live_canary_required": true
         }

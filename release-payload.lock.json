@@ -27,7 +27,7 @@
     },
     {
       "path": "SKILL.md",
-      "sha256": "2952be5479f6647a01a78a632b52f71dbbdf74e2fbe331507a970eaec830e2b9"
+      "sha256": "c93b8a0234eaa11c744b8bc1694df0f799829bab39cd426807ce73c37175bc07"
     },
     {
       "path": "assets/demo.gif",
@@ -271,7 +271,7 @@
     },
     {
       "path": "evals/behavior-contracts.json",
-      "sha256": "fd821433c8c40470d083417e419751eb2e99bcf2e17fe2f4b8d9119bec6ab713"
+      "sha256": "f99b1af574d6a1cc60b8efeab713eecfece9c096421d23860918d8fcf0d03216"
     },
     {
       "path": "evals/capability-collaboration.json",
@@ -283,7 +283,7 @@
     },
     {
       "path": "evals/capability-near-misses.json",
-      "sha256": "5dd1068f18be3ac485560dfac349c89e8d3bef42bc27811f287c085e91c63c85"
+      "sha256": "0ec889dd074ca093d0b8e2d0fbabec002006da4b0707c7ebbbeb48a42aad7405"
     },
     {
       "path": "evals/capability-output-quality.json",
@@ -291,7 +291,7 @@
     },
     {
       "path": "evals/capability-routing.json",
-      "sha256": "9dcccdbea21fccdf98e1762ffbc35332e1ad3e116cd1e42fd54945d31406c5d2"
+      "sha256": "724a7e117b218a564136174143eba4dcf7294fb8415c0c81712a8411f35dc84f"
     },
     {
       "path": "evals/evidence/aesthetic-review-2026-07-02.md",
@@ -939,7 +939,7 @@
     },
     {
       "path": "scripts/security_patterns.py",
-      "sha256": "3899e406849581c2b76a134cf4f497817d47c5af89e4f504f591df72f4fc0705"
+      "sha256": "f8f671916195eeaaf1475d72b9087d6fb35daddbbf5cf96a04e83f82862f10f2"
     },
     {
       "path": "scripts/security_scanner.py",
@@ -1007,7 +1007,7 @@
     },
     {
       "path": "scripts/test_security_scanners.py",
-      "sha256": "7972545c6ec71ca752043f2aaade91d2b37f529d3349f918cc8390795453ad69"
+      "sha256": "124e53cdccd6f9a3b272669b86e516810a5d11eede0daf26043eeebd2ae6254a"
     },
     {
       "path": "scripts/test_single_entrypoint_contract.py",
@@ -1051,11 +1051,11 @@
     },
     {
       "path": "skills/coding-discipline/SKILL.md",
-      "sha256": "73d6dd778f5f55192ae40a4e38953fa04b1dc158775948b27c5283f55f9c309d"
+      "sha256": "0367a2ca61462505f97c5749967ae23e8960f4ee48b26205bc1922708884e202"
     },
     {
       "path": "skills/cognitive-expansion/SKILL.md",
-      "sha256": "faf0957036724ffa84d3b8553bf147623530814c39191935690eed4dce9b78c8"
+      "sha256": "ca013360e717203803cc5d5f9c2f9af1cd13e8a80eaf6c5d01afae974e3549ff"
     },
     {
       "path": "skills/cognitive-expansion/agents/openai.yaml",
@@ -1103,7 +1103,7 @@
     },
     {
       "path": "skills/frontend-expert/SKILL.md",
-      "sha256": "42ec190bc7aa369fdbac7ea3dfac3bef71e527fed17768ebfa4fe18ee4fb36d6"
+      "sha256": "6a8e01eda760fdb506cd245553bf03af48aaf2abb878e061776e6a733560b851"
     },
     {
       "path": "skills/human-voice/SKILL.md",
@@ -1179,7 +1179,11 @@
     },
     {
       "path": "skills/research-and-sourcing/SKILL.md",
-      "sha256": "a07f508f0cbfee09d358993a050a16d399426b42d263d445bee64e8c3ac26140"
+      "sha256": "41f3889783da4846504c490c1ec0837544c1965a793f83d2de0e5d39a37403fd"
+    },
+    {
+      "path": "skills/research-and-sourcing/references/deep-research-protocol.md",
+      "sha256": "fe3611dea96f53b75f5fd5090fd2dbacf578dc4790d0897b956273c6c5a1b80a"
     },
     {
       "path": "skills/security-gate/SKILL.md",
@@ -1227,7 +1231,7 @@
     },
     {
       "path": "skills/taste-aesthetics/SKILL.md",
-      "sha256": "c75a16b530c21460032b88550221360495d6a30259c32ad3dede4e16b49ec586"
+      "sha256": "a55553cb3d50464fe74fa2003a4c04584737cf614adca1b7047aed0460b0f622"
     },
     {
       "path": "skills/video-creation-sop/SKILL.md",
@@ -1271,7 +1275,7 @@
     },
     {
       "path": "skills_manifest.json",
-      "sha256": "940daea7edc85293f5d67b471882cda97d895fab128dcdbd8e2d3800ab223a8b"
+      "sha256": "f90b67633577d2757f633dbce015b4a68a4335c781fffcc69d5cb2ff3a8679cf"
     },
     {
       "path": "src/context_budget.py",
@@ -1307,7 +1311,7 @@
     },
     {
       "path": "test-prompts.json",
-      "sha256": "955767005347bfe19a92e6db25fcb96166a03615bf6e3837872c37984914142b"
+      "sha256": "c4ffb4fc36965dc08f20a9a7ad85cd1f8eb435c9bfd8032926ba1c4c3a303ce2"
     }
   ]
 }
