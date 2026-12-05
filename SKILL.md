@@ -103,8 +103,8 @@ When the candidate comes from an external project, popular concept, or previous 
 3. **安全边界优先于便利路由**：第三方技能、未知仓库、安装、下载、执行脚本、外部写入先过 `security-gate` 或 `ecosystem-scout`，不得为了省事直接执行。
 4. **方向防火墙早于下游实施**：高影响方向先由 `system-design` 形成可证伪的方向状态；价值未清先 `product-sense`，边界未清先 `requirement-analysis`。只有状态达到绑定具体版本的 `DIRECTION_APPROVED_FOR_IMPLEMENTATION`，才进入 `coding-discipline`；任何实质改形都退回方向门。
 5. **复用扫描早于新增实现**：写代码、设计模型、建表、拆组件、补 UI 或新增脚本前，先查当前仓库是否已有同语义入口；第二次出现的函数、模型、表格、配置、常量、全局参数、接口契约、数据转换、权限判断、组件、弹窗、提示和格式化逻辑应进入统一抽象，再由调用方复用。
-6. **全栈开发守则早于提交**：任何前端、后端、数据、脚本、配置、基础设施或文档实现都默认进入 `coding-discipline`；涉及架构或契约先过 `system-design`，只有涉及前端和 UI 时才叠加 `frontend-expert`，并按可用情况参考 `gsap-core` 与 `ui-ux-pro-max`。提交前必须说明已运行的 `build`、`lint`、测试、安全扫描和缓存检查；无法运行的验证必须写明原因和残余风险。
-7. **循环工程先预算后编排**：当用户要求把反复提示、周常审查、长任务、并行子 Agent 或动态工作流固化下来时，先进入 `context-compressor` 做上下文和成本预算；若是成功工作流沉淀，进入 `sop-maker`；若要包装成 Skill、Custom subagent、Hook、Automation 或 CI gate，进入 `skill-crafting`；涉及实现则叠加 `coding-discipline`/`system-design`；最终由 `reality-auditor` 做独立验证。
+6. **全栈开发守则早于提交**：任何前端、后端、数据、脚本、配置、基础设施或文档实现都默认进入 `coding-discipline`；高影响架构或契约变更先过方向门，复用仍有效的既有证明与批准。Web/UI 涉及布局、交互、可访问性或行为判断时按需叠加 `frontend-expert`，文字小修不强制加载；其它参考与验证均按任务风险选用，说明未运行项及残余风险。
+7. **循环工程先预算后编排**：长任务与并行开发执行 `coding-discipline` 的交付收敛门：按可用行为与关键未知量判断进度，停滞必须换路，不靠重规划或增派续命。固化循环先由 `context-compressor` 定预算；成功流程进 `sop-maker`，包装 Skill、Hook、Automation 或 CI gate 进 `skill-crafting`；实现按需叠加 `system-design`，产出后再由 `reality-auditor` 独立验证，不为仪式串联全套技能。
 
 ### 相邻技能选择表
 
@@ -142,6 +142,8 @@ When the candidate comes from an external project, popular concept, or previous 
 | 整理零散多天日报/记录、生成工程周报与红绿灯项目脉搏看板、增量补充 | `work-pulse-distiller` | 不是普通文档撰写，也不是单一排障；专门用于研发与业务周报萃取与管理层红绿灯看板 |
 | 制作可分享的对外演示 PPT、方案文档与飞书发布包 | `project-share-pack` | 不是单一 README 或 PRD，而是包含可交互演示与独立方案的对外分享包 |
 | 将零散客户沟通、会议纪要或项目目录材料提炼为 15-30 秒极速扫读、去技术堆砌、含项目视角（当前进度/卡点/下一步）与反思加分项（价值/教训/收获/警示）的跟进记录或客户汇报 | `follow-up-report` | 不是个人周报（用 `work-pulse-distiller`），也不是操作 SOP；聚焦业务与商务边界、痛点收敛、FDE 复用价值/ROI 止损思考与三元下一步闭环 |
+
+将已有系统整体 AI 化、统筹 MCP/Agent/助手并形成可部署验收方案时，进入 [ai-project-modernization](skills/ai-project-modernization/SKILL.md)；运行位置按项目决定。只制作技能套件仍进入 skill-crafting。
 
 ### 合并与升级纪律
 
