@@ -51,6 +51,11 @@ description: Use before reading, installing, or executing a clearly identified t
 
 若发现“后端未守门，前端只隐藏”的模式，即使本地启发式扫描没有报红，也必须升级为 Red 或至少 Yellow 并暂停，等待用户确认风险处置。
 
+### 4. 可选外部增强与 Fail-Closed 门禁（`skillspector`）
+
+- 内置 `scripts/run_security_scan.py` 仅提供本地关键字/模式启发式预检，不包含 AST 行为流分析或 OSV.dev 实时 CVE 查询。
+- 当任务涉及高风险第三方 Skill/仓库的完整供应链审计并需要 AST 分析、OSV.dev 漏洞比对或 SARIF 报告时，先核验本地是否已安装 `skillspector`（`NVIDIA/SkillSpector`）；**未安装时严禁假装已完成完整供应链审计**，须如实报告启发式预检边界，并可提示可选安装命令 `python3 scripts/install_optional_dependencies.py --install --only skillspector` 由用户决定是否授权。
+
 ## 强制纪律 (Trace Discipline)
 首次接管时输出一次：
 `[Trace: Guyue/SecurityGate] 对明确目标执行本地启发式预检；不把未命中等同完整安全`

@@ -22,8 +22,11 @@ description: Implement or upgrade frontend pages, UI/UX, React/Vue components, d
 - **场景先于风格 (Product-Type First)**：先判断页面是品牌官网、营销落地页、SaaS 后台、内部工具、数据报告、作品集还是活动页。后台与工具直接打开工作区，优先信息密度、可扫读、稳定导航与操作效率；品牌/营销页才允许更强的首屏视觉张力。
 - **拥抱林迪与克制选型 (Lindy Web & Stack Alignment)**：优先沿用仓库已有框架与样式方案；无既有栈的简单页面优先 Vanilla CSS/JS 或轻量 Tailwind。拒绝未验证需求时引入重型微前端或复杂状态库。
 - **设计参考摄入 (Design Reference Intake)**：当用户提供 `DESIGN.md`、Refero、Figma、截图或竞品页面时，只学习颜色 token、字体层级、间距节奏、组件关系、信息架构与动效原则；**不得复刻第三方品牌识别**、商标、专属插画、受版权保护文案或登录后私有内容。
-- **外部美学工作流按需参考**：调用 `gsap-core`、`ui-ux-pro-max`、`taste-skill` 等外部依赖前，必须先核验本地是否已安装并实际读取其 `SKILL.md`；若本地缺失但任务确需该外部能力，必须显式提示缺失技能与安装命令（`python3 scripts/install_optional_dependencies.py --install --only <name>`）并询问用户授权安装或确认仅用古月内置规范继续，严禁静默假装已使用该外部技能。
-- **外部 Skill 先分层再使用**：`frontend-design` 和 `taste-skill` 适合破除模板味；`Impeccable` 适合做确定性 UI 检查；`awesome-design-md` 和 `Refero Styles` 适合做设计系统参考；`gsap-skills` 只在动画真实需要时使用；网页复刻类请求必须转 `ai-website-cloner` 并先过授权边界。
+- **外部能力分层与 Fail-Closed 门禁**：
+  - **已内化能力（内置即用，勿重复堆砌）**：`taste-skill` 的防 AI 味与拨盘约束已由 `taste-aesthetics` 吸收；`frontend-design` 的排版/Hero/配图规范已吸收至 `references/layout-typography-imagery.md`；`Impeccable` 的确定性检查已由 `scripts/ui_audit.py` 与 `taste-aesthetics` 覆盖；`awesome-design-md` 与 `Refero Styles` 仅作用户主动提供设计参考时的边界参考，非可安装运行时依赖；网页复刻类请求必须转 `ai-website-cloner` 并先过授权边界。
+  - **可选外部增量依赖（外部美学工作流按需参考）**：仅当内置规范确实不足时，才考虑以下 2 个有独立工具增量的外部技能——**调用前必须先核验本地是否已安装并实际读取其 `SKILL.md`/脚本**；若本地缺失，**必须显式提示缺失技能与安装命令（`python3 scripts/install_optional_dependencies.py --install --only <name>`）并询问用户授权安装或改用内置降级**，严禁静默假装已使用：
+    - `ui-ux-pro-max`：仅当需要按行业/技术栈从零检索成套配色、字体配对与落地页结构矩阵时，核验本地安装后调用其 `scripts/search.py`（未装则降级使用 `references/design-tokens-and-states.md`）。
+    - `gsap-core`：仅当项目已选用 GSAP 且需要复杂 Timeline/ScrollTrigger 编排时，核验本地安装后读取其官方 API 参考（未装则仅输出最小安全骨架或用 CSS 过渡替代）。
 
 ## 决策启发式 (Decision Heuristics)
 

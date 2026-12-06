@@ -50,7 +50,7 @@ description: Use when a product idea, feature, business rule, or long-running go
 
 - 当用户提出“我想做个新功能/页面/模块”或“给当前项目做一个……”，但只给了粗略描述时。
 - 当用户要求评估一个现有的“功能设计”或“PRD”时。
-- 当在 `superpowers` 工作流的“计划 (Plan)”阶段之前，发现原始输入存在严重的不确定性时。
+- 当用户显式采用已安装的外部 `superpowers` 工作流的“计划 (Plan)”阶段之前，发现原始输入存在严重的不确定性时（若本地未安装 `superpowers`，直接衔接古月内置 `system-design` / `coding-discipline`，不假装外部工作流存在）。
 - *触发词示例*：“帮我梳理下需求”、“你看看这个功能要怎么做”、“评估一下这个想法”、“需求分析”。
 
 ## Step-by-Step Execution (标准执行工作流)
@@ -87,7 +87,7 @@ description: Use when a product idea, feature, business rule, or long-running go
    - **ROI 优先级**: [P0/P1/P2]
    - **术语解释 (Terms)**: [必要术语第一次出现时用一句话解释业务含义]
    ```
-   - 将这份契约作为后续 `writing-plans` 或执行阶段的绝对准则。
+   - 将这份契约作为后续内置设计/实现（`system-design` / `coding-discipline` / `Long Goal Forge`）或已核验安装的外部 `writing-plans` 阶段的绝对准则。
 
 ### 参考驱动产品工程模式
 
