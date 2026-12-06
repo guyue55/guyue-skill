@@ -23,7 +23,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "cb6367c36fce0fbb31bf43871ed61e175e500764052667de40d98d80d6b475bc"
+      "sha256": "47301fc95989ce71f48be685b7fc5d9792442195c9d5fb8a35f4dbb356094d53"
     },
     {
       "path": "SKILL.md",
@@ -231,7 +231,7 @@
     },
     {
       "path": "docs/release-checklist.md",
-      "sha256": "939428d4bba8648f381ca81439ed25cd8d27df887bd753084fa3246d8dd4fa1f"
+      "sha256": "dfadea04455787fbfd0806e794247548d89601adb865277899a00eada5c0bd63"
     },
     {
       "path": "docs/release-v1.6.0.md",
@@ -271,7 +271,7 @@
     },
     {
       "path": "evals/behavior-contracts.json",
-      "sha256": "0a07248028e7185c54bd255cc74f7e6818d9593905f4af538864f27a0882e812"
+      "sha256": "8baa4bfd2e1e456e97dfaf2928abee061cc39b44c82da3f8a0b8e2dd1a478aa1"
     },
     {
       "path": "evals/capability-collaboration.json",
@@ -291,7 +291,7 @@
     },
     {
       "path": "evals/capability-routing.json",
-      "sha256": "2926ee03d4dcf0722f73538cf850d4fa110017bc63257e544e066e8f6088915c"
+      "sha256": "7311199a478854b15f351fd9d7b43b438dcaef854e8801d46bd1a9746d5a2127"
     },
     {
       "path": "evals/evidence/aesthetic-review-2026-07-02.md",
@@ -1103,11 +1103,11 @@
     },
     {
       "path": "skills/code-minimalism/SKILL.md",
-      "sha256": "c12da2dfa3f177ac78e4f8ca3fc740b8563ba0a965dd0967a71ceb9b5d66c058"
+      "sha256": "e011ea12adca1d20f6083fe7a2f488aac3215b1ac2f0e06100336c4fbb0c82a6"
     },
     {
       "path": "skills/coding-discipline/SKILL.md",
-      "sha256": "0367a2ca61462505f97c5749967ae23e8960f4ee48b26205bc1922708884e202"
+      "sha256": "c74145e23c5c37451c410968d978356e1b994756d210ad1139d294a80368f181"
     },
     {
       "path": "skills/cognitive-expansion/SKILL.md",
@@ -1135,7 +1135,7 @@
     },
     {
       "path": "skills/context-compressor/SKILL.md",
-      "sha256": "537fb46eefde3f2bba229cbf19ea1350706b8327d0e1172cdefe71f82f115065"
+      "sha256": "ff6a9bfc43b136ce24985b75138e14fe59c13d88884887bdc97965589d71fb99"
     },
     {
       "path": "skills/debugging-mindset/SKILL.md",
@@ -1147,7 +1147,7 @@
     },
     {
       "path": "skills/ecosystem-scout/SKILL.md",
-      "sha256": "6725498da0c4b89b11cf2bbcaf3522289c76da43f1792292016b16eefec20718"
+      "sha256": "9d6ebcd5a7e01da39932e31d76ea47a8b0fba6730b55c994f13fe9e526381210"
     },
     {
       "path": "skills/follow-up-report/SKILL.md",
@@ -1159,7 +1159,7 @@
     },
     {
       "path": "skills/frontend-expert/SKILL.md",
-      "sha256": "eb7e473c9665e371af0bfd5507a3c76c5f65291598b20289e6f38264b4c2348a"
+      "sha256": "1ee6c18c492d7dd9198e9612f0351457db4aaf8667dc00a35215f3e5dc00fa8d"
     },
     {
       "path": "skills/frontend-expert/references/design-tokens-and-states.md",
@@ -1235,7 +1235,7 @@
     },
     {
       "path": "skills/requirement-analysis/SKILL.md",
-      "sha256": "85599687e66c682e128220abe8b60910869e84a859a82e017f7f54570045b18f"
+      "sha256": "67bfe7dba56b16d504b05a21ea7953547ef9a7e5b9a5bfe842e88b520a34d5f4"
     },
     {
       "path": "skills/requirement-analysis/references/reference-driven-product-contract.example.json",
@@ -1255,7 +1255,7 @@
     },
     {
       "path": "skills/security-gate/SKILL.md",
-      "sha256": "5885ab2ce9d7aba9cacbbc7b100d19b7bccb4f72e20883f11c0340c1595fe5c2"
+      "sha256": "cb78341d8749180c341855c36d2b74a1ff6d1b256b6347ccdf8880a1209e75e2"
     },
     {
       "path": "skills/skill-crafting/SKILL.md",
@@ -1347,7 +1347,7 @@
     },
     {
       "path": "skills_manifest.json",
-      "sha256": "7bb7eb64b3adc41412568890380f62be9dab89b08f4ee06a2db68e839249632d"
+      "sha256": "2235a3dbf50a936fc56717a3488552e8802254ca938cb35a82f14009550631e5"
     },
     {
       "path": "src/context_budget.py",
@@ -1383,7 +1383,7 @@
     },
     {
       "path": "test-prompts.json",
-      "sha256": "0111db9f64c2cfb755e57503e3e00efb0d40e4724281e82bc4c3bbd60c854b51"
+      "sha256": "9c40182c93e59c120b4a19cfd9db02b5d59fbbdaf9f3e49a1e1bf523a3064710"
     }
   ]
 }
