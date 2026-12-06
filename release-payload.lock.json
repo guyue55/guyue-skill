@@ -23,7 +23,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "f1942784e9b5c8eb538cca2311c42742fb8811980ce9d32fb8b05a43058aa456"
+      "sha256": "6ddf7f56f53e53732c33872fc90353c2a5d64b5bfa6606de82bcf6cabbf65e22"
     },
     {
       "path": "SKILL.md",
@@ -231,7 +231,7 @@
     },
     {
       "path": "docs/release-checklist.md",
-      "sha256": "22aac79450356a8eaa6b71c35b903cd0e837c5c6c32dcef18d491746e2a3ed0a"
+      "sha256": "51d6ff1f91f5c6e76f2a93534c6de746086646c254dd63e95dfe89964936660b"
     },
     {
       "path": "docs/release-v1.6.0.md",
