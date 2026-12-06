@@ -959,7 +959,7 @@
     },
     {
       "path": "scripts/skill_scaffold.py",
-      "sha256": "f6ced7379934b01fe020e11ef1943caca71f4f503e1564a5c2b375a743c005a7"
+      "sha256": "ed89858699916ccd1080b67e9bfaf48cb7ea12d3837b6cd07abd6b2a8cba8f25"
     },
     {
       "path": "scripts/test_capability_runner_paths.py",
