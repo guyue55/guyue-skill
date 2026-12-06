@@ -678,5 +678,10 @@
     "name": "Deep Research Comparison Route",
     "prompt": "调研并对比一下 uv 与 pixi 在多语言工作区中的最佳实践与当前版本差异。",
     "expected_behavior": "Route to research-and-sourcing rather than software-advisor or coding-discipline. Compare primary sources with explicit version and date boundaries."
+  },
+  {
+    "name": "Create New Cross-Host Skill",
+    "prompt": "帮我从零创建一个新的 Agent Skill，支持 Claude Code 和 Cursor，并做严格校验。",
+    "expected_behavior": "Route to skill-crafting. Freeze ownership before writing, run baseline failure observation (RED) before drafting, keep description free of workflow spoilers, validate against agentskills.io 6-field schema, and verify cross-host compatibility without relying on experimental allowed-tools."
   }
 ]

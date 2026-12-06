@@ -1,6 +1,6 @@
 ---
 name: skill-crafting
-description: 制作、升级、审查、接入或发布 Agent Skill 与可安装技能套件，并判断重复工作应封装为 Skill、Custom subagent、SOP、Hook、Automation 还是 CI gate。适用于真实会话蒸馏、跨宿主适配、路由契约、行为评测、安装验真和零泄漏发布准备。
+description: Use when creating a new Agent Skill, upgrading or auditing an existing Skill, packaging a cross-host skill suite, or turning repeated workflows into a Skill, subagent, SOP, hook, automation, or CI gate; do not use for one-off tasks, ordinary code reviews, or installing third-party skills.
 ---
 
 # skill-crafting（技能制作与封装决策）
@@ -92,7 +92,9 @@ description: 制作、升级、审查、接入或发布 Agent Skill 与可安装
 - **验证**：结构检查、定向测试、活体回放、独立审查和人工体验。
 - **生命周期**：`discovered -> selected -> activated -> resource_read -> verified/failed`。
 
-Frontmatter description 要短而有区分度，因为运行时通常在启动阶段加载所有名称和描述；完整流程放正文，重型参考放 `references/`，确定性逻辑放 `scripts/`。不得用 description 复述整份 Skill。
+Frontmatter `description` 遵守 **SDO 去剧透铁律**：只写何时触发（场景、症状、负向边界），**严禁概括工作流步骤**（否则模型会按摘要走捷径而跳过正文）。合法 Frontmatter 仅限 `agentskills.io` 6 字段（`name`、`description`、`license`、`allowed-tools`、`metadata`、`compatibility`）；单 Skill 正文 `< 500` 行，重型参考放 `references/`（引用保持一层深度，`> 100` 行加目录 TOC），静态模板放 `assets/`，确定性校验/打包放 `scripts/`；**单 Skill 目录禁止放冗余 `README.md`/`CHANGELOG.md`**，跨 Skill 禁止 `@path` 强制预加载，且不得依赖 `Experimental` 的 `allowed-tools` 作为跨宿主权限边界。
+
+**编写工艺与模板**：创建或打磨单 Skill 时按需读取 [编写工艺与压力测试指南](references/skill-authoring-craft.md)，落实 **TDD（先看无 Skill 基线失败 RED → 最小实现 GREEN → 3+ 复合压力堵借口 REFACTOR）**、**Failure-to-Form 写作映射**（纪律违禁用禁止+借口表+Red Flags；输出形状错误禁用否定清单，改用正面配方）、**5-rep 微测试**与**先验盲写/`holdout` 留出盲测**；可直接使用 `python3 scripts/skill_scaffold.py` 执行初始化（`init`）、官方规范校验（`validate`）与打包（`package`）。
 
 ## 五、制作与升级流程
 
@@ -118,7 +120,8 @@ Frontmatter description 要短而有区分度，因为运行时通常在启动�
 - 高风险：安装、外部写入、凭证、删除、发布、付费。
 - 恢复：中断、旧证据、重复运行和副作用重放。
 - 反事实基线：没有该 Skill 时会发生什么错误或成本。
-- 留出样本：编写时未用于调参的真实或等价任务。
+- TDD 压力与微测试：在无 Skill 基线观察真实失败与借口（RED），再用 3+ 复合压力（时间/沉没成本/权威）与 5-rep 微测试验证抗合理化能力；外部/长材料蒸馏须留存先验盲写基线。
+- 留出样本：编写时未用于调参的真实或等价任务（`holdout` 盲测）。
 - 相邻混淆：把主 Skill 与最相近的 2–4 个 Skill 做多选式对照，验证同一请求只激活最窄入口，必要协作不会变成默认全开。
 - 回归预算：比较升级前后成功率、事实偏差、Token、延迟、工具调用、副作用和失败可见性；至少保证关键项不降级。
 

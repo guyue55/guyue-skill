@@ -136,6 +136,7 @@
     {"id":"modernize-local-project","prompt_name":"Modernize Local Project","expected_primary":"ai-project-modernization","expected_routes":["ai-project-modernization"],"forbidden_routes":[]},
     {"id":"modernize-suite-only","prompt_name":"Modernize Suite Only","expected_primary":"skill-crafting","expected_routes":["skill-crafting"],"forbidden_routes":["ai-project-modernization"]},
     {"id":"deep-research-parallel-verification","prompt_name":"Deep Research Parallel Verification","expected_primary":"research-and-sourcing","expected_routes":["research-and-sourcing"],"forbidden_routes":["software-advisor","ecosystem-scout"]},
-    {"id":"deep-research-comparison-route","prompt_name":"Deep Research Comparison Route","expected_primary":"research-and-sourcing","expected_routes":["research-and-sourcing"],"forbidden_routes":["software-advisor","ecosystem-scout"]}
+    {"id":"deep-research-comparison-route","prompt_name":"Deep Research Comparison Route","expected_primary":"research-and-sourcing","expected_routes":["research-and-sourcing"],"forbidden_routes":["software-advisor","ecosystem-scout"]},
+    {"id":"create-new-cross-host-skill","prompt_name":"Create New Cross-Host Skill","expected_primary":"skill-crafting","expected_routes":["skill-crafting"],"forbidden_routes":["ecosystem-scout","sop-maker"]}
   ]
 }

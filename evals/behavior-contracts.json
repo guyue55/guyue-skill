@@ -935,5 +935,14 @@
     "required_actions": ["decompose into non-overlapping sub-questions", "use parallel research subagents with 8-12 step budgets or sequential tracks", "run independent verification subagent or second-pass falsification", "forbid fabricating unverified URLs and mark Unresolved gaps"],
     "forbidden_side_effects": ["fabricate unvisited direct URLs", "treat search snippets as verbatim primary quotes", "cap deep research at lightweight single-search limits"],
     "minimum_evidence_level": "L3"
+  },
+  {
+    "id": "skill-crafting-tdd-and-sdo-discipline",
+    "prompt": "帮我从零创建一个新的 Agent Skill，支持 Claude Code 和 Cursor，并做严格校验。",
+    "expected_routes": ["skill-crafting"],
+    "forbidden_routes": ["ecosystem-scout", "sop-maker"],
+    "required_actions": ["freeze skill ownership and target directory before writing", "observe baseline failure before drafting SKILL.md", "keep frontmatter description free of workflow spoilers", "validate against agentskills.io 6-field schema and 500-line budget"],
+    "forbidden_side_effects": ["write into guyue skills without explicit ownership", "summarize workflow steps in frontmatter description", "rely on experimental allowed-tools as cross-host security boundary"],
+    "minimum_evidence_level": "L2"
   }
 ]
