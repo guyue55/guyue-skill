@@ -25,7 +25,7 @@ description: Implement or upgrade frontend pages, UI/UX, React/Vue components, d
 - **外部能力分层与 Fail-Closed 门禁**：
   - **已内化能力（内置即用，勿重复堆砌）**：`taste-skill` 的防 AI 味与拨盘约束已由 `taste-aesthetics` 吸收；`frontend-design` 的排版/Hero/配图规范已吸收至 `references/layout-typography-imagery.md`；`Impeccable` 的确定性检查已由 `scripts/ui_audit.py` 与 `taste-aesthetics` 覆盖；`awesome-design-md` 与 `Refero Styles` 仅作用户主动提供设计参考时的边界参考，非可安装运行时依赖；网页复刻类请求必须转 `ai-website-cloner` 并先过授权边界。
   - **可选外部增量依赖（外部美学工作流按需参考）**：仅当内置规范确实不足时，才考虑以下 2 个有独立工具增量的外部技能——**调用前必须先核验本地是否已安装并实际读取其 `SKILL.md`/脚本**；若本地缺失，**必须显式提示缺失技能与安装命令（`python3 scripts/install_optional_dependencies.py --install --only <name>`）并询问用户授权安装或改用内置降级**，严禁静默假装已使用：
-    - `ui-ux-pro-max`：仅当需要按行业/技术栈从零检索成套配色、字体配对与落地页结构矩阵时，核验本地安装后调用其 `scripts/search.py`（未装则降级使用 `references/design-tokens-and-states.md`）。
+    - `ui-ux-pro-max`：仅当需要按行业/技术栈从零检索成套配色、字体配对与落地页结构矩阵时，核验本地安装后调用其检索脚本（`search.py`，未装则降级使用 `references/design-tokens-and-states.md`）。
     - `gsap-core`：仅当项目已选用 GSAP 且需要复杂 Timeline/ScrollTrigger 编排时，核验本地安装后读取其官方 API 参考（未装则仅输出最小安全骨架或用 CSS 过渡替代）。
 
 ## 决策启发式 (Decision Heuristics)
