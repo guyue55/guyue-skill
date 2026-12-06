@@ -1031,7 +1031,7 @@
     },
     {
       "path": "scripts/test_suite.sh",
-      "sha256": "0a3edc229ed76cfee431a8ab810faf5d00fc51ec3de3826c957a6bd30875d675"
+      "sha256": "ad7f59f1ce947598850284e8e921a17e13a8417eb45298663521dca54f613b17"
     },
     {
       "path": "scripts/test_try_guyue.py",
