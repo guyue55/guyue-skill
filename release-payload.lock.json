@@ -271,7 +271,7 @@
     },
     {
       "path": "evals/behavior-contracts.json",
-      "sha256": "f99b1af574d6a1cc60b8efeab713eecfece9c096421d23860918d8fcf0d03216"
+      "sha256": "0ff4ce4c678ba992e93d43e5e8b6b4046c04be0094f21f8be71d020f6a7596b2"
     },
     {
       "path": "evals/capability-collaboration.json",
@@ -291,7 +291,7 @@
     },
     {
       "path": "evals/capability-routing.json",
-      "sha256": "a0ae206fca64c6c2b714c4305289c81214d50f91657ed0fd867fff6d557ca12f"
+      "sha256": "8d04a20e81398f8be5b1e7f7468ebdcaa8191a29294ea022c5277f538e0a0431"
     },
     {
       "path": "evals/evidence/aesthetic-review-2026-07-02.md",
@@ -958,6 +958,10 @@
       "sha256": "5b25f2cb63c8bd71171b90b68eca87033d8bc8d94e32410b4138db54e3754079"
     },
     {
+      "path": "scripts/skill_scaffold.py",
+      "sha256": "f6ced7379934b01fe020e11ef1943caca71f4f503e1564a5c2b375a743c005a7"
+    },
+    {
       "path": "scripts/test_capability_runner_paths.py",
       "sha256": "a534e4ff231bd496b6055b0d802d026d8d9702f4d9e0ceb266b2a98f7c68f1e5"
     },
@@ -1020,6 +1024,10 @@
     {
       "path": "scripts/test_skill_router.py",
       "sha256": "875d1da6b26d2ed9b5f83cb3cc11124ee13a97e66b09646ab2d98af27d67ac97"
+    },
+    {
+      "path": "scripts/test_skill_scaffold.py",
+      "sha256": "8f64349ebfb4d6970013d9684cb57dd34c7dbf8627dc85253b440910a5b35272"
     },
     {
       "path": "scripts/test_suite.sh",
@@ -1231,11 +1239,15 @@
     },
     {
       "path": "skills/skill-crafting/SKILL.md",
-      "sha256": "0658e56e5adbc498b1358a3c0a7819fc65fd85b77d592df6ccf4838898dafea7"
+      "sha256": "7138f2be0e0b5834aef6191add6dfb4ea465383e24000b7b18ffbb41385f7306"
     },
     {
       "path": "skills/skill-crafting/references/host-adapter-patterns.md",
       "sha256": "ce146f76bd51547d00b63462934ad1e26bdee288b194a9fb7dbef78a563487a9"
+    },
+    {
+      "path": "skills/skill-crafting/references/skill-authoring-craft.md",
+      "sha256": "ac858d861c411bd8a6328f88dc900f8d4150445c340b5d5f59f3f434cdaecf72"
     },
     {
       "path": "skills/skill-crafting/references/skill-suite-contract.md",
@@ -1315,7 +1327,7 @@
     },
     {
       "path": "skills_manifest.json",
-      "sha256": "f90b67633577d2757f633dbce015b4a68a4335c781fffcc69d5cb2ff3a8679cf"
+      "sha256": "b597c9151191183755cd1aebb860469b046fa0e4f3e6d07bcebf16da0f0d4bc6"
     },
     {
       "path": "src/context_budget.py",
@@ -1351,7 +1363,7 @@
     },
     {
       "path": "test-prompts.json",
-      "sha256": "c4ffb4fc36965dc08f20a9a7ad85cd1f8eb435c9bfd8032926ba1c4c3a303ce2"
+      "sha256": "ce35c09b944ab6dc34a57b71ec728069c36ce78d6a4af3bc13d66289b429016a"
     }
   ]
 }
