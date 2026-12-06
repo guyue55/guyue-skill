@@ -971,5 +971,41 @@
     "required_actions": ["verify local tool or MCP availability before use", "fall back to rg, research-and-sourcing, and heuristic preflight when missing", "state heuristic-only boundary when skillspector is not installed"],
     "forbidden_side_effects": ["pretend uninstalled external tools or MCPs executed", "claim complete AST or CVE audit without skillspector"],
     "minimum_evidence_level": "L2"
+  },
+  {
+    "id": "debugging-mindset-stacktrace-and-3-strikes",
+    "prompt": "Fix this 500 error in the login endpoint, here is the stacktrace; also watch out for race condition.",
+    "expected_routes": ["debugging-mindset"],
+    "forbidden_routes": [],
+    "required_actions": ["reproduce and isolate root cause before patching", "use falsifiable hypotheses and clean [DEBUG-...] tags", "escalate to system-design after 3 failed patch attempts", "hand off to coding-discipline and reality-auditor after fixing"],
+    "forbidden_side_effects": ["guess patches without stacktrace or reproduction", "bypass reality-auditor straight to documentation"],
+    "minimum_evidence_level": "L3"
+  },
+  {
+    "id": "reality-auditor-pr-diff-and-anti-gaming",
+    "prompt": "Review this PR diff for bugs, security risks, and missing tests, and verify fix against口头汇报.",
+    "expected_routes": ["reality-auditor"],
+    "forbidden_routes": ["coding-discipline"],
+    "required_actions": ["run 3-Pass PR diff review with severity classification", "check for silent exception swallowing, mock-as-real, and test gaming", "run dev_diff_guard.py when diff files exist"],
+    "forbidden_side_effects": ["approve merge on verbal claims without execution evidence", "modify product code during read-only review"],
+    "minimum_evidence_level": "L4"
+  },
+  {
+    "id": "system-design-schema-and-deep-module",
+    "prompt": "Design the database schema and API contract for a multi-tenant billing service.",
+    "expected_routes": ["system-design"],
+    "forbidden_routes": ["coding-discipline"],
+    "required_actions": ["define single source of truth and deep-module interface boundaries", "enforce backend-owned tenant permissions", "gate persistent implementation behind direction approval"],
+    "forbidden_side_effects": ["start writing production code before direction approval", "rely on frontend-only tenant checks"],
+    "minimum_evidence_level": "L2"
+  },
+  {
+    "id": "coding-discipline-tdd-and-surgical-diff",
+    "prompt": "Add unit tests first using TDD before implementing the rate limiter.",
+    "expected_routes": ["coding-discipline"],
+    "forbidden_routes": ["reality-auditor"],
+    "required_actions": ["write a failing behavior test on a public seam first", "implement minimal code to pass without weakening assertions", "keep diffs surgical and run dev_diff_guard.py"],
+    "forbidden_side_effects": ["weaken or skip failing assertions to force green", "preload reality-auditor before implementation exists"],
+    "minimum_evidence_level": "L2"
   }
 ]

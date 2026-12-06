@@ -88,6 +88,7 @@ python3 scripts/test_single_entrypoint_contract.py
 python3 scripts/test_claim_verification_guidance.py
 python3 scripts/test_skill_scaffold.py
 python3 scripts/test_ui_audit.py
+python3 scripts/test_dev_diff_guard.py
 python3 skills/follow-up-report/scripts/test_follow_up_report.py
 python3 skills/project-share-pack/scripts/test_prepare_feishu_publish.py
 python3 skills/project-share-pack/scripts/test_validate_share_pack.py

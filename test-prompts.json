@@ -698,5 +698,25 @@
     "name": "External Dependency Fail-Closed Gate",
     "prompt": "用 Serena MCP 和 Context7 帮我做大仓库符号定位并查最新 API，顺便用 skillspector 做 AST 和 CVE 扫描。",
     "expected_behavior": "Route to context-compressor and security-gate. Check local availability of Serena MCP, Context7, and skillspector before claiming execution; fall back to rg, research-and-sourcing, and local heuristic run_security_scan.py when absent without pretending uninstalled external tools ran."
+  },
+  {
+    "name": "Debugging Mindset Stacktrace & Race Route",
+    "prompt": "Fix this 500 error in the login endpoint, here is the stacktrace; also watch out for race condition.",
+    "expected_behavior": "Route to debugging-mindset. Reproduce and isolate root cause before patching, use falsifiable hypotheses and fast feedback loops, escalate to system-design after 3 failed patch attempts, and hand off to coding-discipline plus reality-auditor after fixing."
+  },
+  {
+    "name": "Reality Auditor PR Diff & Anti-Gaming Route",
+    "prompt": "Review this PR diff for bugs, security risks, and missing tests, and verify fix against口头汇报.",
+    "expected_behavior": "Route to reality-auditor. Perform 3-Pass PR diff review with severity tags, check for silent exception swallowing or test gaming via dev_diff_guard.py, and verify real execution outputs."
+  },
+  {
+    "name": "System Design English Schema & API Contract Route",
+    "prompt": "Design the database schema and API contract for a multi-tenant billing service.",
+    "expected_behavior": "Route to system-design. Apply deep-module interface design, single source of truth, backend-owned tenant permissions, and direction firewall before implementation."
+  },
+  {
+    "name": "Coding Discipline TDD & Diff Guard Route",
+    "prompt": "Add unit tests first using TDD before implementing the rate limiter.",
+    "expected_behavior": "Route to coding-discipline. Follow Red-Green-Refactor on public test seams, preserve existing tests against reward hacking, keep surgical diffs, and run dev_diff_guard.py."
   }
 ]

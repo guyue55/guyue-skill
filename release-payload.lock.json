@@ -23,7 +23,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "47301fc95989ce71f48be685b7fc5d9792442195c9d5fb8a35f4dbb356094d53"
+      "sha256": "2b83d72a117a76941a66314b0ecc6e3dc6472343d04492cb241d6514e186bccc"
     },
     {
       "path": "SKILL.md",
@@ -231,7 +231,7 @@
     },
     {
       "path": "docs/release-checklist.md",
-      "sha256": "dfadea04455787fbfd0806e794247548d89601adb865277899a00eada5c0bd63"
+      "sha256": "1fb73ebb6eaf3612e0606783473b17f703aa76a7ae7308c276ad690eebc5715e"
     },
     {
       "path": "docs/release-v1.6.0.md",
@@ -271,7 +271,7 @@
     },
     {
       "path": "evals/behavior-contracts.json",
-      "sha256": "8baa4bfd2e1e456e97dfaf2928abee061cc39b44c82da3f8a0b8e2dd1a478aa1"
+      "sha256": "d69b49bc0ae1a75233209147be5e8855b5197d1f94de1b7ea45f97692c2c1718"
     },
     {
       "path": "evals/capability-collaboration.json",
@@ -291,7 +291,7 @@
     },
     {
       "path": "evals/capability-routing.json",
-      "sha256": "7311199a478854b15f351fd9d7b43b438dcaef854e8801d46bd1a9746d5a2127"
+      "sha256": "8f2890f5cef06dbdd7fe208e851984d0b66e348569b70bca8e0e56b31714fa27"
     },
     {
       "path": "evals/evidence/aesthetic-review-2026-07-02.md",
@@ -886,6 +886,10 @@
       "sha256": "e90122238969473d3fe358992325b49f20935ac3ebc4e5e82e6f234093899017"
     },
     {
+      "path": "scripts/dev_diff_guard.py",
+      "sha256": "d2c64db2007fd7feca0dd02b5c1c1d4e8d0813f49336b456ad7678ef28b66bc9"
+    },
+    {
       "path": "scripts/discover_local_skills.py",
       "sha256": "08292d93c2e4452685e98a3fffc416d73205aaf1da03cd129cda2aa7db24594e"
     },
@@ -986,6 +990,10 @@
       "sha256": "c27a72430ec1f4dc62a215d331b8c7539de4851b4c54a1d9f446be818382c265"
     },
     {
+      "path": "scripts/test_dev_diff_guard.py",
+      "sha256": "cbd004a1d5ac2f1bc149632c0f4868528034a20798709d5ac1123ce02cfc6bbc"
+    },
+    {
       "path": "scripts/test_guyue_paths.py",
       "sha256": "c9c62f86a2f5e5f95dead9ef327447244479328701b7a839c860c6afb7d1ec13"
     },
@@ -1031,7 +1039,7 @@
     },
     {
       "path": "scripts/test_suite.sh",
-      "sha256": "ad7f59f1ce947598850284e8e921a17e13a8417eb45298663521dca54f613b17"
+      "sha256": "4c314ffc11b1dbbddbf552e9c1d457881f2de4efbdfb82b995ae81c00680f07f"
     },
     {
       "path": "scripts/test_try_guyue.py",
@@ -1107,7 +1115,11 @@
     },
     {
       "path": "skills/coding-discipline/SKILL.md",
-      "sha256": "c74145e23c5c37451c410968d978356e1b994756d210ad1139d294a80368f181"
+      "sha256": "da789d8ac344c63e9179bf4d6a0011d07917eab2ad00d669db99bc5690a10ebc"
+    },
+    {
+      "path": "skills/coding-discipline/references/tdd-and-surgical-diff.md",
+      "sha256": "0d88cce0af7fa70f08da4962296a47f7d0d08ab9440df75f98c2941c266dd527"
     },
     {
       "path": "skills/cognitive-expansion/SKILL.md",
@@ -1139,7 +1151,11 @@
     },
     {
       "path": "skills/debugging-mindset/SKILL.md",
-      "sha256": "2ad65975245c52d82394408d270ee749f9bee998c7b8f9f87eb75eb8c2d59b40"
+      "sha256": "4c93037d80f5283288336aad94703174dae356961f283f4b4392da117dfd1639"
+    },
+    {
+      "path": "skills/debugging-mindset/references/diagnose-feedback-loop.md",
+      "sha256": "8d0b561f30b1a35397f989cd7a57a9eff6460f2066761001731c8ff1597c1c32"
     },
     {
       "path": "skills/documentation/SKILL.md",
@@ -1231,7 +1247,11 @@
     },
     {
       "path": "skills/reality-auditor/SKILL.md",
-      "sha256": "01abcb67391f6837b914354141caa37080ec35be90b879d49cd7aef229f28794"
+      "sha256": "e84f610dec99aa819498c53121b78d26ce1181706e4988b7034b9fdd1199e69b"
+    },
+    {
+      "path": "skills/reality-auditor/references/pr-review-and-anti-gaming.md",
+      "sha256": "0c52cc3b83070c29998b7e40bbf6f8019c2dd6cba1fc4eebefd17b93340267c1"
     },
     {
       "path": "skills/requirement-analysis/SKILL.md",
@@ -1299,7 +1319,11 @@
     },
     {
       "path": "skills/system-design/SKILL.md",
-      "sha256": "7a30c697c3aec6d4d353735c6537ead91a354ff407b2c7badd4dc39ab790f6b5"
+      "sha256": "a694f9e44ba89825fce61c28bc2a193a3d3509fabd95ae64aa8ac3a07fd5788b"
+    },
+    {
+      "path": "skills/system-design/references/deep-module-and-adr.md",
+      "sha256": "58811d584cf984465abca43efcea6f206ba1ee5c7ff337995a40850254fbed6f"
     },
     {
       "path": "skills/taste-aesthetics/SKILL.md",
@@ -1347,7 +1371,7 @@
     },
     {
       "path": "skills_manifest.json",
-      "sha256": "2235a3dbf50a936fc56717a3488552e8802254ca938cb35a82f14009550631e5"
+      "sha256": "66346376a5053fe717188df5e0fc3e01a09d57eee40af77bd62445d25a102107"
     },
     {
       "path": "src/context_budget.py",
@@ -1383,7 +1407,7 @@
     },
     {
       "path": "test-prompts.json",
-      "sha256": "9c40182c93e59c120b4a19cfd9db02b5d59fbbdaf9f3e49a1e1bf523a3064710"
+      "sha256": "505992e438e5eaad72327484f2edc796c787c9377bfcdc61413f1d53f16064a2"
     }
   ]
 }
