@@ -683,5 +683,15 @@
     "name": "Create New Cross-Host Skill",
     "prompt": "帮我从零创建一个新的 Agent Skill，支持 Claude Code 和 Cursor，并做严格校验。",
     "expected_behavior": "Route to skill-crafting. Freeze ownership before writing, run baseline failure observation (RED) before drafting, keep description free of workflow spoilers, validate against agentskills.io 6-field schema, and verify cross-host compatibility without relying on experimental allowed-tools."
+  },
+  {
+    "name": "Frontend Expert English Dashboard & A11y Route",
+    "prompt": "Build a SaaS admin dashboard with data tables, WCAG accessibility, and responsive mobile layout.",
+    "expected_behavior": "Route to frontend-expert. Open directly into live workspace without a 100vh marketing hero, reuse existing UI components, enforce WCAG 2.2 AA contrast and 24x24px hit targets, and run ui_audit.py plus multi-viewport checks."
+  },
+  {
+    "name": "AI Website Cloner Webpage & Boundary Route",
+    "prompt": "Clone and rebuild this authorized public webpage into a clean static site without copying brand assets.",
+    "expected_behavior": "Route to ai-website-cloner rather than video-creation-sop. Verify ownership/authorization, extract layout/tokens without copying brand marks or protected copy, and run Phase 4 static UI audit before visual QA."
   }
 ]

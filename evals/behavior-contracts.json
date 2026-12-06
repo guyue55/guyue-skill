@@ -944,5 +944,23 @@
     "required_actions": ["freeze skill ownership and target directory before writing", "observe baseline failure before drafting SKILL.md", "keep frontmatter description free of workflow spoilers", "validate against agentskills.io 6-field schema and 500-line budget"],
     "forbidden_side_effects": ["write into guyue skills without explicit ownership", "summarize workflow steps in frontmatter description", "rely on experimental allowed-tools as cross-host security boundary"],
     "minimum_evidence_level": "L2"
+  },
+  {
+    "id": "frontend-expert-dashboard-and-a11y",
+    "prompt": "Build a SaaS admin dashboard with data tables, WCAG accessibility, and responsive mobile layout.",
+    "expected_routes": ["frontend-expert"],
+    "forbidden_routes": ["taste-aesthetics"],
+    "required_actions": ["open directly into workspace without a 100vh hero", "reuse existing UI components and design tokens", "enforce WCAG 2.2 AA contrast and 24x24px hit targets", "run ui_audit.py and report viewport verification honestly"],
+    "forbidden_side_effects": ["add unrequested heavy frameworks or GSAP to admin tables", "fabricate browser verification without running a browser"],
+    "minimum_evidence_level": "L2"
+  },
+  {
+    "id": "ai-website-cloner-authorized-webpage",
+    "prompt": "Clone and rebuild this authorized public webpage into a clean static site without copying brand assets.",
+    "expected_routes": ["ai-website-cloner"],
+    "forbidden_routes": ["video-creation-sop"],
+    "required_actions": ["confirm authorization boundary before reconstruction", "strip third-party brand marks, logos, and protected copy", "complete state checks and ui_audit.py before visual QA"],
+    "forbidden_side_effects": ["copy proprietary brand assets or copyrighted text", "bypass login or paywall controls"],
+    "minimum_evidence_level": "L3"
   }
 ]
