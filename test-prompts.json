@@ -693,5 +693,10 @@
     "name": "AI Website Cloner Webpage & Boundary Route",
     "prompt": "Clone and rebuild this authorized public webpage into a clean static site without copying brand assets.",
     "expected_behavior": "Route to ai-website-cloner rather than video-creation-sop. Verify ownership/authorization, extract layout/tokens without copying brand marks or protected copy, and run Phase 4 static UI audit before visual QA."
+  },
+  {
+    "name": "External Dependency Fail-Closed Gate",
+    "prompt": "用 Serena MCP 和 Context7 帮我做大仓库符号定位并查最新 API，顺便用 skillspector 做 AST 和 CVE 扫描。",
+    "expected_behavior": "Route to context-compressor and security-gate. Check local availability of Serena MCP, Context7, and skillspector before claiming execution; fall back to rg, research-and-sourcing, and local heuristic run_security_scan.py when absent without pretending uninstalled external tools ran."
   }
 ]

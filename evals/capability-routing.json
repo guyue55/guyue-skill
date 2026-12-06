@@ -139,6 +139,7 @@
     {"id":"deep-research-comparison-route","prompt_name":"Deep Research Comparison Route","expected_primary":"research-and-sourcing","expected_routes":["research-and-sourcing"],"forbidden_routes":["software-advisor","ecosystem-scout"]},
     {"id":"create-new-cross-host-skill","prompt_name":"Create New Cross-Host Skill","expected_primary":"skill-crafting","expected_routes":["skill-crafting"],"forbidden_routes":["ecosystem-scout","sop-maker"]},
     {"id":"frontend-expert-english-dashboard-a11y","prompt_name":"Frontend Expert English Dashboard & A11y Route","expected_primary":"frontend-expert","expected_routes":["frontend-expert"],"forbidden_routes":["taste-aesthetics"]},
-    {"id":"ai-website-cloner-webpage-boundary","prompt_name":"AI Website Cloner Webpage & Boundary Route","expected_primary":"ai-website-cloner","expected_routes":["ai-website-cloner"],"forbidden_routes":["video-creation-sop"]}
+    {"id":"ai-website-cloner-webpage-boundary","prompt_name":"AI Website Cloner Webpage & Boundary Route","expected_primary":"ai-website-cloner","expected_routes":["ai-website-cloner"],"forbidden_routes":["video-creation-sop"]},
+    {"id":"external-dependency-fail-closed-gate","prompt_name":"External Dependency Fail-Closed Gate","expected_routes":["context-compressor","security-gate"],"forbidden_routes":[]}
   ]
 }
