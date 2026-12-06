@@ -83,14 +83,14 @@ description: Evidence-first diagnosis for active bugs, exceptions, production er
 
 
 ## Guardrails (诚实边界)
-- **拒绝盲目试错**：在没有明确证据指向时，绝不随意重启服务或修改配置以期“可能变好”。
+- **拒绝盲目试错与 3-Strikes 升级**：在没有明确证据指向时，绝不随意重启服务或修改配置以期“可能变好”；本地复现与反馈环构造、偶发并发放大及 `[DEBUG-xxxx]` 清理规范按需查阅 `references/diagnose-feedback-loop.md`。针对同一问题连续 3 次局部修补失败或引发新故障时，禁止第 4 次补丁，必须停手升级 `system-design` 审查底层架构。
 - **拒绝猜测性代码**：现有证据无法区分关键根因时，不输出具体修复代码、retry helper 或配置补丁；证据直接定位后才做最小修复。任何 retry 仍必须先证明瞬时故障与幂等边界。
 - **防御性破坏**：排查生产问题时，严禁使用会破坏现有数据状态的命令，优先使用只读的验证手段。
 
 ## Cross-Skill Invocation (流转边界)
 在执行过程中，如果超越了本视角的处理范围，请主动流转：
-- 排查出重大重构需求 -> 转交 `system-design`
-- 排障成功后 -> 转交 `sop-maker` 生成文档
+- 排查出重大重构需求或连续 3 次修补失败 -> 转交 `system-design`
+- 排障与最小修复完成后 -> 转交 `coding-discipline` 补回归测试并经 `reality-auditor` 独立验真（清理 `[DEBUG-` 可先跑 `python3 scripts/dev_diff_guard.py`），通过后再转 `memory-bank` / `sop-maker` / `documentation`
 
 ## Showcase (展台)
 

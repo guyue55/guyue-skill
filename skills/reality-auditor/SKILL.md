@@ -166,6 +166,7 @@ Residual Risk
 
 ## Cross-Skill Invocation
 
+- Structured PR Diff review, severity rubric (`[CRITICAL]`/`[MAJOR]`/`[MINOR]`/`[NIT]`), and AI anti-gaming checks -> read `references/pr-review-and-anti-gaming.md` and run `python3 scripts/dev_diff_guard.py <target>` when code/diff files exist.
 - Need root-cause debugging after a failing validation -> `debugging-mindset`.
 - Need public documentation of verified evidence -> `documentation`.
 - Need to turn a repeated audit into an SOP -> `sop-maker`.

@@ -34,7 +34,7 @@ description: Pragmatic system design and direction-firewall control for high-imp
 4. **长效续航与抗臃肿纪律 (Anti-Bloat Context Discipline)**
    - **严禁全量吞噬**：在调研和设计阶段，严禁使用 `cat` 强行读取超过 500 行的文档或日志。
    - **按需精准检索**：强制使用 `grep_search` 或语义检索来寻找所需的知识点，保持思考空间的清爽，防范“幻觉潜变”。
-   - 将所有重型架构说明或历史大部头剥离到 `references/` 目录，需要时再查。
+   - 将所有重型架构说明或历史大部头剥离到 `references/` 目录，需要时再查（深模块接口、删除测试、双适配器接缝与 ADR 模板按需读取 `references/deep-module-and-adr.md`）。
 
 ## 启发式反问 (Heuristic Questions)
 
