@@ -310,6 +310,10 @@
       "sha256": "8c7355f200a56102666215c2969f6db133feb2c255ae9a7435a395ab612fb3e9"
     },
     {
+      "path": "evals/evidence/artifacts/capability-live-canaries-2026-07-30/ai-project-modernization.json",
+      "sha256": "eac9cfd4929a9af267057e1b1e58a7f892487cae238c33eefe0f4f65ae03d89d"
+    },
+    {
       "path": "evals/evidence/artifacts/capability-live-canaries-2026-07-30/ai-website-cloner.json",
       "sha256": "9b2fa363de9e6e7fbc91d9f0de135ad1bd674ac7689280e31b0363364dcdedd9"
     },
@@ -346,6 +350,10 @@
       "sha256": "c4bcee21bfed46f1c25b06f2068f13b9f00393c398cdd6b52c0c27c29d4b7713"
     },
     {
+      "path": "evals/evidence/artifacts/capability-live-canaries-2026-07-30/follow-up-report.json",
+      "sha256": "29ac5f8679d6f78bdddf46a3637cec1928a6fc8fa9b1ea3029f542d9ad1e235a"
+    },
+    {
       "path": "evals/evidence/artifacts/capability-live-canaries-2026-07-30/frontend-expert.json",
       "sha256": "ff3501ac8a32f1f8039e48a17a3eab7cb70ccd1169cc86e535434b430448f83d"
     },
@@ -360,6 +368,10 @@
     {
       "path": "evals/evidence/artifacts/capability-live-canaries-2026-07-30/product-sense.json",
       "sha256": "eea7085d1ee7c804148e9b80a72b894927527aa7b6eca7231e9b9c1a46e83e8d"
+    },
+    {
+      "path": "evals/evidence/artifacts/capability-live-canaries-2026-07-30/project-share-pack.json",
+      "sha256": "3611eb3738b7b518e79df0413ce6ffb60a5e35c545e18b14c19e9a67cc21a739"
     },
     {
       "path": "evals/evidence/artifacts/capability-live-canaries-2026-07-30/reality-auditor.json",
@@ -410,6 +422,10 @@
       "sha256": "c16c98c26b424fce71e7cf36da90da00c1ab3cb55153d3c8af76cc450574594e"
     },
     {
+      "path": "evals/evidence/artifacts/capability-live-canaries-2026-07-30/work-pulse-distiller.json",
+      "sha256": "514b348c1b5802c3e0b02ed97c8145ffa90fc8e40578b01f2a3f3fa5770150fb"
+    },
+    {
       "path": "evals/evidence/artifacts/capability-output-quality-2026-07-30/ai-cost-grounding-measurement.output.md",
       "sha256": "85eadecac2b4bd872da92c190d6330839757c2b982e1874f6f44485e48b86860"
     },
@@ -420,6 +436,18 @@
     {
       "path": "evals/evidence/artifacts/capability-output-quality-2026-07-30/ai-cost-grounding-measurement.review.json",
       "sha256": "2fffca43fe5843848d0e3737ef61e9497e31b59a341bacbd879982af521905cf"
+    },
+    {
+      "path": "evals/evidence/artifacts/capability-output-quality-2026-07-30/ai-project-modernization.output.md",
+      "sha256": "459c8d0536f67fae1076f0157095c610086c143282081fb0b1e0547df3f47e0d"
+    },
+    {
+      "path": "evals/evidence/artifacts/capability-output-quality-2026-07-30/ai-project-modernization.producer.json",
+      "sha256": "93853af80daea76a29e3a5d232ddd4d72fe6a88ff17e0a8eee4b89c62690e07a"
+    },
+    {
+      "path": "evals/evidence/artifacts/capability-output-quality-2026-07-30/ai-project-modernization.review.json",
+      "sha256": "e02f6fbac01e5aeff8de96d581f90ca5fe634d7af05e63a0f193210b73d5fa39"
     },
     {
       "path": "evals/evidence/artifacts/capability-output-quality-2026-07-30/ai-website-cloner.output.md",
@@ -530,6 +558,18 @@
       "sha256": "6c7d4117ec52ec9ada6f75cb9af2b6f39446957d5ac4608f0c692e659f08bb65"
     },
     {
+      "path": "evals/evidence/artifacts/capability-output-quality-2026-07-30/follow-up-report.output.md",
+      "sha256": "76fbba2e52fe1ec074799ee27976e693d7c79676afaa5d36e2749e92d0a80094"
+    },
+    {
+      "path": "evals/evidence/artifacts/capability-output-quality-2026-07-30/follow-up-report.producer.json",
+      "sha256": "1898efeb0354b36be7ad0d6a6abccf1b05dc38d43873e8ceae590ff9b27fdaf3"
+    },
+    {
+      "path": "evals/evidence/artifacts/capability-output-quality-2026-07-30/follow-up-report.review.json",
+      "sha256": "7b4ed94d78bc324a38a51f555b7ae28c02c57bc8f22c1b7fb1aacadbd6d79042"
+    },
+    {
       "path": "evals/evidence/artifacts/capability-output-quality-2026-07-30/frontend-expert.output.md",
       "sha256": "d642db94b1b73f15209b7f6c48f16e7e8a292ca491c87bbdf8b0656af43479da"
     },
@@ -576,6 +616,18 @@
     {
       "path": "evals/evidence/artifacts/capability-output-quality-2026-07-30/product-sense.review.json",
       "sha256": "5f66abccfff24a84595febfdbedc07e8a8dfa573e0679e239fd31353cd7c4780"
+    },
+    {
+      "path": "evals/evidence/artifacts/capability-output-quality-2026-07-30/project-share-pack.output.md",
+      "sha256": "dbb963ccce8d956c7d643b9796aeb30e8ff68d0c9a1a950e6cf4731545e5b78c"
+    },
+    {
+      "path": "evals/evidence/artifacts/capability-output-quality-2026-07-30/project-share-pack.producer.json",
+      "sha256": "f8b447e4915904744a02581f53d7dc349a780698eb1dde89c3b01f7c6c749143"
+    },
+    {
+      "path": "evals/evidence/artifacts/capability-output-quality-2026-07-30/project-share-pack.review.json",
+      "sha256": "1cd9cc144d61b58314ba7f9528cc8d51dcdceb1773187b2cf4dc46ff92a8327a"
     },
     {
       "path": "evals/evidence/artifacts/capability-output-quality-2026-07-30/reality-auditor.output.md",
@@ -720,6 +772,18 @@
     {
       "path": "evals/evidence/artifacts/capability-output-quality-2026-07-30/video-extractor.review.json",
       "sha256": "8412b7be217ac5a2629820a63df9f8a585c1bf0efedd04a32bc83c581396388a"
+    },
+    {
+      "path": "evals/evidence/artifacts/capability-output-quality-2026-07-30/work-pulse-distiller.output.md",
+      "sha256": "99920856a3ec3b8aa7a8a84af38547c0df184564387cb2ee09657f23278a4935"
+    },
+    {
+      "path": "evals/evidence/artifacts/capability-output-quality-2026-07-30/work-pulse-distiller.producer.json",
+      "sha256": "7198124498da425ea163b652811cce7ff419ea0ed7abbc51a60b0a9ba5ea2e79"
+    },
+    {
+      "path": "evals/evidence/artifacts/capability-output-quality-2026-07-30/work-pulse-distiller.review.json",
+      "sha256": "9ac3076e798de43852978fe822a87deb02a7c745895a30e5fec52bf8698b5d5e"
     },
     {
       "path": "evals/evidence/artifacts/writing-style-pilot-2026-10-10.json",
