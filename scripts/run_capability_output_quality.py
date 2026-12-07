@@ -615,13 +615,7 @@ def ingest_prompt_pack_case(
     )
     mechanical_errors: list[str] = []
     if skill == "cognitive-expansion" and output:
-        audit_result = audit_output(
-            output,
-            expected_mode="high-risk",
-            prompt_text=str(case["prompt"]),
-            observed_usage={},
-        )
-        mechanical_errors = list(audit_result.get("errors", []))
+        mechanical_errors = audit_output(output, None)
     passed = (
         len(output) >= 120
         and isinstance(parsed_review, dict)

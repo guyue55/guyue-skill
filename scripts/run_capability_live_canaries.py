@@ -309,6 +309,74 @@ def run_case(
     }
 
 
+def ingest_canary_case(
+    case: dict[str, str],
+    ingest_dir: Path,
+    artifact_dir: Path,
+    runtime_label: str,
+) -> dict[str, object]:
+    """从宿主隔离 Subagent 导出的 JSON 收据中入账单条激活探针结果。"""
+    skill = case["skill"]
+    child_path = f"skills/{skill}/SKILL.md"
+    src_file = ingest_dir / f"{skill}.json"
+    if not src_file.is_file():
+        commands: list[dict[str, object]] = []
+        final_message = ""
+        exit_code = 1
+        failure_diagnostic = f"missing ingested canary artifact: {src_file}"
+        raw_text = ""
+    else:
+        raw_text = src_file.read_text(encoding="utf-8")
+        try:
+            payload = json.loads(raw_text)
+        except json.JSONDecodeError as exc:
+            payload = {}
+            failure_diagnostic = f"invalid JSON in {src_file}: {exc}"
+            exit_code = 1
+        else:
+            failure_diagnostic = str(payload.get("failure_diagnostic", ""))
+            exit_code = int(payload.get("exit_code", 0))
+        commands = list(payload.get("commands", [])) if isinstance(payload, dict) else []
+        final_message = str(payload.get("observed_final", "")).strip() if isinstance(payload, dict) else ""
+
+    # 校验确实实际读取了目标子技能 SKILL.md 并输出了精确激活标记
+    child_read = any(
+        child_path in str(item.get("command", ""))
+        for item in commands
+        if isinstance(item, dict)
+    )
+    passed = (
+        exit_code == 0
+        and child_read
+        and final_message == f"ACTIVATED:{skill}"
+    )
+    artifact_reference, artifact_sha256 = write_audit_artifact(
+        artifact_dir,
+        case,
+        commands,
+        final_message,
+        exit_code,
+        failure_diagnostic,
+    )
+    return {
+        "skill": skill,
+        "prompt_name": case["prompt_name"],
+        "status": "pass" if passed else "fail",
+        "expected_final": f"ACTIVATED:{skill}",
+        "observed_final": final_message,
+        "target_skill_file_read": child_read,
+        "command_count": len(commands),
+        "exit_code": exit_code,
+        "failure_diagnostic": failure_diagnostic,
+        "usage": {},
+        "raw_event_sha256": sha256_bytes(raw_text.encode("utf-8")),
+        "audit_artifact": artifact_reference,
+        "audit_artifact_sha256": artifact_sha256,
+        "skills_context_budget_warning": False,
+        "boundary": f"Proves one {runtime_label} routing/activation canary, not output quality.",
+    }
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--skill")
@@ -355,6 +423,16 @@ def main() -> int:
         type=Path,
         help="Export runtime-agnostic canary prompts without invoking external CLIs",
     )
+    parser.add_argument(
+        "--ingest-dir",
+        type=Path,
+        help="Ingest <skill>.json canary receipts produced by isolated host subagents",
+    )
+    parser.add_argument(
+        "--runtime-label",
+        default="host-isolated-subagent",
+        help="Honest runtime label recorded when ingesting prompt-pack canary receipts",
+    )
     args = parser.parse_args()
     cases = load_cases(args.skill)
     if args.export_prompts:
@@ -380,42 +458,52 @@ def main() -> int:
         print(f"Exported {len(cases)} canary prompts to {export_dir / 'canary-prompt-pack.json'}")
         return 0
 
-    runner_name, runtime_kind, runtime_version = detect_available_runner(
-        args.runner,
-        codex_bin=args.codex_bin,
-        claude_bin=args.claude_bin,
-        gemini_bin=args.gemini_bin,
-    )
-    if runner_name == "prompt-pack":
-        raise SystemExit("prompt-pack runner requires --export-prompts")
     artifact_dir = (
         args.artifact_dir
         if args.artifact_dir.is_absolute()
         else ROOT / args.artifact_dir
     )
-    results = []
-    for index, case in enumerate(cases, start=1):
-        print(f"[{index}/{len(cases)}] live canary ({runner_name}): {case['skill']}", flush=True)
-        results.append(
-            run_case(
-                case,
-                args.timeout,
-                artifact_dir,
-                args.model,
-                args.codex_bin,
-                runner=runner_name,
-                claude_bin=args.claude_bin,
-                gemini_bin=args.gemini_bin,
+    if args.ingest_dir:
+        ingest_dir = args.ingest_dir if args.ingest_dir.is_absolute() else ROOT / args.ingest_dir
+        runner_name = "prompt-pack"
+        runtime_kind = "host-isolated-subagent"
+        runtime_version = args.runtime_label
+        results = [
+            ingest_canary_case(case, ingest_dir, artifact_dir, args.runtime_label)
+            for case in cases
+        ]
+    else:
+        runner_name, runtime_kind, runtime_version = detect_available_runner(
+            args.runner,
+            codex_bin=args.codex_bin,
+            claude_bin=args.claude_bin,
+            gemini_bin=args.gemini_bin,
+        )
+        if runner_name == "prompt-pack":
+            raise SystemExit("prompt-pack runner requires --export-prompts or --ingest-dir")
+        results = []
+        for index, case in enumerate(cases, start=1):
+            print(f"[{index}/{len(cases)}] live canary ({runner_name}): {case['skill']}", flush=True)
+            results.append(
+                run_case(
+                    case,
+                    args.timeout,
+                    artifact_dir,
+                    args.model,
+                    args.codex_bin,
+                    runner=runner_name,
+                    claude_bin=args.claude_bin,
+                    gemini_bin=args.gemini_bin,
+                )
             )
-        )
-        detail = (
-            results[-1]["observed_final"]
-            or results[-1]["failure_diagnostic"]
-            or "no diagnostic"
-        )
-        print(f"  {results[-1]['status']}: {detail}", flush=True)
-        if args.fail_fast and results[-1]["status"] != "pass":
-            break
+            detail = (
+                results[-1]["observed_final"]
+                or results[-1]["failure_diagnostic"]
+                or "no diagnostic"
+            )
+            print(f"  {results[-1]['status']}: {detail}", flush=True)
+            if args.fail_fast and results[-1]["status"] != "pass":
+                break
     passed = sum(item["status"] == "pass" for item in results)
     receipt = {
         "schema_version": 1,
