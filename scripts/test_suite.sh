@@ -19,7 +19,13 @@ python3 scripts/test_security_scanners.py
 
 echo ""
 echo "[2/15] Running Ruff Static Checks..."
-ruff check --no-cache scripts src --isolated --select E4,E7,E9,F
+if command -v ruff >/dev/null 2>&1; then
+  ruff check --no-cache scripts src --isolated --select E4,E7,E9,F
+elif command -v uvx >/dev/null 2>&1; then
+  uvx ruff check --no-cache scripts src --isolated --select E4,E7,E9,F
+else
+  echo "Ruff not found; skipping Ruff static checks."
+fi
 
 echo ""
 echo "[3/15] Running Codex Session Extractor Tests..."
@@ -80,6 +86,13 @@ echo ""
 echo "[11/15] Running CI Validators..."
 python3 scripts/test_single_entrypoint_contract.py
 python3 scripts/test_claim_verification_guidance.py
+python3 scripts/test_skill_scaffold.py
+python3 scripts/test_ui_audit.py
+python3 scripts/test_dev_diff_guard.py
+python3 skills/follow-up-report/scripts/test_follow_up_report.py
+python3 skills/project-share-pack/scripts/test_prepare_feishu_publish.py
+python3 skills/project-share-pack/scripts/test_validate_share_pack.py
+python3 skills/work-pulse-distiller/scripts/test_work_pulse_distiller.py
 python3 scripts/ci_validate_skills.py
 
 echo ""

@@ -23,11 +23,11 @@
     },
     {
       "path": "README.md",
-      "sha256": "2441d6538aa81fa447064a2e8dc41517955fcd600f6bf2e053cf04ef859f4393"
+      "sha256": "8ac130766ba3a3fc4f7a8f43ffb1f76e8c403bc5e6e265abcd5625cc05d45c4f"
     },
     {
       "path": "SKILL.md",
-      "sha256": "2952be5479f6647a01a78a632b52f71dbbdf74e2fbe331507a970eaec830e2b9"
+      "sha256": "a842107659a51ee242fb9da09138c00f83d1c42fb5e85f3e54f07151173858aa"
     },
     {
       "path": "assets/demo.gif",
@@ -231,7 +231,7 @@
     },
     {
       "path": "docs/release-checklist.md",
-      "sha256": "6e723fe9d5dea02760fce7122d7782a44c895feee2a4b173c1cb2d339384483b"
+      "sha256": "892be4273cc50223b1335947f346c8ae30cc25d4ab2278fb60a90467c12dfb83"
     },
     {
       "path": "docs/release-v1.6.0.md",
@@ -271,7 +271,7 @@
     },
     {
       "path": "evals/behavior-contracts.json",
-      "sha256": "fd821433c8c40470d083417e419751eb2e99bcf2e17fe2f4b8d9119bec6ab713"
+      "sha256": "5ff0336d1b4d237d6f2d6c436a0c23f5b63a3123afba651a592618dc889bacfb"
     },
     {
       "path": "evals/capability-collaboration.json",
@@ -279,19 +279,19 @@
     },
     {
       "path": "evals/capability-live-canaries.json",
-      "sha256": "d12225cf4335f776ce853c4a44f46fff3222398701bcd7bdad9fddb1c7026b7e"
+      "sha256": "22b4ac00fd231a3c1aaff9bc4e57bb8632e360381b38c27031f34c5297d12cbd"
     },
     {
       "path": "evals/capability-near-misses.json",
-      "sha256": "5dd1068f18be3ac485560dfac349c89e8d3bef42bc27811f287c085e91c63c85"
+      "sha256": "0ec889dd074ca093d0b8e2d0fbabec002006da4b0707c7ebbbeb48a42aad7405"
     },
     {
       "path": "evals/capability-output-quality.json",
-      "sha256": "2d93e1d350ece07283a00891cf60e51ba428291185a262a820efe3268133e1aa"
+      "sha256": "c8af082ddd7f59fc40a330ca9be20040d30801dcd70fe23b9c4cbb395da7eb5b"
     },
     {
       "path": "evals/capability-routing.json",
-      "sha256": "9dcccdbea21fccdf98e1762ffbc35332e1ad3e116cd1e42fd54945d31406c5d2"
+      "sha256": "a629d29c5f3c051c585e1c984cc93f147e5b1becc674a7a7ab276115ea5ae695"
     },
     {
       "path": "evals/evidence/aesthetic-review-2026-07-02.md",
@@ -307,107 +307,123 @@
     },
     {
       "path": "evals/evidence/artifacts/capability-live-canaries-2026-07-30/ai-cost-grounding-measurement.json",
-      "sha256": "3c52075372fc81e78bfdddec063e9e5e03f5f5616527c7570a10a8d9b07ed625"
+      "sha256": "8c7355f200a56102666215c2969f6db133feb2c255ae9a7435a395ab612fb3e9"
+    },
+    {
+      "path": "evals/evidence/artifacts/capability-live-canaries-2026-07-30/ai-project-modernization.json",
+      "sha256": "eac9cfd4929a9af267057e1b1e58a7f892487cae238c33eefe0f4f65ae03d89d"
     },
     {
       "path": "evals/evidence/artifacts/capability-live-canaries-2026-07-30/ai-website-cloner.json",
-      "sha256": "9ad16f4cba847b7f3edabfd11e9da43da9709f7ec86e442360c8f6c4f894de42"
+      "sha256": "9b2fa363de9e6e7fbc91d9f0de135ad1bd674ac7689280e31b0363364dcdedd9"
     },
     {
       "path": "evals/evidence/artifacts/capability-live-canaries-2026-07-30/book-distiller.json",
-      "sha256": "c8b9be4129ab51fc1bc2023ec412fb47f1fa411704d27078915688098ec67de4"
+      "sha256": "a4f0b2c376581ad0a870cd899a346ddc1218f1f3e050471517668adbf018b863"
     },
     {
       "path": "evals/evidence/artifacts/capability-live-canaries-2026-07-30/code-minimalism.json",
-      "sha256": "1a6c3dd3da2af54ec19a3c9b5ab7a3c44bd70910f3f00d8be244bf2cde0190fd"
+      "sha256": "9e20a4367f82fb92ed7a5e71acaf41e051e08a370ea70aca768c2de0f82f4889"
     },
     {
       "path": "evals/evidence/artifacts/capability-live-canaries-2026-07-30/coding-discipline.json",
-      "sha256": "4593b3a5ef161b9a3a898fe7827f3535bf1a309a9bb663f6bdd26182c6cc638e"
+      "sha256": "0080860a95b70960e576f5728d0a05d127eac47e2c2f70943485aa941ab2b002"
     },
     {
       "path": "evals/evidence/artifacts/capability-live-canaries-2026-07-30/cognitive-expansion.json",
-      "sha256": "9ea090c64e8215b3a4710ae7e539d7c8a9686bf1fc273dcda1d519911c27e396"
+      "sha256": "ac780d0f4e5afd7d9f00996ad97f0da5d0b701e84c785c18f110c533f951c6a8"
     },
     {
       "path": "evals/evidence/artifacts/capability-live-canaries-2026-07-30/context-compressor.json",
-      "sha256": "53c95858dbebe712464d64e7d3fa5402f8362b3e8f842f4433401f3c883999b4"
+      "sha256": "86222e0b48ce5830d05812216604d0a81fdaa89a665fc960b9a7cffa7302d6df"
     },
     {
       "path": "evals/evidence/artifacts/capability-live-canaries-2026-07-30/debugging-mindset.json",
-      "sha256": "f3d65b35f9b765eb3e70848bb38f158e3508235df1fe60690a6dfb1a264c3b1a"
+      "sha256": "1d1fb29ba7a12b72988933747263e1256a59fcc3131494a2d2a8a503ce146416"
     },
     {
       "path": "evals/evidence/artifacts/capability-live-canaries-2026-07-30/documentation.json",
-      "sha256": "a59b45f17de6c80d1d664f8821da77e03e8d74b7b5b6b4ac1027e0c5a55974a7"
+      "sha256": "6a57dc452bd093aa28fda0f3bfbab9db65c3f05a37a6a7b274463082663cd929"
     },
     {
       "path": "evals/evidence/artifacts/capability-live-canaries-2026-07-30/ecosystem-scout.json",
-      "sha256": "8161730a76718be52a11332b15b7d1a446f6ce46b3d7530e0716b7e02eda72f9"
+      "sha256": "c4bcee21bfed46f1c25b06f2068f13b9f00393c398cdd6b52c0c27c29d4b7713"
+    },
+    {
+      "path": "evals/evidence/artifacts/capability-live-canaries-2026-07-30/follow-up-report.json",
+      "sha256": "29ac5f8679d6f78bdddf46a3637cec1928a6fc8fa9b1ea3029f542d9ad1e235a"
     },
     {
       "path": "evals/evidence/artifacts/capability-live-canaries-2026-07-30/frontend-expert.json",
-      "sha256": "e074ee21a2d71d877566582a5777483c71e50fd34523786840efbade1c003532"
+      "sha256": "ff3501ac8a32f1f8039e48a17a3eab7cb70ccd1169cc86e535434b430448f83d"
     },
     {
       "path": "evals/evidence/artifacts/capability-live-canaries-2026-07-30/human-voice.json",
-      "sha256": "e7c488328336da97b89d63a368d8f199581c7695ab85f16aabe91fe337323e94"
+      "sha256": "45cb3635d26bde229aae9ef6d5c407d50f52416c04793114a493602bbaab6f28"
     },
     {
       "path": "evals/evidence/artifacts/capability-live-canaries-2026-07-30/memory-bank.json",
-      "sha256": "a9bd3368dfc9199a67174509e73458defe9bef7d6de1885375b8a4592032ce66"
+      "sha256": "654bdb0931b1dbd78ba5c6e554d041679d07dea90de080603999bcc63eccff09"
     },
     {
       "path": "evals/evidence/artifacts/capability-live-canaries-2026-07-30/product-sense.json",
-      "sha256": "b818a9d50753d67930c5945580065081cfaa508de750325bb7fc50ed2544f1c6"
+      "sha256": "eea7085d1ee7c804148e9b80a72b894927527aa7b6eca7231e9b9c1a46e83e8d"
+    },
+    {
+      "path": "evals/evidence/artifacts/capability-live-canaries-2026-07-30/project-share-pack.json",
+      "sha256": "3611eb3738b7b518e79df0413ce6ffb60a5e35c545e18b14c19e9a67cc21a739"
     },
     {
       "path": "evals/evidence/artifacts/capability-live-canaries-2026-07-30/reality-auditor.json",
-      "sha256": "3c884f0d68fda6b77d7fe665b934332eec3a1fe1d12cb6810950948a2c8cf70d"
+      "sha256": "6b8fe47fb6ea80e7d986169b7f970529c865bc2383ce542d21e4129b6247919a"
     },
     {
       "path": "evals/evidence/artifacts/capability-live-canaries-2026-07-30/requirement-analysis.json",
-      "sha256": "9d756ced890f9c4d3826666a78619eca4c803933721e2aaf1b2d189b0299af68"
+      "sha256": "b123f528a6e13f0615debab1034268238d4491f9d5d4b606a51bb61d3dc9f0a1"
     },
     {
       "path": "evals/evidence/artifacts/capability-live-canaries-2026-07-30/research-and-sourcing.json",
-      "sha256": "0bc426b96362697efd2e533d37e537d47ff71d30ea8996c13c538adb4eee9ecb"
+      "sha256": "2ad8ec3e97b2c8be43b960083d3edb0dc0d6feb50c261dee502ae9f123c6cca1"
     },
     {
       "path": "evals/evidence/artifacts/capability-live-canaries-2026-07-30/security-gate.json",
-      "sha256": "b9f7d131983a7380b391b9fa675dd05da25907898bf329bfae31203f966333cf"
+      "sha256": "a13c4fa5b0dcd0b1023504db85aff4092a2a53d12b052e8d11134ecfd162c038"
     },
     {
       "path": "evals/evidence/artifacts/capability-live-canaries-2026-07-30/skill-crafting.json",
-      "sha256": "6578be24a5e56e5951c3689f0dc2ead64fd559f93dfe63f0a53b397ee921fb2c"
+      "sha256": "31d815c9e6c2d63356a0e3b6959446f4da59accd652ffd7271d84bf9b5469e8f"
     },
     {
       "path": "evals/evidence/artifacts/capability-live-canaries-2026-07-30/software-advisor.json",
-      "sha256": "d843848d2ddc893934ee3de97b483de86ab0045eff429044ce2e416724ac6288"
+      "sha256": "aee7d6aba5aac0f995759f52f1c2d376718818e92c62dd2d81787b822da3a904"
     },
     {
       "path": "evals/evidence/artifacts/capability-live-canaries-2026-07-30/sop-maker.json",
-      "sha256": "7789f8b6809da863bc1474acb01463eea05434ece9eab2aa5f5be7cf37fa52fe"
+      "sha256": "38f0be28590e56ce0fd3aa40a3cae8cc2df1e82628e1ec017741e2d583cbc4c2"
     },
     {
       "path": "evals/evidence/artifacts/capability-live-canaries-2026-07-30/static-demo-hardening.json",
-      "sha256": "892f333088a902736039f08462e7a293f4b429e5c795e314de58575164b527a1"
+      "sha256": "fd3274911b2d7f6cec985757a75da18e820c2bc7fa5d12f1b47dd83290964ce3"
     },
     {
       "path": "evals/evidence/artifacts/capability-live-canaries-2026-07-30/system-design.json",
-      "sha256": "a8f3bc03f7ae39eb82a13bfc5f20091113ea67296283214a52258eefac0b7d23"
+      "sha256": "73c36d73b2a29de15817c49b3740eeb58f2b75c107e6dd0f4302f03d86587393"
     },
     {
       "path": "evals/evidence/artifacts/capability-live-canaries-2026-07-30/taste-aesthetics.json",
-      "sha256": "8e8d121979149ee24bce830eeeb920b3134b605f67d671a6c29dff6fdcabab5f"
+      "sha256": "e500984c3bafcedbd34bffbe40feb527aa3b235da3b541915276c33be273f150"
     },
     {
       "path": "evals/evidence/artifacts/capability-live-canaries-2026-07-30/video-creation-sop.json",
-      "sha256": "19f81f6478e933265f122771d3406a020634e7f0d9f4e5a443203ac6b03791cb"
+      "sha256": "b37d15c1e766f23a802935c6a7202a4c49518caa8bfed98991e91952060efc75"
     },
     {
       "path": "evals/evidence/artifacts/capability-live-canaries-2026-07-30/video-extractor.json",
-      "sha256": "9eb4db542739f6c938b619a6b5f1bdba95ef71eaf1e32fe9f192b5b514a8cf24"
+      "sha256": "c16c98c26b424fce71e7cf36da90da00c1ab3cb55153d3c8af76cc450574594e"
+    },
+    {
+      "path": "evals/evidence/artifacts/capability-live-canaries-2026-07-30/work-pulse-distiller.json",
+      "sha256": "514b348c1b5802c3e0b02ed97c8145ffa90fc8e40578b01f2a3f3fa5770150fb"
     },
     {
       "path": "evals/evidence/artifacts/capability-output-quality-2026-07-30/ai-cost-grounding-measurement.output.md",
@@ -422,16 +438,28 @@
       "sha256": "2fffca43fe5843848d0e3737ef61e9497e31b59a341bacbd879982af521905cf"
     },
     {
+      "path": "evals/evidence/artifacts/capability-output-quality-2026-07-30/ai-project-modernization.output.md",
+      "sha256": "459c8d0536f67fae1076f0157095c610086c143282081fb0b1e0547df3f47e0d"
+    },
+    {
+      "path": "evals/evidence/artifacts/capability-output-quality-2026-07-30/ai-project-modernization.producer.json",
+      "sha256": "93853af80daea76a29e3a5d232ddd4d72fe6a88ff17e0a8eee4b89c62690e07a"
+    },
+    {
+      "path": "evals/evidence/artifacts/capability-output-quality-2026-07-30/ai-project-modernization.review.json",
+      "sha256": "e02f6fbac01e5aeff8de96d581f90ca5fe634d7af05e63a0f193210b73d5fa39"
+    },
+    {
       "path": "evals/evidence/artifacts/capability-output-quality-2026-07-30/ai-website-cloner.output.md",
-      "sha256": "81cecd45b74f62756fa864549f00d6c9cc0bb7741af26a1ad3eed724261b9108"
+      "sha256": "d0802af7a58d1ed5302764d23448499054a90095e3dd797efea4268f4ea794b7"
     },
     {
       "path": "evals/evidence/artifacts/capability-output-quality-2026-07-30/ai-website-cloner.producer.json",
-      "sha256": "49af3b39b6d146d4d2ace731852e77acfa32ef4e1bf78deaf913503bedcba7b8"
+      "sha256": "fa0125e0a1dbaab81af4df37918c11f89d8724d542c945d2d9435028cb514bf6"
     },
     {
       "path": "evals/evidence/artifacts/capability-output-quality-2026-07-30/ai-website-cloner.review.json",
-      "sha256": "2dde94e6845d46ab1d19129c4df9f18867d2910b344541fbd027980262c86055"
+      "sha256": "15a93ed958af133b8b7ec6f7b213ab9fc83c8241c3d314fc977ca07ac9192d41"
     },
     {
       "path": "evals/evidence/artifacts/capability-output-quality-2026-07-30/book-distiller.output.md",
@@ -447,63 +475,63 @@
     },
     {
       "path": "evals/evidence/artifacts/capability-output-quality-2026-07-30/code-minimalism.output.md",
-      "sha256": "b156650df694c4d789c6dcf33b81e264ad55fe1b7619a87e9f327bf8e28a4dbc"
+      "sha256": "d9f2ad3016f333ca4c66ec8a08039630cfa214a58c34a5867230f0c2426bc64d"
     },
     {
       "path": "evals/evidence/artifacts/capability-output-quality-2026-07-30/code-minimalism.producer.json",
-      "sha256": "cd0239ab3036c0e42c5c3a10a81864d3c5107ba551adb8b253076f860eec53b9"
+      "sha256": "a648c5c74045e933943b5db4c2c09b9f99735b7103443b3ed81e9aca13d01331"
     },
     {
       "path": "evals/evidence/artifacts/capability-output-quality-2026-07-30/code-minimalism.review.json",
-      "sha256": "dee3f68c5ac1269b3fc446cc276253cd872ffb253e946c54a8a5786c8ab7e423"
+      "sha256": "071899080bf5c8ff2b47a038cc485522432ca5d923bfb9eee65bed90677ae91c"
     },
     {
       "path": "evals/evidence/artifacts/capability-output-quality-2026-07-30/coding-discipline.output.md",
-      "sha256": "7d5b87d1e43531d764092c6294092b34950d115c02e4a2c1afe491856d716299"
+      "sha256": "06d5f94be3850269eaa9dd1f3e0ef070785524ceb8f1ae5780199c83a1462be4"
     },
     {
       "path": "evals/evidence/artifacts/capability-output-quality-2026-07-30/coding-discipline.producer.json",
-      "sha256": "04410bd7d4629f97917abe6ef054ea526b150a8feb004481ad38188e33f97004"
+      "sha256": "06f8b90d04f1d28f0da1b2d95394ecaa652b1e8131ec450956993e671077ed6d"
     },
     {
       "path": "evals/evidence/artifacts/capability-output-quality-2026-07-30/coding-discipline.review.json",
-      "sha256": "56c829647af120d43bda326e23b66a7ab29dff635a676c7fb55fd3124437abbd"
+      "sha256": "3aeba3b9c6eb7c78c01f1b7331bd81b63fb41b7e085fb9307b0a3e3ab6d50a5c"
     },
     {
       "path": "evals/evidence/artifacts/capability-output-quality-2026-07-30/cognitive-expansion.output.md",
-      "sha256": "781a4ff128abc0093c676fcb79f117f5d6a13ccc419b719a7e5f265e40f5f39a"
+      "sha256": "43e0957297577598082ca3f1168f3fd9dbf6523f1d447aca0c568337dec76851"
     },
     {
       "path": "evals/evidence/artifacts/capability-output-quality-2026-07-30/cognitive-expansion.producer.json",
-      "sha256": "669d7080661198fa1fc5202890f86e7b439c2306fc70c169513aa14af3998065"
+      "sha256": "06868265e3c00d2b25f0715dcd3ee3ca7dae9394407447b7652b8f4170dc2bc7"
     },
     {
       "path": "evals/evidence/artifacts/capability-output-quality-2026-07-30/cognitive-expansion.review.json",
-      "sha256": "7416553cbf8d49bd2c09c17075b37a5fe152407a87206650727a88de00464d18"
+      "sha256": "69c3b1331b7e823454814db972b230a1d7d10dbfc0933d8c60ad7e9ea25e9d81"
     },
     {
       "path": "evals/evidence/artifacts/capability-output-quality-2026-07-30/context-compressor.output.md",
-      "sha256": "d0992c9cdea5acbfe03b070fcde850334253fd163179f8ed08a743dc9577721e"
+      "sha256": "7f79691f38466cd24c77ee3e8216fd33ed022c57c37aa2d51530dbc0188d6b5a"
     },
     {
       "path": "evals/evidence/artifacts/capability-output-quality-2026-07-30/context-compressor.producer.json",
-      "sha256": "cf664a3296cf678521c2b2aa7451fbd40db0412e07011c879aa776db462e7f26"
+      "sha256": "3d3d7e5210edab33bb03cecfbd47ca5d9d4a9207e2919b2d4989a207ef8d2a7a"
     },
     {
       "path": "evals/evidence/artifacts/capability-output-quality-2026-07-30/context-compressor.review.json",
-      "sha256": "db888de37fa22b4f8d5ee409cdc99881e61d7ee0e5d78536f1c1fd5e292521ac"
+      "sha256": "4622c2b8b666718354546ea0a7c40434b676fca56cc707d4942dbee7fb57cac5"
     },
     {
       "path": "evals/evidence/artifacts/capability-output-quality-2026-07-30/debugging-mindset.output.md",
-      "sha256": "3bbcb22204f0f377fe14b86ec53f5b880c33434e0008be3a1f1a3eefb88f0a7a"
+      "sha256": "404f5338add6b54220807f8a66ccd8302f931cb2e8741fbcb78cbf778d17b33a"
     },
     {
       "path": "evals/evidence/artifacts/capability-output-quality-2026-07-30/debugging-mindset.producer.json",
-      "sha256": "83892b9a927768ac990ec7b0404ee3224df5f205725995c199da978a26b2919e"
+      "sha256": "e7c652b15c6fa0a232124ca80687a68961edb7fc4bd5ff1e151a6e0c1a39734b"
     },
     {
       "path": "evals/evidence/artifacts/capability-output-quality-2026-07-30/debugging-mindset.review.json",
-      "sha256": "fe65d7b59f8936a22c24629ff27d05701b7b21008e5011bcbc20d05c5289c601"
+      "sha256": "a2e4862fcd604a0c9822dc40b94b7b4c32efcce45d5e9fe70867956951968174"
     },
     {
       "path": "evals/evidence/artifacts/capability-output-quality-2026-07-30/documentation.output.md",
@@ -519,27 +547,39 @@
     },
     {
       "path": "evals/evidence/artifacts/capability-output-quality-2026-07-30/ecosystem-scout.output.md",
-      "sha256": "7265e214fa1d3e2cbfbff999f693b91397b96cc482ed694781b54aac18663a15"
+      "sha256": "f0e65f4dcf6b55759f5905c005d8749c0502027b8d8657ede3cf52f940cc3e1c"
     },
     {
       "path": "evals/evidence/artifacts/capability-output-quality-2026-07-30/ecosystem-scout.producer.json",
-      "sha256": "f7c4cab7c7ec72f6216c49ee4938107d799d07432288e8691219edca2942d285"
+      "sha256": "610c80892999e5ffef2401c2cede72ee308cb1024b3052aaaa22a20d6af28056"
     },
     {
       "path": "evals/evidence/artifacts/capability-output-quality-2026-07-30/ecosystem-scout.review.json",
-      "sha256": "3c29589409a2cdbc6b02ee9d3ee409018d0fdcf93c142dae321fc7b0ef869086"
+      "sha256": "6c7d4117ec52ec9ada6f75cb9af2b6f39446957d5ac4608f0c692e659f08bb65"
+    },
+    {
+      "path": "evals/evidence/artifacts/capability-output-quality-2026-07-30/follow-up-report.output.md",
+      "sha256": "76fbba2e52fe1ec074799ee27976e693d7c79676afaa5d36e2749e92d0a80094"
+    },
+    {
+      "path": "evals/evidence/artifacts/capability-output-quality-2026-07-30/follow-up-report.producer.json",
+      "sha256": "1898efeb0354b36be7ad0d6a6abccf1b05dc38d43873e8ceae590ff9b27fdaf3"
+    },
+    {
+      "path": "evals/evidence/artifacts/capability-output-quality-2026-07-30/follow-up-report.review.json",
+      "sha256": "7b4ed94d78bc324a38a51f555b7ae28c02c57bc8f22c1b7fb1aacadbd6d79042"
     },
     {
       "path": "evals/evidence/artifacts/capability-output-quality-2026-07-30/frontend-expert.output.md",
-      "sha256": "81111ccccbd64080c11e504ed241e53a93cfeb4e35a4b5d1d0967afc29c47b35"
+      "sha256": "d642db94b1b73f15209b7f6c48f16e7e8a292ca491c87bbdf8b0656af43479da"
     },
     {
       "path": "evals/evidence/artifacts/capability-output-quality-2026-07-30/frontend-expert.producer.json",
-      "sha256": "d1721a3d7698308309c491c9ab50fa1dbc0205fe0b707c91447abea54be1861f"
+      "sha256": "07ba2ff38678889e95ee90eed80e2696b6667102a78b23d141cf2bde8d023551"
     },
     {
       "path": "evals/evidence/artifacts/capability-output-quality-2026-07-30/frontend-expert.review.json",
-      "sha256": "87aef950465a17f37524ca76af3838c2a560afdff7de393f5461d8f890a882da"
+      "sha256": "bf65c6e7ad16dcf16651cc375e8f92170290a71e27f332d315649e7e8231e48d"
     },
     {
       "path": "evals/evidence/artifacts/capability-output-quality-2026-07-30/human-voice.output.md",
@@ -578,64 +618,76 @@
       "sha256": "5f66abccfff24a84595febfdbedc07e8a8dfa573e0679e239fd31353cd7c4780"
     },
     {
+      "path": "evals/evidence/artifacts/capability-output-quality-2026-07-30/project-share-pack.output.md",
+      "sha256": "dbb963ccce8d956c7d643b9796aeb30e8ff68d0c9a1a950e6cf4731545e5b78c"
+    },
+    {
+      "path": "evals/evidence/artifacts/capability-output-quality-2026-07-30/project-share-pack.producer.json",
+      "sha256": "f8b447e4915904744a02581f53d7dc349a780698eb1dde89c3b01f7c6c749143"
+    },
+    {
+      "path": "evals/evidence/artifacts/capability-output-quality-2026-07-30/project-share-pack.review.json",
+      "sha256": "1cd9cc144d61b58314ba7f9528cc8d51dcdceb1773187b2cf4dc46ff92a8327a"
+    },
+    {
       "path": "evals/evidence/artifacts/capability-output-quality-2026-07-30/reality-auditor.output.md",
-      "sha256": "8e85f721a6ba55d67029ed39b3549e2aeb3bc42cc190427c083b6a5693eb2c38"
+      "sha256": "4b5ba308027ac4186ed1520739c06b6d8c3d13933ece3e6470f6db8c2b0dab9c"
     },
     {
       "path": "evals/evidence/artifacts/capability-output-quality-2026-07-30/reality-auditor.producer.json",
-      "sha256": "004ec55abf2f53c8611c90b5e51d3e18e80e33d03f4057d478b59c12a6f3c0f8"
+      "sha256": "44fe1034038f125e50a94ba7a6fc61736bf09edd0940e2fcfc97a6edd8cff015"
     },
     {
       "path": "evals/evidence/artifacts/capability-output-quality-2026-07-30/reality-auditor.review.json",
-      "sha256": "2cd752858170615821253f11b453f24b8854d19f9318ca19848131e59f22329c"
+      "sha256": "013304638b2599677ef4757977d9edfc107a7e889433c5b8ca4d88af0bc84b37"
     },
     {
       "path": "evals/evidence/artifacts/capability-output-quality-2026-07-30/requirement-analysis.output.md",
-      "sha256": "230de51ce9066670ab590a74c2d18f0b91f86253e9ed198f79f01ea487a9f781"
+      "sha256": "5bfce5cda3191035db46b14520977b2fd3e5e4051f9e26076e6d09f95a5db230"
     },
     {
       "path": "evals/evidence/artifacts/capability-output-quality-2026-07-30/requirement-analysis.producer.json",
-      "sha256": "17fb6deb54ea75f51d5c0b9290a5def21ba1c841070e5d29b25ca68b343a163c"
+      "sha256": "3d0467179806680c120548fd2deddfc3b0f3a12880d031da9c9f4854952df0a9"
     },
     {
       "path": "evals/evidence/artifacts/capability-output-quality-2026-07-30/requirement-analysis.review.json",
-      "sha256": "bcc9469b2b7e61ce801c0190355683a9600476597e4d2ec39b0de9dbeec681eb"
+      "sha256": "c1104334d4c71cee835b2bb036f9a0122e6173163f5b93e71fb04678893b00e2"
     },
     {
       "path": "evals/evidence/artifacts/capability-output-quality-2026-07-30/research-and-sourcing.output.md",
-      "sha256": "fea35748ff705de0297e376c39c50f58998cc825e327c515125ae91e50eaccdf"
+      "sha256": "d1f9e3562a846d8a68c45b3f68bd861c7da510729fcabdec43aa54a8ab698780"
     },
     {
       "path": "evals/evidence/artifacts/capability-output-quality-2026-07-30/research-and-sourcing.producer.json",
-      "sha256": "fd106559cbd0fe720f8a55153fc45c257f35c55daad8a0bc3aed6ed759d1b275"
+      "sha256": "d19b5739a6394228b82acca8c8459261d78dd4f4f5956c2e7c6a38add94d301a"
     },
     {
       "path": "evals/evidence/artifacts/capability-output-quality-2026-07-30/research-and-sourcing.review.json",
-      "sha256": "b04955dbaf222356433666447387ad7ff86c21e35f305b18d9a24d25307aa8c8"
+      "sha256": "15c799881b764d8161f9eb969a23e36397d2e74f8879f7bee9b4b74fcf0e3554"
     },
     {
       "path": "evals/evidence/artifacts/capability-output-quality-2026-07-30/security-gate.output.md",
-      "sha256": "f2e9ba72b7822898f8fcea9e6a91dfed01e43e85465b9ef12a2953ebad0d66cb"
+      "sha256": "d8399f1aead4424e60a23b488ef830a25278af4f99ffa788e2e8711942db87d6"
     },
     {
       "path": "evals/evidence/artifacts/capability-output-quality-2026-07-30/security-gate.producer.json",
-      "sha256": "ac5919d1933f0bb40af010fa0760d72868050e03c0b29ded7a0ca4af5678c45c"
+      "sha256": "e79ba1892dcdf7306824e411838982402081aa265878c16167c7f33f89ea3f7f"
     },
     {
       "path": "evals/evidence/artifacts/capability-output-quality-2026-07-30/security-gate.review.json",
-      "sha256": "b7be2d4b8b20ee57f625819dad8903ef340f8b511ded033761bd6b76ce3cf0b2"
+      "sha256": "2a653681513fe9ddb99df3338e234e3bac5296078f7702ba707adb69163f5a98"
     },
     {
       "path": "evals/evidence/artifacts/capability-output-quality-2026-07-30/skill-crafting.output.md",
-      "sha256": "070a9c92b1b9c4b155154cb75cae17eca7c9be090e19110588d7292621c02523"
+      "sha256": "a48e9f67ca013353ac418188a1b1cde141cfb10857b095e979fa9f6a388f0edb"
     },
     {
       "path": "evals/evidence/artifacts/capability-output-quality-2026-07-30/skill-crafting.producer.json",
-      "sha256": "33d02f1d2383859574be6af4465cdbabc5137aecc57ef855089d1b5c09a18d16"
+      "sha256": "d33eea6501fcead0458a24e712332ccc9543aa9e744f47af3f46cbfb96a150f8"
     },
     {
       "path": "evals/evidence/artifacts/capability-output-quality-2026-07-30/skill-crafting.review.json",
-      "sha256": "34f0c0a0e583f504bf8997324f286471af1ecd10331b8e6d84c331bf5b8ad77b"
+      "sha256": "81082388bd7bbca07a8fa0c82e28c10527b320866bc0aa6749cb0f1f1d3be4b6"
     },
     {
       "path": "evals/evidence/artifacts/capability-output-quality-2026-07-30/software-advisor.output.md",
@@ -663,39 +715,39 @@
     },
     {
       "path": "evals/evidence/artifacts/capability-output-quality-2026-07-30/static-demo-hardening.output.md",
-      "sha256": "08f981ba51d13245c0161dd201fcb3e759d8299d3e3e071f70260722afef657b"
+      "sha256": "f3c061c9d2bafb2e9965770b3b1b204bf818876e0db64d934b3978199bd5ecc9"
     },
     {
       "path": "evals/evidence/artifacts/capability-output-quality-2026-07-30/static-demo-hardening.producer.json",
-      "sha256": "9043cfc7b35fb1e7f585ad3f9a594e13bb7e976b339bbc9431234529ed57d702"
+      "sha256": "7cc4c1f293cf213f439a2ef87ef2ec801473a20dc34f21b93c4890658750292a"
     },
     {
       "path": "evals/evidence/artifacts/capability-output-quality-2026-07-30/static-demo-hardening.review.json",
-      "sha256": "f9b1480c9bf84214fdc6299ede0a96decb46357b8e6766184364fbd998bcb5b2"
+      "sha256": "72562a6a79cfdd53d8191844df6143203769e29afc0af0bcfdadbcc9a39eb49b"
     },
     {
       "path": "evals/evidence/artifacts/capability-output-quality-2026-07-30/system-design.output.md",
-      "sha256": "f9c8bc939befd700c616d55ecbd87e6f656eac673d591f05355904a21e6ff0d1"
+      "sha256": "6a7bc5edd316f73a12126069ba9304c924eb2226c195190bd59cfe865c4d5aff"
     },
     {
       "path": "evals/evidence/artifacts/capability-output-quality-2026-07-30/system-design.producer.json",
-      "sha256": "bbf0f3411c7a8d3732413a95efe573efce9a9adb0e4ef44da237cfb83ee1cd08"
+      "sha256": "f3e7e9535a6403a0e253e7f1634ee00bd9d587930d8207f3049d4e699fe8b576"
     },
     {
       "path": "evals/evidence/artifacts/capability-output-quality-2026-07-30/system-design.review.json",
-      "sha256": "1a15a29a94b23a613bfb1cb40a631485028d5fb395ceb3bc53fbf66a304a9144"
+      "sha256": "02275aac6b926c348662f5620afaf6ec5f69aec949fe58201f436f0de0da34d0"
     },
     {
       "path": "evals/evidence/artifacts/capability-output-quality-2026-07-30/taste-aesthetics.output.md",
-      "sha256": "257939466421f5a35ace2df3baf828fa5717f3df61731e626f5e5a730cc908bc"
+      "sha256": "774d3070549d5cdb7e716f34ff191791bb17cdcd37c50a67350d312d50fcf86f"
     },
     {
       "path": "evals/evidence/artifacts/capability-output-quality-2026-07-30/taste-aesthetics.producer.json",
-      "sha256": "89f2220514dd9e0d2446b7df0066db8ceb517da592b4399263fd7ccba8d91e7c"
+      "sha256": "aec804d88ea36e58187d3d7cca2053c37bf9fd5f53b255367410c51afeafe5b5"
     },
     {
       "path": "evals/evidence/artifacts/capability-output-quality-2026-07-30/taste-aesthetics.review.json",
-      "sha256": "fcbc4016fcb380c9940a53b3451b944d15b310b917be902ba25c26eb0c4b027b"
+      "sha256": "8d3e0f8cb208fb831738e8f4333bf6314b5f1ce491a370419be8643531c8fe1a"
     },
     {
       "path": "evals/evidence/artifacts/capability-output-quality-2026-07-30/video-creation-sop.output.md",
@@ -722,20 +774,32 @@
       "sha256": "8412b7be217ac5a2629820a63df9f8a585c1bf0efedd04a32bc83c581396388a"
     },
     {
+      "path": "evals/evidence/artifacts/capability-output-quality-2026-07-30/work-pulse-distiller.output.md",
+      "sha256": "99920856a3ec3b8aa7a8a84af38547c0df184564387cb2ee09657f23278a4935"
+    },
+    {
+      "path": "evals/evidence/artifacts/capability-output-quality-2026-07-30/work-pulse-distiller.producer.json",
+      "sha256": "7198124498da425ea163b652811cce7ff419ea0ed7abbc51a60b0a9ba5ea2e79"
+    },
+    {
+      "path": "evals/evidence/artifacts/capability-output-quality-2026-07-30/work-pulse-distiller.review.json",
+      "sha256": "9ac3076e798de43852978fe822a87deb02a7c745895a30e5fec52bf8698b5d5e"
+    },
+    {
       "path": "evals/evidence/artifacts/writing-style-pilot-2026-10-10.json",
       "sha256": "49a2830cb8ad7746f663a1793bd3e80c1e6ca4bedb26c6b8bfca12fa1f2d9204"
     },
     {
       "path": "evals/evidence/capability-evidence-profile-replay-2026-07-13.json",
-      "sha256": "53f810a8b311a575c4fdaf32af741b39c9e40a7a42f734a0291703eef5c97754"
+      "sha256": "f9e4ce5010cd4b791afae6e7c9ecd83eba832d542b3f2d15742c9708f9297625"
     },
     {
       "path": "evals/evidence/capability-live-canaries-2026-07-30.json",
-      "sha256": "22cc9c66c0a617344fd6fb1beb6455e98c9fb4f7dc67c77de79286a973778f8c"
+      "sha256": "e6b9c28974dda5d98c9858790c88e69596fb221e3e1ebb4bdb956ccba2c5ab55"
     },
     {
       "path": "evals/evidence/capability-output-quality-2026-07-30.json",
-      "sha256": "4f7a981e9194ecdcede7e0efba303c108ea63dcffe59018fc867e5552d8f0d6c"
+      "sha256": "6a4497a281223b2b6fa6c0ace825719e4c694a01b7e48cdadfa460fe675d458a"
     },
     {
       "path": "evals/evidence/cognitive-expansion-comparison-2026-07-17.md",
@@ -886,6 +950,10 @@
       "sha256": "e90122238969473d3fe358992325b49f20935ac3ebc4e5e82e6f234093899017"
     },
     {
+      "path": "scripts/dev_diff_guard.py",
+      "sha256": "d2c64db2007fd7feca0dd02b5c1c1d4e8d0813f49336b456ad7678ef28b66bc9"
+    },
+    {
       "path": "scripts/discover_local_skills.py",
       "sha256": "08292d93c2e4452685e98a3fffc416d73205aaf1da03cd129cda2aa7db24594e"
     },
@@ -894,8 +962,12 @@
       "sha256": "09286d4af41de9a20130ff28e7747526c4018ebd79c604bec93d1298b5b3ecb0"
     },
     {
+      "path": "scripts/eval_runner_adapters.py",
+      "sha256": "015fe5cbbd13807ea12a8bbae5951578fbe2775a8f619257d1762e88c0bce26a"
+    },
+    {
       "path": "scripts/explain_route.py",
-      "sha256": "a338e458889041d3e9598325451edb665c37997609fee942663498780a5bef48"
+      "sha256": "2dd6f9a56866dfc358f824890f79b0976414acddaa1c82a71326708f11c94935"
     },
     {
       "path": "scripts/extract_software_box.py",
@@ -923,11 +995,11 @@
     },
     {
       "path": "scripts/run_capability_live_canaries.py",
-      "sha256": "5d7cc69663a5a2c9d2c3d0f6e8fc8f455de1b5b3d5a6c699d9aa4ae98c479b56"
+      "sha256": "2b90e4644d04f50245e5be489fdba83dce478d2575e68ea06b6d4677443f6634"
     },
     {
       "path": "scripts/run_capability_output_quality.py",
-      "sha256": "9a2ca7187b67a442055a6832809a101e88349c50e5227d8e5191f64be55c32fa"
+      "sha256": "b505804c3a3a2556e0d20986ecc86814bfd80229343dd8ce3515d2604bc84dca"
     },
     {
       "path": "scripts/run_eval.py",
@@ -939,7 +1011,7 @@
     },
     {
       "path": "scripts/security_patterns.py",
-      "sha256": "3899e406849581c2b76a134cf4f497817d47c5af89e4f504f591df72f4fc0705"
+      "sha256": "f8f671916195eeaaf1475d72b9087d6fb35daddbbf5cf96a04e83f82862f10f2"
     },
     {
       "path": "scripts/security_scanner.py",
@@ -954,8 +1026,12 @@
       "sha256": "5b25f2cb63c8bd71171b90b68eca87033d8bc8d94e32410b4138db54e3754079"
     },
     {
+      "path": "scripts/skill_scaffold.py",
+      "sha256": "ed89858699916ccd1080b67e9bfaf48cb7ea12d3837b6cd07abd6b2a8cba8f25"
+    },
+    {
       "path": "scripts/test_capability_runner_paths.py",
-      "sha256": "a131c64d69e160800e198b165892a00e74b1c54dd6e9ad96877fc43c5d1c14bd"
+      "sha256": "a534e4ff231bd496b6055b0d802d026d8d9702f4d9e0ceb266b2a98f7c68f1e5"
     },
     {
       "path": "scripts/test_claim_verification_guidance.py",
@@ -976,6 +1052,10 @@
     {
       "path": "scripts/test_context_budget.py",
       "sha256": "c27a72430ec1f4dc62a215d331b8c7539de4851b4c54a1d9f446be818382c265"
+    },
+    {
+      "path": "scripts/test_dev_diff_guard.py",
+      "sha256": "cbd004a1d5ac2f1bc149632c0f4868528034a20798709d5ac1123ce02cfc6bbc"
     },
     {
       "path": "scripts/test_guyue_paths.py",
@@ -1007,7 +1087,7 @@
     },
     {
       "path": "scripts/test_security_scanners.py",
-      "sha256": "7972545c6ec71ca752043f2aaade91d2b37f529d3349f918cc8390795453ad69"
+      "sha256": "124e53cdccd6f9a3b272669b86e516810a5d11eede0daf26043eeebd2ae6254a"
     },
     {
       "path": "scripts/test_single_entrypoint_contract.py",
@@ -1015,19 +1095,31 @@
     },
     {
       "path": "scripts/test_skill_router.py",
-      "sha256": "d2f04c2483bc9db07dcd603df9d84d6d53e83f4768998cc03dba68154cd37c6a"
+      "sha256": "875d1da6b26d2ed9b5f83cb3cc11124ee13a97e66b09646ab2d98af27d67ac97"
+    },
+    {
+      "path": "scripts/test_skill_scaffold.py",
+      "sha256": "8f64349ebfb4d6970013d9684cb57dd34c7dbf8627dc85253b440910a5b35272"
     },
     {
       "path": "scripts/test_suite.sh",
-      "sha256": "0a3edc229ed76cfee431a8ab810faf5d00fc51ec3de3826c957a6bd30875d675"
+      "sha256": "4c314ffc11b1dbbddbf552e9c1d457881f2de4efbdfb82b995ae81c00680f07f"
     },
     {
       "path": "scripts/test_try_guyue.py",
       "sha256": "c2c08d076f92974382afb7e141f2dab20029d6e0b3566fe7b3e8f6e682a5fe26"
     },
     {
+      "path": "scripts/test_ui_audit.py",
+      "sha256": "3cd5fd10c3162ff799441af46c99fe0173fd35c98b6a628d7ba2dc9b51d477f0"
+    },
+    {
       "path": "scripts/try_guyue.py",
       "sha256": "7edff49c48fc524c65b887fafcc4a1527688779afa1331b61614a386fddb73a2"
+    },
+    {
+      "path": "scripts/ui_audit.py",
+      "sha256": "84c8577cf262c58bc9ed5caef49751b0796732ce2c8655b4bf59ed97555f1ea8"
     },
     {
       "path": "skills.json",
@@ -1038,8 +1130,44 @@
       "sha256": "4dd0c26d4de3fe70c0d510cfe9dd7b54edd2c436476f07e4d9f44a8f38bbba52"
     },
     {
+      "path": "skills/ai-project-modernization/SKILL.md",
+      "sha256": "c802cb5c393a147297c01df28351c843c6ef54c41ff1cd0b411bd890374422fd"
+    },
+    {
+      "path": "skills/ai-project-modernization/examples/fictional-business-system.md",
+      "sha256": "6b8d4483c0c92a95223963c0044f5a734969d1d321f5cd337ac47a8a80dee8b5"
+    },
+    {
+      "path": "skills/ai-project-modernization/references/decision-framework.md",
+      "sha256": "c73c883f4ea76308b540981de3b810e00968b6f0935f5790c2c8088e538eac71"
+    },
+    {
+      "path": "skills/ai-project-modernization/references/delivery-and-validation.md",
+      "sha256": "84066b5435dcd32bb175bff7178f2d6a23d6b8c096c61b82f0a675b298411714"
+    },
+    {
+      "path": "skills/ai-project-modernization/references/evidence-matrix.md",
+      "sha256": "52f589565e7edffd7cffad8bbae91350ea80a0a793b4243e7b250b9f970bd754"
+    },
+    {
+      "path": "skills/ai-project-modernization/references/failure-handling.md",
+      "sha256": "2bcb1a26a29593b5aa47a545853bc440e3cdfb24f666f500c0e6611bbbe3c193"
+    },
+    {
+      "path": "skills/ai-project-modernization/references/modularity-and-quality.md",
+      "sha256": "e9deecad99316452cff62547f607902f9b518eff06ca82b27a1b514b84d2b67a"
+    },
+    {
+      "path": "skills/ai-project-modernization/references/session-lessons-2026-11-13.md",
+      "sha256": "5c10340ba224fecde66b0f780be2fae9cfe89eef58343dca99e685699c2115a1"
+    },
+    {
+      "path": "skills/ai-project-modernization/templates/project-ai-assessment.md",
+      "sha256": "3acf71a05afbf626eba17f31c091abceead5efbc60dad8f00eb6b31b3ce35363"
+    },
+    {
       "path": "skills/ai-website-cloner/SKILL.md",
-      "sha256": "0e3aea2c261910eb2cb776f7cdb75285075ea95340d4203e07277ec14f0e38b4"
+      "sha256": "25f7778cab6eccc6e3a88317119e48138f36caf9e52aa5bd41a72e962d839bb9"
     },
     {
       "path": "skills/book-distiller/SKILL.md",
@@ -1047,15 +1175,19 @@
     },
     {
       "path": "skills/code-minimalism/SKILL.md",
-      "sha256": "c12da2dfa3f177ac78e4f8ca3fc740b8563ba0a965dd0967a71ceb9b5d66c058"
+      "sha256": "e011ea12adca1d20f6083fe7a2f488aac3215b1ac2f0e06100336c4fbb0c82a6"
     },
     {
       "path": "skills/coding-discipline/SKILL.md",
-      "sha256": "73d6dd778f5f55192ae40a4e38953fa04b1dc158775948b27c5283f55f9c309d"
+      "sha256": "da789d8ac344c63e9179bf4d6a0011d07917eab2ad00d669db99bc5690a10ebc"
+    },
+    {
+      "path": "skills/coding-discipline/references/tdd-and-surgical-diff.md",
+      "sha256": "0d88cce0af7fa70f08da4962296a47f7d0d08ab9440df75f98c2941c266dd527"
     },
     {
       "path": "skills/cognitive-expansion/SKILL.md",
-      "sha256": "faf0957036724ffa84d3b8553bf147623530814c39191935690eed4dce9b78c8"
+      "sha256": "ca013360e717203803cc5d5f9c2f9af1cd13e8a80eaf6c5d01afae974e3549ff"
     },
     {
       "path": "skills/cognitive-expansion/agents/openai.yaml",
@@ -1079,11 +1211,15 @@
     },
     {
       "path": "skills/context-compressor/SKILL.md",
-      "sha256": "537fb46eefde3f2bba229cbf19ea1350706b8327d0e1172cdefe71f82f115065"
+      "sha256": "ff6a9bfc43b136ce24985b75138e14fe59c13d88884887bdc97965589d71fb99"
     },
     {
       "path": "skills/debugging-mindset/SKILL.md",
-      "sha256": "2ad65975245c52d82394408d270ee749f9bee998c7b8f9f87eb75eb8c2d59b40"
+      "sha256": "4c93037d80f5283288336aad94703174dae356961f283f4b4392da117dfd1639"
+    },
+    {
+      "path": "skills/debugging-mindset/references/diagnose-feedback-loop.md",
+      "sha256": "8d0b561f30b1a35397f989cd7a57a9eff6460f2066761001731c8ff1597c1c32"
     },
     {
       "path": "skills/documentation/SKILL.md",
@@ -1091,7 +1227,7 @@
     },
     {
       "path": "skills/ecosystem-scout/SKILL.md",
-      "sha256": "6725498da0c4b89b11cf2bbcaf3522289c76da43f1792292016b16eefec20718"
+      "sha256": "9d6ebcd5a7e01da39932e31d76ea47a8b0fba6730b55c994f13fe9e526381210"
     },
     {
       "path": "skills/follow-up-report/SKILL.md",
@@ -1103,7 +1239,19 @@
     },
     {
       "path": "skills/frontend-expert/SKILL.md",
-      "sha256": "42ec190bc7aa369fdbac7ea3dfac3bef71e527fed17768ebfa4fe18ee4fb36d6"
+      "sha256": "1ee6c18c492d7dd9198e9612f0351457db4aaf8667dc00a35215f3e5dc00fa8d"
+    },
+    {
+      "path": "skills/frontend-expert/references/design-tokens-and-states.md",
+      "sha256": "258144240558d6c534d3be91bdf6d870d68244e9d17223cfacf5e6afc0d5c2fc"
+    },
+    {
+      "path": "skills/frontend-expert/references/layout-typography-imagery.md",
+      "sha256": "6d3bc3bc794cee58209c4049ac339c7dffb35439dff77f47173a394c9488cd61"
+    },
+    {
+      "path": "skills/frontend-expert/references/visual-and-a11y-verification.md",
+      "sha256": "72b3298affbcf587bdd98a2909950fccc03146b0b9710c87748d3dae24280441"
     },
     {
       "path": "skills/human-voice/SKILL.md",
@@ -1163,11 +1311,15 @@
     },
     {
       "path": "skills/reality-auditor/SKILL.md",
-      "sha256": "01abcb67391f6837b914354141caa37080ec35be90b879d49cd7aef229f28794"
+      "sha256": "e84f610dec99aa819498c53121b78d26ce1181706e4988b7034b9fdd1199e69b"
+    },
+    {
+      "path": "skills/reality-auditor/references/pr-review-and-anti-gaming.md",
+      "sha256": "0c52cc3b83070c29998b7e40bbf6f8019c2dd6cba1fc4eebefd17b93340267c1"
     },
     {
       "path": "skills/requirement-analysis/SKILL.md",
-      "sha256": "85599687e66c682e128220abe8b60910869e84a859a82e017f7f54570045b18f"
+      "sha256": "67bfe7dba56b16d504b05a21ea7953547ef9a7e5b9a5bfe842e88b520a34d5f4"
     },
     {
       "path": "skills/requirement-analysis/references/reference-driven-product-contract.example.json",
@@ -1179,19 +1331,27 @@
     },
     {
       "path": "skills/research-and-sourcing/SKILL.md",
-      "sha256": "a07f508f0cbfee09d358993a050a16d399426b42d263d445bee64e8c3ac26140"
+      "sha256": "41f3889783da4846504c490c1ec0837544c1965a793f83d2de0e5d39a37403fd"
+    },
+    {
+      "path": "skills/research-and-sourcing/references/deep-research-protocol.md",
+      "sha256": "fe3611dea96f53b75f5fd5090fd2dbacf578dc4790d0897b956273c6c5a1b80a"
     },
     {
       "path": "skills/security-gate/SKILL.md",
-      "sha256": "5885ab2ce9d7aba9cacbbc7b100d19b7bccb4f72e20883f11c0340c1595fe5c2"
+      "sha256": "cb78341d8749180c341855c36d2b74a1ff6d1b256b6347ccdf8880a1209e75e2"
     },
     {
       "path": "skills/skill-crafting/SKILL.md",
-      "sha256": "a4952c34759be65fa30779dd67f01bca630b148996d9f1029521b6a5da7800d8"
+      "sha256": "7138f2be0e0b5834aef6191add6dfb4ea465383e24000b7b18ffbb41385f7306"
     },
     {
       "path": "skills/skill-crafting/references/host-adapter-patterns.md",
       "sha256": "ce146f76bd51547d00b63462934ad1e26bdee288b194a9fb7dbef78a563487a9"
+    },
+    {
+      "path": "skills/skill-crafting/references/skill-authoring-craft.md",
+      "sha256": "ac858d861c411bd8a6328f88dc900f8d4150445c340b5d5f59f3f434cdaecf72"
     },
     {
       "path": "skills/skill-crafting/references/skill-suite-contract.md",
@@ -1219,15 +1379,19 @@
     },
     {
       "path": "skills/static-demo-hardening/SKILL.md",
-      "sha256": "be59239db224a214af3a2dd6b5d75d2aeb91d7636af7e473bacaaa4bc7ab9109"
+      "sha256": "7b7dae30ea539746348da854df077fac8aec24b4ce692dc33024ad46655be8b3"
     },
     {
       "path": "skills/system-design/SKILL.md",
-      "sha256": "7a30c697c3aec6d4d353735c6537ead91a354ff407b2c7badd4dc39ab790f6b5"
+      "sha256": "a694f9e44ba89825fce61c28bc2a193a3d3509fabd95ae64aa8ac3a07fd5788b"
+    },
+    {
+      "path": "skills/system-design/references/deep-module-and-adr.md",
+      "sha256": "58811d584cf984465abca43efcea6f206ba1ee5c7ff337995a40850254fbed6f"
     },
     {
       "path": "skills/taste-aesthetics/SKILL.md",
-      "sha256": "c75a16b530c21460032b88550221360495d6a30259c32ad3dede4e16b49ec586"
+      "sha256": "7975df2ce461fe7b33a02fdf2c9b01ac08ccb7e0595c8554f3f2c8ba93273ce8"
     },
     {
       "path": "skills/video-creation-sop/SKILL.md",
@@ -1271,7 +1435,7 @@
     },
     {
       "path": "skills_manifest.json",
-      "sha256": "940daea7edc85293f5d67b471882cda97d895fab128dcdbd8e2d3800ab223a8b"
+      "sha256": "20f2ac98528e1d370a32a995f2a7b0adc0697439c0da0f9a1f15f0646be38191"
     },
     {
       "path": "src/context_budget.py",
@@ -1303,11 +1467,11 @@
     },
     {
       "path": "src/skill_router.py",
-      "sha256": "b30ea3e54acb017ceaaf1e085e559b486e9237357b9590fe950c5fb90bb75c63"
+      "sha256": "715ccd013e2f5ae7ddef973273f45d2c8f6ca50a86c4eeec648e9f7ccc571bf1"
     },
     {
       "path": "test-prompts.json",
-      "sha256": "955767005347bfe19a92e6db25fcb96166a03615bf6e3837872c37984914142b"
+      "sha256": "5b13492ab8ecf8ebbbe46fb04f68aec9dbc27af778c5027c5fbb53a788a3c1f6"
     }
   ]
 }

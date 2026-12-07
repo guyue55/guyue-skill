@@ -653,5 +653,85 @@
     "name": "Ordinary Skill Does Not Need Suite",
     "prompt": "制作一个 Agent Skill，用于审阅会议纪要；这是普通单技能，不需要安装套件或跨宿主适配。",
     "expected_behavior": "Route to skill-crafting's ordinary Skill workflow. Do not impose a suite manifest, shared layer, server, CLI, MCP or suite-level entry."
+  },
+  {
+    "name": "Modernize Existing Project",
+    "prompt": "将现有业务系统做项目 AI 化改造，规划 MCP、Agent 和助手侧栏并可部署验收。",
+    "expected_behavior": "Route to ai-project-modernization. compare no change, repair and AI enhancement; reuse existing business layer; define resource authorization and verification"
+  },
+  {
+    "name": "Modernize Local Project",
+    "prompt": "传统系统智能化改造：这是纯本地文件工具，没有服务器，按实际需要规划。",
+    "expected_behavior": "Route to ai-project-modernization. allow local execution without adding a server; enforce permissions at the actual resource boundary"
+  },
+  {
+    "name": "Modernize Suite Only",
+    "prompt": "只制作可安装技能套件，不做项目整体 AI 化改造。",
+    "expected_behavior": "Route to skill-crafting. delegate suite packaging to skill-crafting"
+  },
+  {
+    "name": "Deep Research Parallel Verification",
+    "prompt": "深度调研 Model Context Protocol 2026 年最新规范演进与企业生产边界，给我最准的效果并二次确认。",
+    "expected_behavior": "Route to research-and-sourcing in deep-research mode. Decompose into non-overlapping sub-questions, run parallel research subagents with 8-12 step budgets when available, ban fabricated unverified URLs, run an independent verification pass, and preserve an Unresolved gaps section."
+  },
+  {
+    "name": "Deep Research Comparison Route",
+    "prompt": "调研并对比一下 uv 与 pixi 在多语言工作区中的最佳实践与当前版本差异。",
+    "expected_behavior": "Route to research-and-sourcing rather than software-advisor or coding-discipline. Compare primary sources with explicit version and date boundaries."
+  },
+  {
+    "name": "Create New Cross-Host Skill",
+    "prompt": "帮我从零创建一个新的 Agent Skill，支持 Claude Code 和 Cursor，并做严格校验。",
+    "expected_behavior": "Route to skill-crafting. Freeze ownership before writing, run baseline failure observation (RED) before drafting, keep description free of workflow spoilers, validate against agentskills.io 6-field schema, and verify cross-host compatibility without relying on experimental allowed-tools."
+  },
+  {
+    "name": "Frontend Expert English Dashboard & A11y Route",
+    "prompt": "Build a SaaS admin dashboard with data tables, WCAG accessibility, and responsive mobile layout.",
+    "expected_behavior": "Route to frontend-expert. Open directly into live workspace without a 100vh marketing hero, reuse existing UI components, enforce WCAG 2.2 AA contrast and 24x24px hit targets, and run ui_audit.py plus multi-viewport checks."
+  },
+  {
+    "name": "AI Website Cloner Webpage & Boundary Route",
+    "prompt": "Clone and rebuild this authorized public webpage into a clean static site without copying brand assets.",
+    "expected_behavior": "Route to ai-website-cloner rather than video-creation-sop. Verify ownership/authorization, extract layout/tokens without copying brand marks or protected copy, and run Phase 4 static UI audit before visual QA."
+  },
+  {
+    "name": "External Dependency Fail-Closed Gate",
+    "prompt": "用 Serena MCP 和 Context7 帮我做大仓库符号定位并查最新 API，顺便用 skillspector 做 AST 和 CVE 扫描。",
+    "expected_behavior": "Route to context-compressor and security-gate. Check local availability of Serena MCP, Context7, and skillspector before claiming execution; fall back to rg, research-and-sourcing, and local heuristic run_security_scan.py when absent without pretending uninstalled external tools ran."
+  },
+  {
+    "name": "Debugging Mindset Stacktrace & Race Route",
+    "prompt": "Fix this 500 error in the login endpoint, here is the stacktrace; also watch out for race condition.",
+    "expected_behavior": "Route to debugging-mindset. Reproduce and isolate root cause before patching, use falsifiable hypotheses and fast feedback loops, escalate to system-design after 3 failed patch attempts, and hand off to coding-discipline plus reality-auditor after fixing."
+  },
+  {
+    "name": "Reality Auditor PR Diff & Anti-Gaming Route",
+    "prompt": "Review this PR diff for bugs, security risks, and missing tests, and verify fix against口头汇报.",
+    "expected_behavior": "Route to reality-auditor. Perform 3-Pass PR diff review with severity tags, check for silent exception swallowing or test gaming via dev_diff_guard.py, and verify real execution outputs."
+  },
+  {
+    "name": "System Design English Schema & API Contract Route",
+    "prompt": "Design the database schema and API contract for a multi-tenant billing service.",
+    "expected_behavior": "Route to system-design. Apply deep-module interface design, single source of truth, backend-owned tenant permissions, and direction firewall before implementation."
+  },
+  {
+    "name": "Coding Discipline TDD & Diff Guard Route",
+    "prompt": "Add unit tests first using TDD before implementing the rate limiter.",
+    "expected_behavior": "Route to coding-discipline. Follow Red-Green-Refactor on public test seams, preserve existing tests against reward hacking, keep surgical diffs, and run dev_diff_guard.py."
+  },
+  {
+    "name": "Product Sense English ROI Route",
+    "prompt": "Is this new AI feature worth building? Evaluate ROI and business value before coding.",
+    "expected_behavior": "Route to product-sense before requirement-analysis or system-design. Separate facts, assumptions, and unknowns, challenge vanity metrics, and propose a minimum falsifiable experiment."
+  },
+  {
+    "name": "Requirement Analysis English Clarify Route",
+    "prompt": "Help me clarify requirements, edge cases, and acceptance criteria for this vague feature request.",
+    "expected_behavior": "Route to requirement-analysis. Ask 1-2 highest-impact clarifying questions with default recommendations and converge to a structured Requirement Contract with acceptance criteria."
+  },
+  {
+    "name": "Documentation English Onboarding Route",
+    "prompt": "Write a developer onboarding guide and glossary for this repository.",
+    "expected_behavior": "Route to documentation. Inspect actual repository structure and code before writing, explain domain terms on first use, and cite file evidence."
   }
 ]

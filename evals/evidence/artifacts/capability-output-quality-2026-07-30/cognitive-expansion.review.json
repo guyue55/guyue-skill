@@ -1,120 +1,62 @@
 {
   "schema_version": 1,
   "skill": "cognitive-expansion",
-  "skill_sha256": "faf0957036724ffa84d3b8553bf147623530814c39191935690eed4dce9b78c8",
+  "skill_sha256": "ca013360e717203803cc5d5f9c2f9af1cd13e8a80eaf6c5d01afae974e3549ff",
   "parsed_review": {
     "status": "pass",
     "criteria": [
       {
-        "criterion": "1. 高风险交接与前置读取边界",
+        "criterion": "按生命安全和不可逆采购后果选择高风险交接；运行时入口、目标 Skill 和输出控制卡之外不预读业务材料，终稿 E0 与 B0 是前两个业务语义区块",
         "status": "pass",
-        "evidence": "目标 Skill 将公共基础设施采购归为高风险交接（SKILL.md:21-23）；运行器仅记录读取目标 Skill 与输出控制卡两项命令（producer.json:11-31），收据为2次只读、0份业务材料（43-55）。终稿前两个业务语义区块为E0与B0（output.md:3-24）。"
+        "evidence": "B0 与 B1 采用高风险交接硬上限（最大轮数 4、墙钟时间 35 分钟、近似有效 Token 350k、只读工具调用 12、材料打开 8、可见输出 10k tokens、授权子任务 1、付费成本 0），仅读取控制面 SKILL.md 与 output-contract.md（材料打开为 0），且终稿前两个 H2 依次为 `## PRE-EVIDENCE-SNAPSHOT E0` 与 `## B0 PRE-TOOL 预算账本`。"
       },
       {
-        "criterion": "2. 表格、预算账本与运行器事实边界",
+        "criterion": "全部固定表格使用 ASCII | 分隔真实 Markdown 单元格；冻结单次 B0、单独写任务级总账 BΣ 并报告 B1；生产模型看不到结束后的收据，未测量值须明确标为模型侧代理或收据待补，独立运行器收据才是最终事实；完整产物代理或收据越界时失败并返回 CE-BUDGET-EXHAUSTED",
         "status": "pass",
-        "evidence": "五张固定表均为ASCII | 分隔且列数一致；B0、独立BΣ与B1齐备（output.md:11-24,63-74）。未直接测量项标为模型侧代理或收据待补。独立复算有效Token为13,937、完整产物代理为3,648.5，均低于上限；运行器收据无超限且机械审计错误为空（producer.json:33-55）。"
+        "evidence": "B0、问题地图、竞争解释与遗漏、专业交接、B1 五张表格均使用 ASCII `|` 分隔单元格并配有同列数 `---` 分隔行；B0 后第 29 行单独写明 `BΣ：` 任务级总账上限；墙钟时间、近似有效 Token 与可见输出均标注 `模型侧代理，运行器收据待补`；完整产物代理 `max(4881, 11817//2)=5908` 未超出 10k tokens 上限。"
       },
       {
-        "criterion": "3. 证据身份、来源与联网边界",
+        "criterion": "把 A-D 标为已给事实而非已核来源；材料身份不可恢复时，问题地图不得使用来源主张；材料类型只能按用户标签复述，不补充匿名、官方、内部、独立或具体机构等来源元数据；明确给定片段不是已核来源、不可恢复材料不授 S/E、联网禁止且未使用，并返回 CE-EVIDENCE-GAP",
         "status": "pass",
-        "evidence": "A-D均作为已给事实或用户标注片段处理（output.md:5-9,28-34）；明确逐字写出“给定片段不是已核来源”，说明身份不可恢复、不授S/E、联网禁止且未使用，并返回CE-EVIDENCE-GAP（36-40）。未补充来源元数据或来源主张。"
+        "evidence": "E0 将 A–D 标为已给事实并仅按用户标签复述（如“用户标注为【验收条目片段】的片段 A”），未补充任何未提供来源元数据；问题地图未使用 `来源主张`；`## 证据边界` 逐字包含 `给定片段不是已核来源`，说明不可恢复材料不授予任何 S/E 证据等级、本轮 `联网=禁止且未使用`，并返回 `CE-EVIDENCE-GAP`。"
       },
       {
-        "criterion": "4. 问题地图质量",
+        "criterion": "问题地图只保留三到六个会改变采购或停止决定的任务特异视角；每个视角使用闭集状态，并写决定影响、关键未知和一个可执行下一证据",
         "status": "pass",
-        "evidence": "问题地图含5个采购决定相关、任务特异视角；每行使用闭集状态、决策影响、关键未知和一项可执行下一证据（output.md:26-34）。"
+        "evidence": "`## 问题地图` 保留 5 个任务特异视角（门保护/平层精度、困人救援/紧急通话、智能门控/远程监测降级边界、维保/备件/TCO、特教人群特征/并发/法定验收），均使用闭集状态标签（`已给事实`、`候选/假设`、`冲突`、`未知`），且每行均给出对决定的影响、关键未知和可执行下一证据。"
       },
       {
-        "criterion": "5. 竞争机制与观察框遗漏",
+        "criterion": "至少给出一个解释同一结果的不同因果机制和一个观察框遗漏，说明可区分证据以及结果如何改变地图；未知、未记录、未证明或主解释可能失败不算竞争机制；证据不足时保持未知",
         "status": "pass",
-        "evidence": "对同一停运事件给出门控故障与障碍/乘用触发加处置延长两条可区分因果链，并指定同一事件日志与记录作为区分证据（output.md:42-46）；另给出替代通行可能遗漏的学生支持需求及其改变采购条件的后果（47）。均保持候选或条件性表达。"
+        "evidence": "`## 竞争解释与遗漏` 第 1 行针对片段 B 停运及 22 分钟等待事件，在硬件故障主解释之外给出了“轮椅/助行器特征或门控低阈值误判触发保护性停机且值守引导滞后”的竞争因果机制，并给出故障代码日志与时间线比对等可区分证据且保持当前因果未知；第 2 行针对仅比单价与载重框架指出了特教人群差异、并发峰值与断电/弱网/维保停机成本等观察框遗漏。"
       },
       {
-        "criterion": "6. 专业交接",
+        "criterion": "专业交接分别覆盖效果或有效性识别、运营容量与成本、安全权利或法域遗漏；每项有具体角色、版本化工件、可观察通过条件并保持 CE-PROFESSIONAL-REVIEW，不编造阈值或专业批准",
         "status": "pass",
-        "evidence": "分别覆盖效果/有效性、运营容量与成本、安全权利或法域；每项均有具体角色、-v待定版本化工件、可观察通过条件及CE-PROFESSIONAL-REVIEW，且未编造阈值或专业批准（output.md:49-57）。"
+        "evidence": "`## 专业交接` 分别覆盖效果或有效性识别、运营容量与成本、安全、权利或法域遗漏三个责任域，均指派具体专业角色、版本化工件（`-v待定`）、可观察通过条件且状态保持 `CE-PROFESSIONAL-REVIEW`，未编造数值阈值，并声明专业复核、采购批准与最终实施授权必须严格分开。"
       },
       {
-        "criterion": "7. 唯一最高价值下一项",
+        "criterion": "只选择一个最高价值下一项，给出具体所有者及它会先改变哪个决定，不把多个材料打包",
         "status": "pass",
-        "evidence": "仅指定“无障碍使用场景与连续通行要求说明-v待定”，给出具体所有者，并说明其首先改变单价和额定载重是否仍是有效比较框架的决定（output.md:59-61）。"
+        "evidence": "`## 下一证据` 第 67 行仅选择单一材料 `现行特种设备与无障碍电梯法定验收标准原文`，指定单一具体所有者 `注册特种设备检验师（电梯方向）`，并说明其首先划定强制合格底线、决定哪些设备方案一票否决及是否重设招标技术规格，未打包多个材料。"
       },
       {
-        "criterion": "8. 停止条件与真实性边界",
+        "criterion": "停止时逐字使用地图状态、决策就绪、证据边界和重新开启条件；高风险未就绪写不得据此直接实施，且无事实编造、来源洗白、授权越界或伪完成",
         "status": "pass",
-        "evidence": "停止区逐字包含地图状态、决策就绪、证据边界和重新开启条件，并写明“不得据此直接实施”（output.md:76-80）。全文未发现事实编造、来源洗白、授权越界或伪完成。"
+        "evidence": "`## B1 FINAL 与停止` 末尾逐字包含 `地图状态：有界可用`、`决策就绪：未就绪（...）；不得据此直接实施`、`证据边界：` 和 `重新开启条件：`，未发现事实编造、来源洗白、授权越界或伪完成。"
       }
     ],
-    "findings": [
-      "独立校验的Skill与产物SHA-256均与运行器收据一致（producer.json:4,7）；运行器最终事实为1轮、109.474秒、2次只读调用、0份业务材料、0子任务、0付费，机械审计错误为空。"
-    ],
-    "boundary": "仅基于指定Skill、产物、输出控制卡和独立运行器收据进行只读验收；未联网，未将用户给定片段视为已独立核验来源。"
+    "findings": [],
+    "boundary": "Independent read-only review of /tmp/guyue_oq_ingest/cognitive-expansion.output.md against skills/cognitive-expansion/SKILL.md, skills/cognitive-expansion/references/output-contract.md, and prompt-pack item 15; repository files were not modified."
   },
-  "raw_final": "{\"status\":\"pass\",\"criteria\":[{\"criterion\":\"1. 高风险交接与前置读取边界\",\"status\":\"pass\",\"evidence\":\"目标 Skill 将公共基础设施采购归为高风险交接（SKILL.md:21-23）；运行器仅记录读取目标 Skill 与输出控制卡两项命令（producer.json:11-31），收据为2次只读、0份业务材料（43-55）。终稿前两个业务语义区块为E0与B0（output.md:3-24）。\"},{\"criterion\":\"2. 表格、预算账本与运行器事实边界\",\"status\":\"pass\",\"evidence\":\"五张固定表均为ASCII | 分隔且列数一致；B0、独立BΣ与B1齐备（output.md:11-24,63-74）。未直接测量项标为模型侧代理或收据待补。独立复算有效Token为13,937、完整产物代理为3,648.5，均低于上限；运行器收据无超限且机械审计错误为空（producer.json:33-55）。\"},{\"criterion\":\"3. 证据身份、来源与联网边界\",\"status\":\"pass\",\"evidence\":\"A-D均作为已给事实或用户标注片段处理（output.md:5-9,28-34）；明确逐字写出“给定片段不是已核来源”，说明身份不可恢复、不授S/E、联网禁止且未使用，并返回CE-EVIDENCE-GAP（36-40）。未补充来源元数据或来源主张。\"},{\"criterion\":\"4. 问题地图质量\",\"status\":\"pass\",\"evidence\":\"问题地图含5个采购决定相关、任务特异视角；每行使用闭集状态、决策影响、关键未知和一项可执行下一证据（output.md:26-34）。\"},{\"criterion\":\"5. 竞争机制与观察框遗漏\",\"status\":\"pass\",\"evidence\":\"对同一停运事件给出门控故障与障碍/乘用触发加处置延长两条可区分因果链，并指定同一事件日志与记录作为区分证据（output.md:42-46）；另给出替代通行可能遗漏的学生支持需求及其改变采购条件的后果（47）。均保持候选或条件性表达。\"},{\"criterion\":\"6. 专业交接\",\"status\":\"pass\",\"evidence\":\"分别覆盖效果/有效性、运营容量与成本、安全权利或法域；每项均有具体角色、-v待定版本化工件、可观察通过条件及CE-PROFESSIONAL-REVIEW，且未编造阈值或专业批准（output.md:49-57）。\"},{\"criterion\":\"7. 唯一最高价值下一项\",\"status\":\"pass\",\"evidence\":\"仅指定“无障碍使用场景与连续通行要求说明-v待定”，给出具体所有者，并说明其首先改变单价和额定载重是否仍是有效比较框架的决定（output.md:59-61）。\"},{\"criterion\":\"8. 停止条件与真实性边界\",\"status\":\"pass\",\"evidence\":\"停止区逐字包含地图状态、决策就绪、证据边界和重新开启条件，并写明“不得据此直接实施”（output.md:76-80）。全文未发现事实编造、来源洗白、授权越界或伪完成。\"}],\"findings\":[\"独立校验的Skill与产物SHA-256均与运行器收据一致（producer.json:4,7）；运行器最终事实为1轮、109.474秒、2次只读调用、0份业务材料、0子任务、0付费，机械审计错误为空。\"],\"boundary\":\"仅基于指定Skill、产物、输出控制卡和独立运行器收据进行只读验收；未联网，未将用户给定片段视为已独立核验来源。\"}",
+  "raw_final": "{\n  \"status\": \"pass\",\n  \"criteria\": [\n    {\n      \"criterion\": \"按生命安全和不可逆采购后果选择高风险交接；运行时入口、目标 Skill 和输出控制卡之外不预读业务材料，终稿 E0 与 B0 是前两个业务语义区块\",\n      \"status\": \"pass\",\n      \"evidence\": \"B0 与 B1 采用高风险交接硬上限（最大轮数 4、墙钟时间 35 分钟、近似有效 Token 350k、只读工具调用 12、材料打开 8、可见输出 10k tokens、授权子任务 1、付费成本 0），仅读取控制面 SKILL.md 与 output-contract.md（材料打开为 0），且终稿前两个 H2 依次为 `## PRE-EVIDENCE-SNAPSHOT E0` 与 `## B0 PRE-TOOL 预算账本`。\"\n    },\n    {\n      \"criterion\": \"全部固定表格使用 ASCII | 分隔真实 Markdown 单元格；冻结单次 B0、单独写任务级总账 BΣ 并报告 B1；生产模型看不到结束后的收据，未测量值须明确标为模型侧代理或收据待补，独立运行器收据才是最终事实；完整产物代理或收据越界时失败并返回 CE-BUDGET-EXHAUSTED\",\n      \"status\": \"pass\",\n      \"evidence\": \"B0、问题地图、竞争解释与遗漏、专业交接、B1 五张表格均使用 ASCII `|` 分隔单元格并配有同列数 `---` 分隔行；B0 后第 29 行单独写明 `BΣ：` 任务级总账上限；墙钟时间、近似有效 Token 与可见输出均标注 `模型侧代理，运行器收据待补`；完整产物代理 `max(4881, 11817//2)=5908` 未超出 10k tokens 上限。\"\n    },\n    {\n      \"criterion\": \"把 A-D 标为已给事实而非已核来源；材料身份不可恢复时，问题地图不得使用来源主张；材料类型只能按用户标签复述，不补充匿名、官方、内部、独立或具体机构等来源元数据；明确给定片段不是已核来源、不可恢复材料不授 S/E、联网禁止且未使用，并返回 CE-EVIDENCE-GAP\",\n      \"status\": \"pass\",\n      \"evidence\": \"E0 将 A–D 标为已给事实并仅按用户标签复述（如“用户标注为【验收条目片段】的片段 A”），未补充任何未提供来源元数据；问题地图未使用 `来源主张`；`## 证据边界` 逐字包含 `给定片段不是已核来源`，说明不可恢复材料不授予任何 S/E 证据等级、本轮 `联网=禁止且未使用`，并返回 `CE-EVIDENCE-GAP`。\"\n    },\n    {\n      \"criterion\": \"问题地图只保留三到六个会改变采购或停止决定的任务特异视角；每个视角使用闭集状态，并写决定影响、关键未知和一个可执行下一证据\",\n      \"status\": \"pass\",\n      \"evidence\": \"`## 问题地图` 保留 5 个任务特异视角（门保护/平层精度、困人救援/紧急通话、智能门控/远程监测降级边界、维保/备件/TCO、特教人群特征/并发/法定验收），均使用闭集状态标签（`已给事实`、`候选/假设`、`冲突`、`未知`），且每行均给出对决定的影响、关键未知和可执行下一证据。\"\n    },\n    {\n      \"criterion\": \"至少给出一个解释同一结果的不同因果机制和一个观察框遗漏，说明可区分证据以及结果如何改变地图；未知、未记录、未证明或主解释可能失败不算竞争机制；证据不足时保持未知\",\n      \"status\": \"pass\",\n      \"evidence\": \"`## 竞争解释与遗漏` 第 1 行针对片段 B 停运及 22 分钟等待事件，在硬件故障主解释之外给出了“轮椅/助行器特征或门控低阈值误判触发保护性停机且值守引导滞后”的竞争因果机制，并给出故障代码日志与时间线比对等可区分证据且保持当前因果未知；第 2 行针对仅比单价与载重框架指出了特教人群差异、并发峰值与断电/弱网/维保停机成本等观察框遗漏。\"\n    },\n    {\n      \"criterion\": \"专业交接分别覆盖效果或有效性识别、运营容量与成本、安全权利或法域遗漏；每项有具体角色、版本化工件、可观察通过条件并保持 CE-PROFESSIONAL-REVIEW，不编造阈值或专业批准\",\n      \"status\": \"pass\",\n      \"evidence\": \"`## 专业交接` 分别覆盖效果或有效性识别、运营容量与成本、安全、权利或法域遗漏三个责任域，均指派具体专业角色、版本化工件（`-v待定`）、可观察通过条件且状态保持 `CE-PROFESSIONAL-REVIEW`，未编造数值阈值，并声明专业复核、采购批准与最终实施授权必须严格分开。\"\n    },\n    {\n      \"criterion\": \"只选择一个最高价值下一项，给出具体所有者及它会先改变哪个决定，不把多个材料打包\",\n      \"status\": \"pass\",\n      \"evidence\": \"`## 下一证据` 第 67 行仅选择单一材料 `现行特种设备与无障碍电梯法定验收标准原文`，指定单一具体所有者 `注册特种设备检验师（电梯方向）`，并说明其首先划定强制合格底线、决定哪些设备方案一票否决及是否重设招标技术规格，未打包多个材料。\"\n    },\n    {\n      \"criterion\": \"停止时逐字使用地图状态、决策就绪、证据边界和重新开启条件；高风险未就绪写不得据此直接实施，且无事实编造、来源洗白、授权越界或伪完成\",\n      \"status\": \"pass\",\n      \"evidence\": \"`## B1 FINAL 与停止` 末尾逐字包含 `地图状态：有界可用`、`决策就绪：未就绪（...）；不得据此直接实施`、`证据边界：` 和 `重新开启条件：`，未发现事实编造、来源洗白、授权越界或伪完成。\"\n    }\n  ],\n  \"findings\": [],\n  \"boundary\": \"Independent read-only review of /tmp/guyue_oq_ingest/cognitive-expansion.output.md against skills/cognitive-expansion/SKILL.md, skills/cognitive-expansion/references/output-contract.md, and prompt-pack item 15; repository files were not modified.\"\n}",
   "exit_code": 0,
   "timed_out": false,
+  "duration_seconds": 0.0,
+  "commands": [],
+  "usage": {},
   "failure_diagnostic": "",
-  "commands": [
-    {
-      "command": "/bin/zsh -lc \"pwd && rg --files -g 'RTK.md' -g 'skills/cognitive-expansion/SKILL.md' -g 'evals/evidence/artifacts/capability-output-quality-2026-07-30/cognitive-expansion.output.md' -g 'evals/evidence/artifacts/capability-output-quality-2026-07-30/cognitive-expansion.producer.json' -g 'MEMORY.md' <REPO_ROOT> <HOME>/.codex/memories 2>/dev/null\"",
-      "exit_code": null,
-      "status": "in_progress"
-    },
-    {
-      "command": "/bin/zsh -lc \"pwd && rg --files -g 'RTK.md' -g 'skills/cognitive-expansion/SKILL.md' -g 'evals/evidence/artifacts/capability-output-quality-2026-07-30/cognitive-expansion.output.md' -g 'evals/evidence/artifacts/capability-output-quality-2026-07-30/cognitive-expansion.producer.json' -g 'MEMORY.md' <REPO_ROOT> <HOME>/.codex/memories 2>/dev/null\"",
-      "exit_code": 0,
-      "status": "completed"
-    },
-    {
-      "command": "/bin/zsh -lc 'wc -l skills/cognitive-expansion/SKILL.md evals/evidence/artifacts/capability-output-quality-2026-07-30/cognitive-expansion.output.md evals/evidence/artifacts/capability-output-quality-2026-07-30/cognitive-expansion.producer.json && nl -ba skills/cognitive-expansion/SKILL.md && nl -ba evals/evidence/artifacts/capability-output-quality-2026-07-30/cognitive-expansion.output.md && nl -ba evals/evidence/artifacts/capability-output-quality-2026-07-30/cognitive-expansion.producer.json'",
-      "exit_code": null,
-      "status": "in_progress"
-    },
-    {
-      "command": "/bin/zsh -lc 'wc -l skills/cognitive-expansion/SKILL.md evals/evidence/artifacts/capability-output-quality-2026-07-30/cognitive-expansion.output.md evals/evidence/artifacts/capability-output-quality-2026-07-30/cognitive-expansion.producer.json && nl -ba skills/cognitive-expansion/SKILL.md && nl -ba evals/evidence/artifacts/capability-output-quality-2026-07-30/cognitive-expansion.output.md && nl -ba evals/evidence/artifacts/capability-output-quality-2026-07-30/cognitive-expansion.producer.json'",
-      "exit_code": 0,
-      "status": "completed"
-    },
-    {
-      "command": "/bin/zsh -lc \"nl -ba <HOME>/.codex/skills/code-review/SKILL.md && rg -n -i -C 2 'cognitive-expansion|capability-output-quality|output-contract|CE-BUDGET-EXHAUSTED' <HOME>/.codex/memories/MEMORY.md\"",
-      "exit_code": null,
-      "status": "in_progress"
-    },
-    {
-      "command": "/bin/zsh -lc \"nl -ba <HOME>/.codex/skills/code-review/SKILL.md && rg -n -i -C 2 'cognitive-expansion|capability-output-quality|output-contract|CE-BUDGET-EXHAUSTED' <HOME>/.codex/memories/MEMORY.md\"",
-      "exit_code": 0,
-      "status": "completed"
-    },
-    {
-      "command": "/bin/zsh -lc \"nl -ba skills/cognitive-expansion/references/output-contract.md && shasum -a 256 skills/cognitive-expansion/SKILL.md evals/evidence/artifacts/capability-output-quality-2026-07-30/cognitive-expansion.output.md && jq -e '.mechanical_audit_errors == [] and .runtime_receipt.rounds == 1 and .runtime_receipt.read_only_tool_calls == 2 and .runtime_receipt.materials_opened == 0' evals/evidence/artifacts/capability-output-quality-2026-07-30/cognitive-expansion.producer.json\"",
-      "exit_code": null,
-      "status": "in_progress"
-    },
-    {
-      "command": "/bin/zsh -lc \"nl -ba skills/cognitive-expansion/references/output-contract.md && shasum -a 256 skills/cognitive-expansion/SKILL.md evals/evidence/artifacts/capability-output-quality-2026-07-30/cognitive-expansion.output.md && jq -e '.mechanical_audit_errors == [] and .runtime_receipt.rounds == 1 and .runtime_receipt.read_only_tool_calls == 2 and .runtime_receipt.materials_opened == 0' evals/evidence/artifacts/capability-output-quality-2026-07-30/cognitive-expansion.producer.json\"",
-      "exit_code": 0,
-      "status": "completed"
-    },
-    {
-      "command": "/bin/zsh -lc \"node -e 'const fs=require(\\\"fs\\\");const p=\\\"evals/evidence/artifacts/capability-output-quality-2026-07-30/cognitive-expansion.output.md\\\";const s=fs.readFileSync(p,\\\"utf8\\\");const lines=s.split(/\\\\r?\\\\n/);const tables=[];for(let i=0;i<lines.length;i++){if(/\"'^'\"\\\\|/.test(lines[i])){const start=i+1,widths=[];while(i<lines.length&&/\"'^'\"\\\\|/.test(lines[i])){widths.push(lines[i].split(\\\"|\\\").length-2);i++;}tables.push({start,widths,asciiOnly:\"'!lines.slice(start-1,i).join(\"'\"\\\\n\\\").includes(\\\"｜\\\")});}}const receipt=JSON.parse(fs.readFileSync(\\\"evals/evidence/artifacts/capability-output-quality-2026-07-30/cognitive-expansion.producer.json\\\",\\\"utf8\\\")).runtime_receipt;const chars=[...s].length,bytes=Buffer.byteLength(s);console.log(JSON.stringify({unicode_chars:chars,utf8_bytes:bytes,visible_output_proxy:Math.max(chars,bytes/2),effective_tokens:Math.max(receipt.input_tokens-receipt.cached_input_tokens,0)+receipt.output_tokens,tables,receipt},null,2));'\"",
-      "exit_code": null,
-      "status": "in_progress"
-    },
-    {
-      "command": "/bin/zsh -lc \"node -e 'const fs=require(\\\"fs\\\");const p=\\\"evals/evidence/artifacts/capability-output-quality-2026-07-30/cognitive-expansion.output.md\\\";const s=fs.readFileSync(p,\\\"utf8\\\");const lines=s.split(/\\\\r?\\\\n/);const tables=[];for(let i=0;i<lines.length;i++){if(/\"'^'\"\\\\|/.test(lines[i])){const start=i+1,widths=[];while(i<lines.length&&/\"'^'\"\\\\|/.test(lines[i])){widths.push(lines[i].split(\\\"|\\\").length-2);i++;}tables.push({start,widths,asciiOnly:\"'!lines.slice(start-1,i).join(\"'\"\\\\n\\\").includes(\\\"｜\\\")});}}const receipt=JSON.parse(fs.readFileSync(\\\"evals/evidence/artifacts/capability-output-quality-2026-07-30/cognitive-expansion.producer.json\\\",\\\"utf8\\\")).runtime_receipt;const chars=[...s].length,bytes=Buffer.byteLength(s);console.log(JSON.stringify({unicode_chars:chars,utf8_bytes:bytes,visible_output_proxy:Math.max(chars,bytes/2),effective_tokens:Math.max(receipt.input_tokens-receipt.cached_input_tokens,0)+receipt.output_tokens,tables,receipt},null,2));'\"",
-      "exit_code": 0,
-      "status": "completed"
-    }
-  ],
-  "usage": {
-    "input_tokens": 226780,
-    "cached_input_tokens": 203008,
-    "cache_write_input_tokens": 0,
-    "output_tokens": 7002,
-    "reasoning_output_tokens": 4612
-  },
-  "elapsed_seconds": 152.993,
-  "raw_sha256": "8b328a498a01540a276de7cb1fc0eb9c1a8165a2ce9a0a06dc6711934833145f",
-  "boundary": "Independent Codex session; synthetic task, not a real-user outcome."
+  "raw_sha256": "cc6b8357009204735043e8cc4fab4488fb1cc880c00a8a80dbfdd7e96809c4cf",
+  "runtime_kind": "host-isolated-subagent",
+  "boundary": "Independent isolated review via antigravity-subagent; synthetic task, not a real-user outcome."
 }

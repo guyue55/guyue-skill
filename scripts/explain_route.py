@@ -17,6 +17,25 @@ from src.local_skill_index import load_local_skill_index, router_inputs  # noqa:
 from src.paths import discovery_cache_file  # noqa: E402
 from src.skill_router import resolve_routes  # noqa: E402
 
+# 常见宿主技能目录，用于在未刷新缓存时实时核对外部依赖是否实际安装
+STANDARD_SKILL_ROOTS = (
+    Path("~/.cc-switch/skills"),
+    Path("~/.codex/skills"),
+    Path("~/.claude/skills"),
+    Path("~/.gemini/antigravity/skills"),
+    Path("~/.gemini/config/skills"),
+    Path("~/.cursor/skills"),
+)
+
+
+def _probe_external_install_paths(name: str) -> str | None:
+    """在本地常见技能根目录核查目标外部技能是否存在真实 SKILL.md。"""
+    for root in STANDARD_SKILL_ROOTS:
+        candidate = root.expanduser() / name / "SKILL.md"
+        if candidate.is_file():
+            return str(candidate)
+    return None
+
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
@@ -46,6 +65,21 @@ def main() -> int:
         )
     except ValueError as exc:
         parser.error(str(exc))
+
+    # 实时核验 external_candidates 的本地真实安装状态，避免依赖过期缓存产生误判
+    for candidate in result.get("external_candidates", []):
+        installed_path = _probe_external_install_paths(str(candidate.get("name", "")))
+        if installed_path:
+            candidate["install_status"] = "installed"
+            candidate["installed_skill_path"] = installed_path
+            candidate.pop("missing_gate", None)
+        else:
+            candidate["install_status"] = "missing"
+            candidate["missing_gate"] = "STOP_AND_PROMPT_INSTALL_OR_FALLBACK"
+            candidate["boundary"] = (
+                "External dependency is NOT installed locally. Stop and prompt the user "
+                "for install authorization or explicit built-in fallback; never pretend it is installed."
+            )
 
     if args.json:
         print(json.dumps(result, ensure_ascii=False, indent=2))
@@ -106,10 +140,15 @@ def main() -> int:
     if external_candidates:
         print("External capability candidates:")
         for candidate in external_candidates:
+            status = candidate.get("install_status", "unknown")
             print(
                 f"- {candidate['name']} score={candidate['score']:.3f}; "
-                f"source={candidate['url']}@{candidate['ref']}"
+                f"install_status={status}; source={candidate['url']}@{candidate['ref']}"
             )
+            if status != "installed" and candidate.get("install_command"):
+                print(f"  Install: {candidate['install_command']}")
+            if candidate.get("missing_gate"):
+                print(f"  Gate: {candidate['missing_gate']}")
             print(f"  Boundary: {candidate['boundary']}")
     return 0
 

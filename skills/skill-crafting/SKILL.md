@@ -1,6 +1,6 @@
 ---
 name: skill-crafting
-description: 制作、升级、审查、接入或发布 Agent Skill 与可安装技能套件，并判断重复工作应封装为 Skill、Custom subagent、SOP、Hook、Automation 还是 CI gate。适用于真实会话蒸馏、跨宿主适配、路由契约、行为评测、安装验真和零泄漏发布准备。
+description: Use when creating a new Agent Skill, upgrading or auditing an existing Skill, packaging a cross-host skill suite, or turning repeated workflows into a Skill, subagent, SOP, hook, automation, or CI gate; do not use for one-off tasks, ordinary code reviews, or installing third-party skills.
 ---
 
 # skill-crafting（技能制作与封装决策）
@@ -92,7 +92,9 @@ description: 制作、升级、审查、接入或发布 Agent Skill 与可安装
 - **验证**：结构检查、定向测试、活体回放、独立审查和人工体验。
 - **生命周期**：`discovered -> selected -> activated -> resource_read -> verified/failed`。
 
-Frontmatter description 要短而有区分度，因为运行时通常在启动阶段加载所有名称和描述；完整流程放正文，重型参考放 `references/`，确定性逻辑放 `scripts/`。不得用 description 复述整份 Skill。
+Frontmatter `description` 遵守 **SDO 去剧透铁律**：只写何时触发（场景、症状、负向边界），**严禁概括工作流步骤**（否则模型会按摘要走捷径而跳过正文）。合法 Frontmatter 仅限 `agentskills.io` 6 字段（`name`、`description`、`license`、`allowed-tools`、`metadata`、`compatibility`）；单 Skill 正文 `< 500` 行，重型参考放 `references/`（引用保持一层深度，`> 100` 行加目录 TOC），静态模板放 `assets/`，确定性校验/打包放 `scripts/`；**单 Skill 目录禁止放冗余 `README.md`/`CHANGELOG.md`**，跨 Skill 禁止 `@path` 强制预加载，且不得依赖 `Experimental` 的 `allowed-tools` 作为跨宿主权限边界。
+
+**编写工艺与模板**：创建或打磨单 Skill 时按需读取 [编写工艺与压力测试指南](references/skill-authoring-craft.md)，落实 **TDD（先看无 Skill 基线失败 RED → 最小实现 GREEN → 3+ 复合压力堵借口 REFACTOR）**、**Failure-to-Form 写作映射**（纪律违禁用禁止+借口表+Red Flags；输出形状错误禁用否定清单，改用正面配方）、**5-rep 微测试**与**先验盲写/`holdout` 留出盲测**；可直接使用 `python3 scripts/skill_scaffold.py` 执行初始化（`init`）、官方规范校验（`validate`）与打包（`package`）。
 
 ## 五、制作与升级流程
 
@@ -100,7 +102,7 @@ Frontmatter description 要短而有区分度，因为运行时通常在启动�
 2. **复用扫描**：查当前 Skill、manifest、插件和脚本；能通过改 description、负向路由、正文或测试解决，就升级旧入口。
 3. **冻结基线**：记录当前触发、输出、Token/时间、成功率和已知失败。升级任务保留至少一个旧失败样本。
 4. **写合同**：先写核心工作、正负路由、输入输出、停止条件、副作用和验证，再补说明文字。
-5. **按需蒸馏**：人物心智或长材料可调用 `huashu-nuwa` / `book-distiller`；Skill 可安装性和传播性可用 `luban` 审查。工具不可用时按同一证据合同继续，不伪装已调用。
+5. **按需蒸馏（外部依赖 Fail-Closed 门禁）**：人物心智或长材料需要 `huashu-nuwa`、或需要 `luban` 审查可安装性与传播性时，**必须先核验本地是否已安装并实际读取其 `SKILL.md`**。若本地未安装，**严禁静默继续或凭记忆假装已调用**；必须立即停止并向用户报告缺失技能名与安装命令（`python3 scripts/install_optional_dependencies.py --install --only <name>`），等待用户选择授权安装或明确改用古月内置能力（如 `book-distiller`）。
 6. **最小实现**：正文保持单一职责；复用仓库脚本和标准，避免复制外部 README 或创建大而全的 Skill。
 7. **安全与依赖**：外部来源先过 `ecosystem-scout` 与 `security-gate`；依赖记录官方来源、许可、精确提交、安装动作和退出路径。未经具体授权不下载、安装、执行或公开写入。
 8. **成熟度验证**：把外部或新方法先记入 `candidate`，依次验证跨场景稳定性、对未参与提炼的新样本的预测/解决能力、相对现有能力的独特增益；失败或冗余项进入 `rejected` 并保留原因，只有通过项进入 `verified`。不因作者声望、术语新颖或单次成功直接写成核心规则；被替代或到期失效的内容进入 `superseded / retired`。
@@ -118,7 +120,8 @@ Frontmatter description 要短而有区分度，因为运行时通常在启动�
 - 高风险：安装、外部写入、凭证、删除、发布、付费。
 - 恢复：中断、旧证据、重复运行和副作用重放。
 - 反事实基线：没有该 Skill 时会发生什么错误或成本。
-- 留出样本：编写时未用于调参的真实或等价任务。
+- TDD 压力与微测试：在无 Skill 基线观察真实失败与借口（RED），再用 3+ 复合压力（时间/沉没成本/权威）与 5-rep 微测试验证抗合理化能力；外部/长材料蒸馏须留存先验盲写基线。
+- 留出样本：编写时未用于调参的真实或等价任务（`holdout` 盲测）。
 - 相邻混淆：把主 Skill 与最相近的 2–4 个 Skill 做多选式对照，验证同一请求只激活最窄入口，必要协作不会变成默认全开。
 - 回归预算：比较升级前后成功率、事实偏差、Token、延迟、工具调用、副作用和失败可见性；至少保证关键项不降级。
 

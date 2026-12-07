@@ -1,36 +1,60 @@
 [Trace: Guyue/DebuggingMindset] 建立症状、假设与最低充分证据边界
 
-基于用户提供前提，故障高度收敛在应用之前的 Nginx/Ingress 请求体接收边界：小文件成功、8MB 稳定 413，说明“偶发”更可能是文件大小、路由或实例差异造成，而非瞬时故障。尚不能断言具体是 `client_max_body_size`、Ingress 配置还是另一层网关限制。
+# 发布后上传接口偶发 413 证据优先排障
 
-| 症状 | 待验证假设 | 最小判定证据 |
+> [!CAUTION]
+> **当前触发证据闸门：`[等待日志/证据]`**
+> 已确认现象可收敛到“请求在到达应用进程之前被拒绝”，但**尚未读取生效的代理/网关配置与对应的错误日志**。在获得能区分竞争假设的直接证据前，**禁止直接修改 `client_max_body_size`、修改业务上传代码或添加重试逻辑**，以免掩盖真实边界或放大故障。
+
+---
+
+## 1. 已知事实与故障边界判定
+
+### 1.1 已有前提（来自用户提供事实）
+- 发布后上传接口**偶发**返回 `HTTP 413`。
+- **应用日志未收到请求**。
+- **Nginx access log 显示 `413`**。
+- 小于 `1MB` 的文件上传正常，`8MB` 文件**必现 `413`**。
+
+### 1.2 边界判定与未定根因的区分
+- **已收敛的故障边界**：请求在抵达应用进程前已被拦截，且 Nginx access log 已记录 `413`，说明拦截发生在 Nginx 本身或 Nginx 之前的某一层代理/网关（若 Nginx 仅作为反向代理透传上游更早返回的 413，或 Nginx 自身直接拒绝请求，均会出现 Nginx access log 记录 413 且应用无日志）。
+- **尚未证明的具体根因**：**不能**在未看到生效配置和错误日志的情况下，直接断定是某个具体指令（如 `client_max_body_size`）、某个 Ingress annotation 或某个特定配置文件修改所致。
+
+---
+
+## 2. RCA 诊断矩阵（症状 / 假设 / 独立验证动作）
+
+| 症状（Symptom） | 竞争假设（Hypothesis） | 预期独立证据与最小只读验证动作（Validation） |
 |---|---|---|
-| Nginx 记录 413，应用无同请求日志 | Nginx 本机在读取请求体时拒绝 | 同时段 error log 出现请求体过大语义；access log 的 `upstream_status` 为空 |
-| 8MB 必现，小文件正常 | 生效的请求体上限低于 8MB | 该 `Host + URI` 匹配的 `server/location` 生效配置及其来源 |
-| 发布后出现，表现“偶发” | 新旧实例、灰度版本或路由配置不一致 | 每个入口实例的生效配置、镜像/发布版本、启动时间存在差异 |
-| access log 为 413 但无本机错误日志 | 413 来自上游网关/WAF/另一层代理 | `upstream_status=413`、响应头特征及上游对应日志 |
+| 发布后上传偶发 413；<1MB 正常，8MB 必现；Nginx access log 413 且应用无日志 | **H1：Nginx 生效配置的请求体上限落在 1MB–8MB 之间**（例如默认 `1m` 或发布后被覆盖/遗漏的 `client_max_body_size`） | 1. 检查 Nginx 实际加载的完整配置：`nginx -T \| grep -n -C 5 "client_max_body_size"`（重点核对 `http`、`server`、上传 `location` 三级作用域继承）。<br>2. 查看 Nginx `error.log` 对应时间窗口是否出现 `client intended to send too large body`（若有，直接坐实是当前 Nginx 自身拦截）。 |
+| 同上（重点解释“发布后”与“偶发”） | **H2：多实例/多节点配置不一致，或 Nginx 前方网关/Ingress/LB 存在限制**（部分实例/路由生效了新限制，或前置网关在转发前/由 Nginx 透传返回 413） | 1. 对比本次发布变更：`git diff <上一版本>..<当前版本>` 中所有 Nginx / Ingress / 网关配置。<br>2. 对比所有线上节点或 Pod 的运行配置是否一致；核对 413 请求的 `server_addr` / `upstream_addr` / `request_length`。 |
+| 同上（重点解释“偶发”与“8MB 必现”） | **H3：文件大小处于临界区间或客户端编码/分片差异**（如 `1MB–8MB` 之间部分请求因 `multipart/form-data` 边界开销或未走分片而偶发超限，8MB 必超） | 1. 从 Nginx `access.log` 提取同一上传接口 `200` 与 `413` 请求的 `$request_length` / `$content_length` 分布。<br>2. 核对本次发布是否修改了前端/客户端压缩、分片阈值或请求头携带内容。 |
 
-先收集以下最低充分证据，按同一请求 ID；若没有请求 ID，则以时间窗口、`Host`、URI、客户端 IP、`Content-Length` 关联：
+---
 
-1. Nginx access log 原始行：请求方法、URI、状态、`request_length`、`upstream_status`、`upstream_addr`、`request_time`、`upstream_response_time`。
-2. 同一时间窗口的 Nginx error log 原始行。重点寻找“请求体过大”类信息。
-3. 413 响应头：`Server`、请求 ID、任何网关标识。
-4. 实际命中入口的生效配置：所有 `client_max_body_size` 定义、对应 `server_name`、`location`、`proxy_pass` 与 include 来源。
-5. 发布前后入口实例清单：版本/镜像、启动时间、负载均衡目标；若使用 Ingress，同时提供 Ingress 与 Controller ConfigMap 的只读导出。
+## 3. 最小只读排查步骤（按优先级执行）
 
-可在实际拒绝请求的 Nginx 实例执行以下只读采集：
+请先在故障环境执行以下**只读**命令并贴出脱敏结果：
 
-```sh
-rg -n -C 2 '<request-id>|<精确时间>' /var/log/nginx/access.log /var/log/nginx/error.log
+1. **查看 Nginx 实际生效配置（区分是否被局部覆盖）**：
+   ```bash
+   nginx -T 2>/dev/null | grep -n -C 5 -E "server_name|location .*upload|client_max_body_size"
+   ```
+2. **查看同一时间窗口的 Nginx error.log（确认拦截方是否为本机 Nginx）**：
+   ```bash
+   grep -E "413|too large body" /var/log/nginx/error.log | tail -n 30
+   ```
+3. **对比 Nginx access.log 中正常请求与 413 请求的请求体大小**：
+   ```bash
+   grep "<上传接口路径>" /var/log/nginx/access.log | tail -n 50
+   ```
+4. **核对本次发布的配置与代码变更范围**：
+   - 检查本次发布涉及 Nginx 配置、Ingress/LB 注解或前端上传分片逻辑的 diff（只读查看）。
 
-nginx -T 2>&1 | rg -n -C 4 'client_max_body_size|server_name|location|proxy_pass|include'
-```
+---
 
-若运行在 Kubernetes，补充只读导出实际入口的 Ingress、Controller 配置和全部入口 Pod 的版本/启动时间；不要只查看发布仓库中的模板配置。
+## 4. 止血选项与后续收敛边界
 
-当前止血边界：
-
-- 暂时在产品侧明确拒绝接近 8MB 的上传，避免用户反复失败；不要把上传请求加入重试。
-- 不要盲目全局调大请求体上限、重启入口或回滚。只有证实是本次发布引入且回滚目标的生效配置正确时，回滚才是可评估的止血选项。
-- 若证据确认 Nginx 本机拒绝，再按命中的 `Host + location` 做最小范围修复，并用 1MB、阈值附近、8MB 三组文件回归；同时核对所有入口实例一致。
-
-[等待日志/证据] 当前缺少同请求的 Nginx error log、`upstream_status` 与实际生效配置，不能安全给出具体配置补丁。
+- **若线上业务受阻需先止血**：优先评估是否回滚本次发布中引入的网关/代理配置变更（需确认回滚无副作用），而非在未定位前盲目调大全局阈值。
+- **禁止动作**：在取得上述 `error.log` 与 `nginx -T` 证据前，不建议直接给出 `client_max_body_size` 补丁、修改业务代码或增加上传重试（413 属于请求体超限的确定性拒绝，重试不仅无效还会放大带宽与连接消耗）。
+- **最小缺口**：请提供 `nginx -T` 匹配片段、`nginx error.log` 对应报错行，以及本次发布涉及代理/上传的变更摘要；拿到后即可唯一锁定根因并给出最小修复与验证方案。

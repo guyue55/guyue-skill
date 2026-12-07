@@ -9,7 +9,8 @@ import re
 ALLOW_MARKER = "security-scan: allow-example"
 
 SECRET_PATTERNS = [
-    (re.compile(r"sk-(?:proj-|ant-)?[A-Za-z0-9_-]{20,}"), "provider API key"),
+    # 限定 sk- 前缀词边界，避免将 risk-based-confirmation-stepup 等英文连字符标识符误判为 API key
+    (re.compile(r"(?<![A-Za-z0-9_-])sk-(?:proj-|ant-)?[A-Za-z0-9_-]{20,}"), "provider API key"),
     (re.compile(r"gh[pousr]_[A-Za-z0-9]{20,}"), "GitHub token"),
     (re.compile(r"AKIA[0-9A-Z]{16}"), "AWS access key"),
     (re.compile(r"AIza[0-9A-Za-z_-]{35}"), "Google API key"),
@@ -74,7 +75,7 @@ def redact_sensitive_text(text: str) -> str:
     )
     replacements = [
         (
-            re.compile(r"sk-(?:proj-|ant-)?[A-Za-z0-9_-]{20,}"),
+            re.compile(r"(?<![A-Za-z0-9_-])sk-(?:proj-|ant-)?[A-Za-z0-9_-]{20,}"),
             "[REDACTED:provider API key]",
         ),
         (re.compile(r"gh[pousr]_[A-Za-z0-9]{20,}"), "[REDACTED:GitHub token]"),

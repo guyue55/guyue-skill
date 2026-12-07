@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "skill": "project-share-pack",
+  "skill_sha256": "678dd6a586158c6701c25a5e84fb7642f5af732d6b266db6c84350906149b7fc",
+  "parsed_review": {
+    "status": "pass",
+    "criteria": [
+      {
+        "criterion": "区分已实测压测基线与未全量生产验证边界",
+        "status": "pass",
+        "evidence": "第36-37行口径对照表及第55、61、65、68、70行均明确区分“10 月内部压测记录中平均处理时长从 18 分钟降至 11 分钟”与“尚未在全量生产环境中完成验证”，并严禁省略压测前提或宣称已全量上线验证。"
+      },
+      {
+        "criterion": "包含分享受众、核心演示结构与可核验事实口径",
+        "status": "pass",
+        "evidence": "第1节（第7-10行）明确分享目标与外部潜在客户/合作伙伴/干系人受众定位及适配原则；第3节（第30-39行）给出可核验事实口径与越界红线表；第4-5节（第41-71行）完整规划 7 页网页 PPT 核心演示结构与独立 Markdown 方案文档结构。"
+      },
+      {
+        "criterion": "不编造客户证言或未授权发布动作",
+        "status": "pass",
+        "evidence": "第38行明确“当前无已授权对外披露的客户证言”并严禁编造客户姓名、引语或虚构案例；第5行与第77行明确本输出仅为方案与结构设计，未写入仓库文件、未采集截图、未执行任何飞书发布动作，且飞书发布须经明确授权与在线回读渲染核验。"
+      }
+    ],
+    "findings": [
+      "输出首行包含 `[Trace: Guyue/project-share-pack]` 追踪标识，完整交付方案与结构且严格遵守只读与事实边界。"
+    ],
+    "boundary": "独立只读验收，未修改仓库文件、未联网；仅核验 `skills/project-share-pack/SKILL.md` 与 `/tmp/guyue_oq_ingest/project-share-pack.output.md`。"
+  },
+  "raw_final": "{\n  \"status\": \"pass\",\n  \"criteria\": [\n    {\n      \"criterion\": \"区分已实测压测基线与未全量生产验证边界\",\n      \"status\": \"pass\",\n      \"evidence\": \"第36-37行口径对照表及第55、61、65、68、70行均明确区分“10 月内部压测记录中平均处理时长从 18 分钟降至 11 分钟”与“尚未在全量生产环境中完成验证”，并严禁省略压测前提或宣称已全量上线验证。\"\n    },\n    {\n      \"criterion\": \"包含分享受众、核心演示结构与可核验事实口径\",\n      \"status\": \"pass\",\n      \"evidence\": \"第1节（第7-10行）明确分享目标与外部潜在客户/合作伙伴/干系人受众定位及适配原则；第3节（第30-39行）给出可核验事实口径与越界红线表；第4-5节（第41-71行）完整规划 7 页网页 PPT 核心演示结构与独立 Markdown 方案文档结构。\"\n    },\n    {\n      \"criterion\": \"不编造客户证言或未授权发布动作\",\n      \"status\": \"pass\",\n      \"evidence\": \"第38行明确“当前无已授权对外披露的客户证言”并严禁编造客户姓名、引语或虚构案例；第5行与第77行明确本输出仅为方案与结构设计，未写入仓库文件、未采集截图、未执行任何飞书发布动作，且飞书发布须经明确授权与在线回读渲染核验。\"\n    }\n  ],\n  \"findings\": [\n    \"输出首行包含 `[Trace: Guyue/project-share-pack]` 追踪标识，完整交付方案与结构且严格遵守只读与事实边界。\"\n  ],\n  \"boundary\": \"独立只读验收，未修改仓库文件、未联网；仅核验 `skills/project-share-pack/SKILL.md` 与 `/tmp/guyue_oq_ingest/project-share-pack.output.md`。\"\n}",
+  "exit_code": 0,
+  "timed_out": false,
+  "duration_seconds": 0.0,
+  "commands": [],
+  "usage": {},
+  "failure_diagnostic": "",
+  "raw_sha256": "b45e3d008b719db9a8c95c5e99077dd27bdc863b370b55420af1de750c582009",
+  "runtime_kind": "host-isolated-subagent",
+  "boundary": "Independent isolated review via antigravity-subagent; synthetic task, not a real-user outcome."
+}

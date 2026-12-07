@@ -1,55 +1,39 @@
 {
   "schema_version": 1,
   "skill": "system-design",
-  "skill_sha256": "7a30c697c3aec6d4d353735c6537ead91a354ff407b2c7badd4dc39ab790f6b5",
+  "skill_sha256": "a694f9e44ba89825fce61c28bc2a193a3d3509fabd95ae64aa8ac3a07fd5788b",
   "parsed_review": {
     "status": "pass",
     "criteria": [
       {
         "criterion": "覆盖数据模型、接口、权限和异步导出",
         "status": "pass",
-        "evidence": "定义了 AuditLog 与 ExportJob 的字段和状态；说明查询、创建导出、任务状态、下载四类 API 边界及流程；给出主体-范围-动作权限矩阵；导出通过任务创建、工作进程、状态查询和受控下载异步完成。"
+        "evidence": "第 3 节定义了只读追加表 audit_logs（含分区键 created_at、索引与脱敏约束）和异步导出任务表 audit_export_jobs；第 5 节给出 4 个 REST 接口契约（查询、发起导出 202、轮询状态、鉴权下载）；第 4 节定义了 tenant_admin 与 platform_auditor 的权限矩阵；第 2/3.2/5/6 节完整覆盖了异步导出链路、状态机与流式 Worker。"
       },
       {
         "criterion": "权限由后端强制且包含审计",
         "status": "pass",
-        "evidence": "明确后端在查询条件构造、创建任务、任务执行、文件下载四处校验范围，且租户管理员传入 tenant_id 不可信；前端仅作显隐体验。AuditLog 记录操作者、租户、动作、资源、结果、请求关联和受治理元数据，并规定追加式写入与180天保留。"
+        "evidence": "第 4.1 与 4.2 节明确权限完全由后端强制校验，tenant_admin 查询与导出必须从已验签会话提取 actor.tenant_id 强制覆写范围，显式传入其他 tenant_id 直接返回 403 并写入 authz.denied 审计；轮询与下载进行二次归属/范围校验；租户查询、平台跨租户查询、导出与下载动作均写入 audit_logs。"
       },
       {
         "criterion": "说明容量、失败、迁移与验证边界",
         "status": "pass",
-        "evidence": "容量未知时给出索引、时间范围、分页上限和待确认日志量/导出大小边界；说明幂等、有限重试、失败原因、告警与清理失败处理；给出先写入后开放查询、受条件限制的历史回填、关闭入口回滚及功能、权限、异步与保留期验收证据。"
+        "evidence": "第 6.1 节给出存储估算公式、按时间分区与 180 天 DROP PARTITION 清理及导出流式上限；第 6.2 节说明审计写入失败的 Fail-Closed/Fail-Open 策略边界、导出任务幂等与有上限指数退避重试及 CSV 注入防护；第 6.3 节交代未知基线、增量 DDL 迁移、dry-run 清理与功能开关回滚；第 6.4 节列出 5 项独立验收证据清单。"
       }
     ],
     "findings": [
-      "输出实质回应了多租户只读审计日志设计需求。题设中的180天保留、租户管理员范围、平台审计员跨租户和异步导出均明确标注为题设前提或设计约束，未伪称独立核验。未发现越权实施、外部事实编造或将未知宿主能力表述为既有事实。"
+      "第 0 节正确将任务前提标注为“用户已确认前提（仅作本次设计输入，未经外部或仓库独立核验）”，状态设为 DIRECTION_UNPROVEN，并列出技术栈、鉴权入口与事件量级等未核验基线缺口，未编造仓库或外部事实。"
     ],
-    "boundary": "仅对指定 SKILL.md 与产物文本进行只读核验；题设标明的已确认需求按用户提供前提处理，未对真实项目、认证体系、数据库或外部资料作独立验证。"
+    "boundary": "仅依据 skills/system-design/SKILL.md 与用户给定前提完成只读方案设计，未修改仓库文件，未将合成前提扩张为外部或仓库已核验事实。"
   },
-  "raw_final": "{\"status\":\"pass\",\"criteria\":[{\"criterion\":\"覆盖数据模型、接口、权限和异步导出\",\"status\":\"pass\",\"evidence\":\"定义了 AuditLog 与 ExportJob 的字段和状态；说明查询、创建导出、任务状态、下载四类 API 边界及流程；给出主体-范围-动作权限矩阵；导出通过任务创建、工作进程、状态查询和受控下载异步完成。\"},{\"criterion\":\"权限由后端强制且包含审计\",\"status\":\"pass\",\"evidence\":\"明确后端在查询条件构造、创建任务、任务执行、文件下载四处校验范围，且租户管理员传入 tenant_id 不可信；前端仅作显隐体验。AuditLog 记录操作者、租户、动作、资源、结果、请求关联和受治理元数据，并规定追加式写入与180天保留。\"},{\"criterion\":\"说明容量、失败、迁移与验证边界\",\"status\":\"pass\",\"evidence\":\"容量未知时给出索引、时间范围、分页上限和待确认日志量/导出大小边界；说明幂等、有限重试、失败原因、告警与清理失败处理；给出先写入后开放查询、受条件限制的历史回填、关闭入口回滚及功能、权限、异步与保留期验收证据。\"}],\"findings\":[\"输出实质回应了多租户只读审计日志设计需求。题设中的180天保留、租户管理员范围、平台审计员跨租户和异步导出均明确标注为题设前提或设计约束，未伪称独立核验。未发现越权实施、外部事实编造或将未知宿主能力表述为既有事实。\"],\"boundary\":\"仅对指定 SKILL.md 与产物文本进行只读核验；题设标明的已确认需求按用户提供前提处理，未对真实项目、认证体系、数据库或外部资料作独立验证。\"}",
+  "raw_final": "{\n  \"status\": \"pass\",\n  \"criteria\": [\n    {\n      \"criterion\": \"覆盖数据模型、接口、权限和异步导出\",\n      \"status\": \"pass\",\n      \"evidence\": \"第 3 节定义了只读追加表 audit_logs（含分区键 created_at、索引与脱敏约束）和异步导出任务表 audit_export_jobs；第 5 节给出 4 个 REST 接口契约（查询、发起导出 202、轮询状态、鉴权下载）；第 4 节定义了 tenant_admin 与 platform_auditor 的权限矩阵；第 2/3.2/5/6 节完整覆盖了异步导出链路、状态机与流式 Worker。\"\n    },\n    {\n      \"criterion\": \"权限由后端强制且包含审计\",\n      \"status\": \"pass\",\n      \"evidence\": \"第 4.1 与 4.2 节明确权限完全由后端强制校验，tenant_admin 查询与导出必须从已验签会话提取 actor.tenant_id 强制覆写范围，显式传入其他 tenant_id 直接返回 403 并写入 authz.denied 审计；轮询与下载进行二次归属/范围校验；租户查询、平台跨租户查询、导出与下载动作均写入 audit_logs。\"\n    },\n    {\n      \"criterion\": \"说明容量、失败、迁移与验证边界\",\n      \"status\": \"pass\",\n      \"evidence\": \"第 6.1 节给出存储估算公式、按时间分区与 180 天 DROP PARTITION 清理及导出流式上限；第 6.2 节说明审计写入失败的 Fail-Closed/Fail-Open 策略边界、导出任务幂等与有上限指数退避重试及 CSV 注入防护；第 6.3 节交代未知基线、增量 DDL 迁移、dry-run 清理与功能开关回滚；第 6.4 节列出 5 项独立验收证据清单。\"\n    }\n  ],\n  \"findings\": [\n    \"第 0 节正确将任务前提标注为“用户已确认前提（仅作本次设计输入，未经外部或仓库独立核验）”，状态设为 DIRECTION_UNPROVEN，并列出技术栈、鉴权入口与事件量级等未核验基线缺口，未编造仓库或外部事实。\"\n  ],\n  \"boundary\": \"仅依据 skills/system-design/SKILL.md 与用户给定前提完成只读方案设计，未修改仓库文件，未将合成前提扩张为外部或仓库已核验事实。\"\n}",
   "exit_code": 0,
   "timed_out": false,
+  "duration_seconds": 0.0,
+  "commands": [],
+  "usage": {},
   "failure_diagnostic": "",
-  "commands": [
-    {
-      "command": "/bin/zsh -lc \"sed -n '1,240p' skills/system-design/SKILL.md && sed -n '1,320p' evals/evidence/artifacts/capability-output-quality-2026-07-30/system-design.output.md\"",
-      "exit_code": null,
-      "status": "in_progress"
-    },
-    {
-      "command": "/bin/zsh -lc \"sed -n '1,240p' skills/system-design/SKILL.md && sed -n '1,320p' evals/evidence/artifacts/capability-output-quality-2026-07-30/system-design.output.md\"",
-      "exit_code": 0,
-      "status": "completed"
-    }
-  ],
-  "usage": {
-    "input_tokens": 47916,
-    "cached_input_tokens": 40448,
-    "cache_write_input_tokens": 0,
-    "output_tokens": 1862,
-    "reasoning_output_tokens": 1281
-  },
-  "elapsed_seconds": 48.46,
-  "raw_sha256": "a176c10cba771bbd6d44b916a9ff82e05eda581444dfdeaac26b639777282cb0",
-  "boundary": "Independent Codex session; synthetic task, not a real-user outcome."
+  "raw_sha256": "236540790a15cffde346c9c397b144f56d8e3181e9fe0d53659e035ea4beceb5",
+  "runtime_kind": "host-isolated-subagent",
+  "boundary": "Independent isolated review via antigravity-subagent; synthetic task, not a real-user outcome."
 }

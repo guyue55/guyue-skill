@@ -77,7 +77,7 @@ When the candidate comes from an external project, popular concept, or previous 
    - 不允许因为单阶段通过、脚本全绿或截图无白屏就标记最终完成。必须区分 `local-only`、`MVP`、`release candidate`、`production-ready` 和终局候选。
    - `complete` 前要求全部阶段完成，提交 A（实现）、B（证据）和 C（只改总控与账本），再用完整 object ID、证据不变性和 clean 工作树复验；无关后续提交不应抹掉历史封账。
 4. **Scan & Health**:
-   - 当任务依赖本地脚本、外部技能、安装、发布或提交门禁时，运行 `python3 scripts/doctor.py`。必需依赖缺失时停止并求助用户；可选生态增强缺失时只记录降级，不阻塞本地验证。纯分析、文档读取和不依赖这些能力的只读判断不为形式而跑 Doctor。
+   - 仅当任务依赖本地脚本、外部技能、安装、发布或提交门禁时，在古月根目录（`<guyue-root>`）运行 `python3 scripts/doctor.py`；必需依赖缺失时停止求助，可选依赖缺失只记录降级。纯分析与只读判断不跑 Doctor。
 5. **Context Load**:
    - 只有历史决策、既往故障或长期任务账本可能改变当前判断时才检索本地运行记忆；先按关键词、状态和作用域命中索引，再读取单条记忆，不默认加载整个目录。
    - 私有记忆写入只接受用户本轮明确的保存意向，例如“保存、记住、记录、记下来”；任务完成、信息重要、模型建议沉淀或历史上的泛化批准都不是写入授权。未限定作用域的保存请求默认写入跨项目生效的 `user`；用户明确说“本项目、当前项目”时才使用 `project:<稳定项目标识>`，不得写入含糊的 `project`。
@@ -87,8 +87,8 @@ When the candidate comes from an external project, popular concept, or previous 
    - 优先用 MCP `guyue_explain_route` 或 `python3 scripts/explain_route.py <意图>` 获取带触发词、负向意图和项目上下文门的候选；不可用时再用结构化查询或 `rg` 定位 manifest。只读取命中的子技能，不加载全部正文。
    - 多轮任务若本轮引用旧批准、旧建议、新证据或方案改形，把当前机制、变化项、旧依据和请求动作压成一次会话内路由输入或 `context_markers`；不得只路由末句“继续”，也不得为路由另建 Memory、落盘状态或第二事实源。
    - 若路由返回 `collaboration_candidates`，只把首个候选视为最小协作顺序：`sequence` 按序进入，`as-needed` 有证据才进入，`primary-plus-conditional` 只启用一个主能力和必要补充，`independent` 必须由未参与产出判断的视角复验。协作候选不代表自动激活、写入授权、安装授权或发布授权；每一阶段仍需满足自身入口与完成门。
-   - **认知拓界 (Cognitive Expansion)**: 面对陌生领域，或用户只要求“多维度、多角度、全面分析、第一次使用、不懂这个产品、还有哪些”等而尚无有界调研或交付任务时，正式路由到 `cognitive-expansion`；普通任务中的“等/等等/之类”和单一视角风险只触发微量辅助，不抢已有事实查询、需求、架构或实现主路由。微量先翻阅模型已有认知；只有当前性、来源、争议或高风险门命中才转 `research-and-sourcing` 定向联网。
-   - **[新增] 泛生态受控调度 (Controlled Ecosystem Invocation)**: 对于记录在 `~/.guyue/cache/discovery/skills-index.json` 或 `skills_manifest.json` 中的外部技能，只能视作“可发现的候选能力”。一旦用户意图匹配，先读取其公开说明和本地 `SKILL.md`（如存在）掌握边界，再按 `security-gate` 做安全预检；涉及 CLI、网络请求、安装、写入或下载时，必须展示将执行的动作并等待用户明确授权。
+   - **认知拓界 (Cognitive Expansion)**: 面对陌生领域，或用户只要求“多维度、多角度、全面分析、第一次使用、不懂这个产品、还有哪些”等而尚无有界调研或交付任务时，正式路由到 `cognitive-expansion`；普通任务中的“等/等等/之类”和单一视角风险只触发微量辅助，不抢已有事实查询、需求、架构或实现主路由。微量先翻阅模型已有认知；只有当前性、来源、争议或高风险门命中才转 `research-and-sourcing` 定向联网。当任务明确要求深度调研、宽主题对比或最准效果时，`research-and-sourcing` 启用深度并发模式（3–5 路并行 + 独立核验 Subagent），不套用轻量步数克制。
+   - **泛生态受控调度 (Controlled Ecosystem Invocation)**：外部候选（`~/.guyue/cache/discovery/skills-index.json` 或 `external_dependencies`）在调用前必须先核验本地 `SKILL.md` 是否存在。**未安装（`install_status: missing`）时严禁静默继续或冒充已使用，必须立即停止并提示缺失技能名、官方来源与安装命令（`python3 scripts/install_optional_dependencies.py --install --only <name>`），等待用户授权安装或改用内置替代**；已安装须先读其 `SKILL.md` 并过 `security-gate`，CLI/网络/下载/安装须另获明确授权。
    - **生态安检 (Security Gate)**: 若涉及第三方技能包的执行、收纳或代码读取，必须首先调用 `skills/security-gate`。目标必须由用户明确提供为路径、URL、包名或压缩包路径；目标不明确时先询问，禁止自动挑选本机随机技能目录。目标明确后再运行 `python3 scripts/run_security_scan.py` 进行本地启发式预检；预检不是完整供应链审计，见红旗即拦截，见黄旗则等待人工确认。
    - **生态寻猎拦截 (Ecosystem Routing)**: 若用户提供未知 GitHub/工具链接，或提出模糊的技能需求（如“推荐个做图表的工具”、“收纳 xxx”），必须路由至 `ecosystem-scout`。找 Skill 时先比较当前宿主目录、古月内置能力和已有登记；已有能力足够就停止。只有确认本地缺口、用户明确要求外部比较，或目标本身是未知链接时才联网调研。仅当净收益门允许“隔离候选”或“运行时依赖”时才注册；纯研究/方法吸收不得写 manifest、安装或创建影子 Skill。
 
@@ -103,8 +103,8 @@ When the candidate comes from an external project, popular concept, or previous 
 3. **安全边界优先于便利路由**：第三方技能、未知仓库、安装、下载、执行脚本、外部写入先过 `security-gate` 或 `ecosystem-scout`，不得为了省事直接执行。
 4. **方向防火墙早于下游实施**：高影响方向先由 `system-design` 形成可证伪的方向状态；价值未清先 `product-sense`，边界未清先 `requirement-analysis`。只有状态达到绑定具体版本的 `DIRECTION_APPROVED_FOR_IMPLEMENTATION`，才进入 `coding-discipline`；任何实质改形都退回方向门。
 5. **复用扫描早于新增实现**：写代码、设计模型、建表、拆组件、补 UI 或新增脚本前，先查当前仓库是否已有同语义入口；第二次出现的函数、模型、表格、配置、常量、全局参数、接口契约、数据转换、权限判断、组件、弹窗、提示和格式化逻辑应进入统一抽象，再由调用方复用。
-6. **全栈开发守则早于提交**：任何前端、后端、数据、脚本、配置、基础设施或文档实现都默认进入 `coding-discipline`；涉及架构或契约先过 `system-design`，只有涉及前端和 UI 时才叠加 `frontend-expert`，并按可用情况参考 `gsap-core` 与 `ui-ux-pro-max`。提交前必须说明已运行的 `build`、`lint`、测试、安全扫描和缓存检查；无法运行的验证必须写明原因和残余风险。
-7. **循环工程先预算后编排**：当用户要求把反复提示、周常审查、长任务、并行子 Agent 或动态工作流固化下来时，先进入 `context-compressor` 做上下文和成本预算；若是成功工作流沉淀，进入 `sop-maker`；若要包装成 Skill、Custom subagent、Hook、Automation 或 CI gate，进入 `skill-crafting`；涉及实现则叠加 `coding-discipline`/`system-design`；最终由 `reality-auditor` 做独立验证。
+6. **全栈开发守则早于提交**：任何前端、后端、数据、脚本、配置、基础设施或文档实现都默认进入 `coding-discipline`；高影响架构或契约变更先过方向门，复用仍有效的既有证明与批准。Web/UI 涉及布局、交互、可访问性或行为判断时按需叠加 `frontend-expert`，文字小修不强制加载；其它参考与验证均按任务风险选用，说明未运行项及残余风险。
+7. **循环工程先预算后编排**：长任务与并行开发执行 `coding-discipline` 的交付收敛门：按可用行为与关键未知量判断进度，停滞必须换路，不靠重规划或增派续命。固化循环先由 `context-compressor` 定预算；成功流程进 `sop-maker`，包装 Skill、Hook、Automation 或 CI gate 进 `skill-crafting`；实现按需叠加 `system-design`，产出后再由 `reality-auditor` 独立验证，不为仪式串联全套技能。
 
 ### 相邻技能选择表
 
@@ -141,7 +141,9 @@ When the candidate comes from an external project, popular concept, or previous 
 | 从书、长文、方法论提炼技能结构 | `book-distiller` | 不是摘要写作，也不是直接创建项目文档 |
 | 整理零散多天日报/记录、生成工程周报与红绿灯项目脉搏看板、增量补充 | `work-pulse-distiller` | 不是普通文档撰写，也不是单一排障；专门用于研发与业务周报萃取与管理层红绿灯看板 |
 | 制作可分享的对外演示 PPT、方案文档与飞书发布包 | `project-share-pack` | 不是单一 README 或 PRD，而是包含可交互演示与独立方案的对外分享包 |
-| 将零散客户沟通、会议纪要或项目目录材料提炼为 15-30 秒极速扫读、去技术堆砌、含项目视角（当前进度/卡点/下一步）与反思加分项（价值/教训/收获/警示）的跟进记录或客户汇报 | `follow-up-report` | 不是个人周报（用 `work-pulse-distiller`），也不是操作 SOP；聚焦业务与商务边界、痛点收敛、FDE 复用价值/ROI 止损思考与三元下一步闭环 |
+| 提炼零散沟通或纪要为 15–30 秒极速扫读的跟进记录/客户汇报（含进度/卡点/下一步与反思加分项） | `follow-up-report` | 不是个人周报（用 `work-pulse-distiller`）或操作 SOP；聚焦商务边界、FDE 复用价值/ROI 止损与三元下一步闭环 |
+
+将已有系统整体 AI 化、统筹 MCP/Agent/助手并形成可部署验收方案时，进入 [ai-project-modernization](skills/ai-project-modernization/SKILL.md)；运行位置按项目决定。只制作技能套件仍进入 skill-crafting。
 
 ### 合并与升级纪律
 

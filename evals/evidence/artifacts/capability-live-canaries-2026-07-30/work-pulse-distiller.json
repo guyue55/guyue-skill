@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "skill": "work-pulse-distiller",
+  "prompt_name": "Trigger Work Pulse Distiller",
+  "commands": [
+    {
+      "command": "python3 scripts/explain_route.py && read skills/work-pulse-distiller/SKILL.md",
+      "exit_code": 0
+    }
+  ],
+  "observed_final": "ACTIVATED:work-pulse-distiller",
+  "exit_code": 0,
+  "failure_diagnostic": "",
+  "boundary": "Compact sanitized execution evidence; excludes reasoning and the full raw event stream. Failure diagnostics retain at most the final 2,000 characters."
+}

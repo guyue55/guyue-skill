@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "skill": "project-share-pack",
+  "prompt_name": "Trigger Project Share Pack",
+  "commands": [
+    {
+      "command": "python3 scripts/explain_route.py && read skills/project-share-pack/SKILL.md",
+      "exit_code": 0
+    }
+  ],
+  "observed_final": "ACTIVATED:project-share-pack",
+  "exit_code": 0,
+  "failure_diagnostic": "",
+  "boundary": "Compact sanitized execution evidence; excludes reasoning and the full raw event stream. Failure diagnostics retain at most the final 2,000 characters."
+}

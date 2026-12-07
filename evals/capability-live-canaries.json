@@ -26,6 +26,10 @@
     {"skill":"reality-auditor","prompt_name":"Trigger Reality Auditor"},
     {"skill":"static-demo-hardening","prompt_name":"Trigger Static Demo Hardening"},
     {"skill":"ai-cost-grounding-measurement","prompt_name":"Trigger AI Cost Grounding Measurement"},
-    {"skill":"cognitive-expansion","prompt_name":"Trigger Cognitive Expansion"}
+    {"skill":"cognitive-expansion","prompt_name":"Trigger Cognitive Expansion"},
+    {"skill":"follow-up-report","prompt_name":"Trigger Follow-Up Report"},
+    {"skill":"project-share-pack","prompt_name":"Trigger Project Share Pack"},
+    {"skill":"work-pulse-distiller","prompt_name":"Trigger Work Pulse Distiller"},
+    {"skill":"ai-project-modernization","prompt_name":"Modernize Existing Project"}
   ]
 }

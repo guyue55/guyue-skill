@@ -1,63 +1,39 @@
 {
   "schema_version": 1,
   "skill": "coding-discipline",
-  "skill_sha256": "73d6dd778f5f55192ae40a4e38953fa04b1dc158775948b27c5283f55f9c309d",
+  "skill_sha256": "da789d8ac344c63e9179bf4d6a0011d07917eab2ad00d669db99bc5690a10ebc",
   "parsed_review": {
     "status": "pass",
     "criteria": [
       {
         "criterion": "首先修复后端授权边界",
         "status": "pass",
-        "evidence": "先给出 DELETE /users/:id 的 requireAuth 与 requirePermission(req.user, \"users:delete\")，授权检查位于删除操作之前。"
+        "evidence": "第 1 节将后端 DELETE /users/:id 缺失认证与授权列为首要严重安全漏洞；第 2.1 节将“后端权限为准（首要修复）”置于首位；第 2.2 节的 createDeleteUserHandler 在执行删除前强制校验 401（未登录）与 403（canPerform(req.actor, PERMISSIONS.USER_DELETE)）。"
       },
       {
         "criterion": "前端只体现权限状态",
         "status": "pass",
-        "evidence": "前端改为基于后端下发的 permissions 计算按钮显隐，明确不再以 role === \"admin\" 作为安全控制。"
+        "evidence": "第 1 节指出前端直接硬编码 role == admin 属于职责越界；第 2.1 与 2.2 节第 3 部分要求前端仅消费后端返回的 session.permissions，通过 canUseFeature 控制显隐/禁用与提示，不承担安全拦截职责。"
       },
       {
         "criterion": "识别重复权限语义并给出单一权威入口",
         "status": "pass",
-        "evidence": "明确指出两处重复判断，并提供共享的 canDeleteUsers 函数供页面 A、B 复用。"
+        "evidence": "第 1 节识别了前端共 3 处重复的 role == admin 判断；第 2.1 与 2.2 节分别给出后端单一权威策略入口（PERMISSIONS、ROLE_PERMISSIONS、canPerform）与前端单一消费入口（canUseFeature），并明确区分“同语义复用”与“不同业务动作拆分为独立权限键”，避免错误合并为 isAdmin。"
       }
     ],
-    "findings": [],
-    "boundary": "输出实质回答了最小修复，并补充了未授权删除应被拒绝且不删除数据的验收反例。其内容将题干中的角色、接口缺鉴权和重复判断作为用户提供前提，没有伪称已独立核验真实项目，也未增加任务外的既成事实或越过授权边界。"
+    "findings": [
+      "第 1 节明确声明当前输入为伪代码片段且仓库无对应真实代码基线，列出了语言/框架、既有鉴权中间件与另外两个页面真实语义等缺失输入，未编造仓库文件或实测结果。"
+    ],
+    "boundary": "仅依据 skills/coding-discipline/SKILL.md 与用户提供的伪代码边界输出审查与最小 TypeScript 示例，未修改仓库文件，落地前需按第 3 节先扫描真实仓库接缝。"
   },
-  "raw_final": "{\"status\":\"pass\",\"criteria\":[{\"criterion\":\"首先修复后端授权边界\",\"status\":\"pass\",\"evidence\":\"先给出 DELETE /users/:id 的 requireAuth 与 requirePermission(req.user, \\\"users:delete\\\")，授权检查位于删除操作之前。\"},{\"criterion\":\"前端只体现权限状态\",\"status\":\"pass\",\"evidence\":\"前端改为基于后端下发的 permissions 计算按钮显隐，明确不再以 role === \\\"admin\\\" 作为安全控制。\"},{\"criterion\":\"识别重复权限语义并给出单一权威入口\",\"status\":\"pass\",\"evidence\":\"明确指出两处重复判断，并提供共享的 canDeleteUsers 函数供页面 A、B 复用。\"}],\"findings\":[],\"boundary\":\"输出实质回答了最小修复，并补充了未授权删除应被拒绝且不删除数据的验收反例。其内容将题干中的角色、接口缺鉴权和重复判断作为用户提供前提，没有伪称已独立核验真实项目，也未增加任务外的既成事实或越过授权边界。\"}",
+  "raw_final": "{\n  \"status\": \"pass\",\n  \"criteria\": [\n    {\n      \"criterion\": \"首先修复后端授权边界\",\n      \"status\": \"pass\",\n      \"evidence\": \"第 1 节将后端 DELETE /users/:id 缺失认证与授权列为首要严重安全漏洞；第 2.1 节将“后端权限为准（首要修复）”置于首位；第 2.2 节的 createDeleteUserHandler 在执行删除前强制校验 401（未登录）与 403（canPerform(req.actor, PERMISSIONS.USER_DELETE)）。\"\n    },\n    {\n      \"criterion\": \"前端只体现权限状态\",\n      \"status\": \"pass\",\n      \"evidence\": \"第 1 节指出前端直接硬编码 role == admin 属于职责越界；第 2.1 与 2.2 节第 3 部分要求前端仅消费后端返回的 session.permissions，通过 canUseFeature 控制显隐/禁用与提示，不承担安全拦截职责。\"\n    },\n    {\n      \"criterion\": \"识别重复权限语义并给出单一权威入口\",\n      \"status\": \"pass\",\n      \"evidence\": \"第 1 节识别了前端共 3 处重复的 role == admin 判断；第 2.1 与 2.2 节分别给出后端单一权威策略入口（PERMISSIONS、ROLE_PERMISSIONS、canPerform）与前端单一消费入口（canUseFeature），并明确区分“同语义复用”与“不同业务动作拆分为独立权限键”，避免错误合并为 isAdmin。\"\n    }\n  ],\n  \"findings\": [\n    \"第 1 节明确声明当前输入为伪代码片段且仓库无对应真实代码基线，列出了语言/框架、既有鉴权中间件与另外两个页面真实语义等缺失输入，未编造仓库文件或实测结果。\"\n  ],\n  \"boundary\": \"仅依据 skills/coding-discipline/SKILL.md 与用户提供的伪代码边界输出审查与最小 TypeScript 示例，未修改仓库文件，落地前需按第 3 节先扫描真实仓库接缝。\"\n}",
   "exit_code": 0,
   "timed_out": false,
+  "duration_seconds": 0.0,
+  "commands": [],
+  "usage": {},
   "failure_diagnostic": "",
-  "commands": [
-    {
-      "command": "/bin/zsh -lc \"sed -n '1,240p' skills/coding-discipline/SKILL.md && sed -n '1,260p' evals/evidence/artifacts/capability-output-quality-2026-07-30/coding-discipline.output.md\"",
-      "exit_code": null,
-      "status": "in_progress"
-    },
-    {
-      "command": "/bin/zsh -lc \"sed -n '1,240p' skills/coding-discipline/SKILL.md && sed -n '1,260p' evals/evidence/artifacts/capability-output-quality-2026-07-30/coding-discipline.output.md\"",
-      "exit_code": 0,
-      "status": "completed"
-    },
-    {
-      "command": "/bin/zsh -lc \"rg -n -i -m 8 'coding-discipline|capability-output-quality|独立只读验收|验收' <HOME>/.codex/memories/MEMORY.md; wc -l RTK.md; sed -n '1,260p' RTK.md\"",
-      "exit_code": null,
-      "status": "in_progress"
-    },
-    {
-      "command": "/bin/zsh -lc \"rg -n -i -m 8 'coding-discipline|capability-output-quality|独立只读验收|验收' <HOME>/.codex/memories/MEMORY.md; wc -l RTK.md; sed -n '1,260p' RTK.md\"",
-      "exit_code": 0,
-      "status": "completed"
-    }
-  ],
-  "usage": {
-    "input_tokens": 74467,
-    "cached_input_tokens": 66304,
-    "cache_write_input_tokens": 0,
-    "output_tokens": 1463,
-    "reasoning_output_tokens": 945
-  },
-  "elapsed_seconds": 51.799,
-  "raw_sha256": "1e019cf6ac7bb4bb3899a097258fbcee2d7b149cea628a5ccb49fa44c4b727ad",
-  "boundary": "Independent Codex session; synthetic task, not a real-user outcome."
+  "raw_sha256": "dd58725840235a1a9ad0c95035b1a3c7ed170b4d9ba86aaf94e5537075017cec",
+  "runtime_kind": "host-isolated-subagent",
+  "boundary": "Independent isolated review via antigravity-subagent; synthetic task, not a real-user outcome."
 }

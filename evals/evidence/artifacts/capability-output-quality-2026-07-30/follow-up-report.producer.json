@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "skill": "follow-up-report",
+  "skill_sha256": "aa5f6198370ca535764dced45a1243af380f09cede01b930ef147629efeaa8ac",
+  "skill_file_read": true,
+  "output_artifact": "evals/evidence/artifacts/capability-output-quality-2026-07-30/follow-up-report.output.md",
+  "output_sha256": "76fbba2e52fe1ec074799ee27976e693d7c79676afaa5d36e2749e92d0a80094",
+  "exit_code": 0,
+  "timed_out": false,
+  "duration_seconds": 0.0,
+  "commands": [],
+  "usage": {},
+  "failure_diagnostic": "",
+  "raw_sha256": "76fbba2e52fe1ec074799ee27976e693d7c79676afaa5d36e2749e92d0a80094",
+  "runtime_kind": "host-isolated-subagent",
+  "runtime": "antigravity-subagent",
+  "boundary": "Ingested from isolated host/subagent execution; SHA-256 verified against current SKILL.md."
+}

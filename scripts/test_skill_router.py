@@ -297,6 +297,37 @@ def main() -> int:
         "unrelated ecosystem negatives must not suppress an explicitly requested external candidate",
     )
 
+    # 校验外部依赖缺失时必须暴露 install_status=missing、install_command 与 STOP 门禁
+    missing_external = resolve_routes(
+        manifest,
+        "用鲁班帮我审查和打磨一个 Skill，并检查女娲造人能力。",
+        local_capabilities=[],
+        limit=8,
+    )
+    luban_candidate = next(
+        item for item in missing_external["external_candidates"] if item["name"] == "luban"
+    )
+    require(
+        luban_candidate["install_status"] == "missing"
+        and luban_candidate.get("missing_gate") == "STOP_AND_PROMPT_INSTALL_OR_FALLBACK"
+        and "--only luban" in luban_candidate.get("install_command", ""),
+        "missing external dependencies must expose missing status, install command, and stop gate",
+    )
+    installed_external = resolve_routes(
+        manifest,
+        "用鲁班帮我审查和打磨一个 Skill。",
+        local_capabilities=[{"name": "luban", "path_available": True}],
+        limit=8,
+    )
+    luban_installed = next(
+        item for item in installed_external["external_candidates"] if item["name"] == "luban"
+    )
+    require(
+        luban_installed["install_status"] == "installed"
+        and "missing_gate" not in luban_installed,
+        "installed external dependencies must report installed without missing_gate",
+    )
+
     for contract in collaboration_contracts:
         result = resolve_routes(
             manifest,

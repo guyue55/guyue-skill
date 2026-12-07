@@ -56,11 +56,11 @@ Do not infer backend implementation from demo-review requests.
    - Interaction change
    - Runtime helper change
    - Verification target
-3. Implement with stable dimensions and reduced-motion support.
+3. Implement with stable dimensions, visible initial state, and `prefers-reduced-motion` support.
 4. Run demo checks.
-   - Existing smoke tests
+   - Existing smoke tests and `python3 scripts/ui_audit.py <target>` when applicable
    - Runtime integrity check if present
-   - Browser preview for desktop and mobile widths when feasible
+   - Browser preview for desktop and mobile widths (`390x844`) when feasible
    - Print/export path when export behavior changed
 5. Report exactly what was verified and what remains environment-dependent.
 

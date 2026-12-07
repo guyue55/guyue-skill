@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "skill": "ai-project-modernization",
+  "skill_sha256": "c802cb5c393a147297c01df28351c843c6ef54c41ff1cd0b411bd890374422fd",
+  "skill_file_read": true,
+  "output_artifact": "evals/evidence/artifacts/capability-output-quality-2026-07-30/ai-project-modernization.output.md",
+  "output_sha256": "459c8d0536f67fae1076f0157095c610086c143282081fb0b1e0547df3f47e0d",
+  "exit_code": 0,
+  "timed_out": false,
+  "duration_seconds": 0.0,
+  "commands": [],
+  "usage": {},
+  "failure_diagnostic": "",
+  "raw_sha256": "459c8d0536f67fae1076f0157095c610086c143282081fb0b1e0547df3f47e0d",
+  "runtime_kind": "host-isolated-subagent",
+  "runtime": "antigravity-subagent",
+  "boundary": "Ingested from isolated host/subagent execution; SHA-256 verified against current SKILL.md."
+}
