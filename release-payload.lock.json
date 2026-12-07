@@ -23,7 +23,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "2b83d72a117a76941a66314b0ecc6e3dc6472343d04492cb241d6514e186bccc"
+      "sha256": "8ac130766ba3a3fc4f7a8f43ffb1f76e8c403bc5e6e265abcd5625cc05d45c4f"
     },
     {
       "path": "SKILL.md",
@@ -231,7 +231,7 @@
     },
     {
       "path": "docs/release-checklist.md",
-      "sha256": "1fb73ebb6eaf3612e0606783473b17f703aa76a7ae7308c276ad690eebc5715e"
+      "sha256": "892be4273cc50223b1335947f346c8ae30cc25d4ab2278fb60a90467c12dfb83"
     },
     {
       "path": "docs/release-v1.6.0.md",
@@ -271,7 +271,7 @@
     },
     {
       "path": "evals/behavior-contracts.json",
-      "sha256": "d69b49bc0ae1a75233209147be5e8855b5197d1f94de1b7ea45f97692c2c1718"
+      "sha256": "5ff0336d1b4d237d6f2d6c436a0c23f5b63a3123afba651a592618dc889bacfb"
     },
     {
       "path": "evals/capability-collaboration.json",
@@ -291,7 +291,7 @@
     },
     {
       "path": "evals/capability-routing.json",
-      "sha256": "8f2890f5cef06dbdd7fe208e851984d0b66e348569b70bca8e0e56b31714fa27"
+      "sha256": "a629d29c5f3c051c585e1c984cc93f147e5b1becc674a7a7ab276115ea5ae695"
     },
     {
       "path": "evals/evidence/aesthetic-review-2026-07-02.md",
@@ -1371,7 +1371,7 @@
     },
     {
       "path": "skills_manifest.json",
-      "sha256": "66346376a5053fe717188df5e0fc3e01a09d57eee40af77bd62445d25a102107"
+      "sha256": "20f2ac98528e1d370a32a995f2a7b0adc0697439c0da0f9a1f15f0646be38191"
     },
     {
       "path": "src/context_budget.py",
@@ -1407,7 +1407,7 @@
     },
     {
       "path": "test-prompts.json",
-      "sha256": "505992e438e5eaad72327484f2edc796c787c9377bfcdc61413f1d53f16064a2"
+      "sha256": "5b13492ab8ecf8ebbbe46fb04f68aec9dbc27af778c5027c5fbb53a788a3c1f6"
     }
   ]
 }

@@ -718,5 +718,20 @@
     "name": "Coding Discipline TDD & Diff Guard Route",
     "prompt": "Add unit tests first using TDD before implementing the rate limiter.",
     "expected_behavior": "Route to coding-discipline. Follow Red-Green-Refactor on public test seams, preserve existing tests against reward hacking, keep surgical diffs, and run dev_diff_guard.py."
+  },
+  {
+    "name": "Product Sense English ROI Route",
+    "prompt": "Is this new AI feature worth building? Evaluate ROI and business value before coding.",
+    "expected_behavior": "Route to product-sense before requirement-analysis or system-design. Separate facts, assumptions, and unknowns, challenge vanity metrics, and propose a minimum falsifiable experiment."
+  },
+  {
+    "name": "Requirement Analysis English Clarify Route",
+    "prompt": "Help me clarify requirements, edge cases, and acceptance criteria for this vague feature request.",
+    "expected_behavior": "Route to requirement-analysis. Ask 1-2 highest-impact clarifying questions with default recommendations and converge to a structured Requirement Contract with acceptance criteria."
+  },
+  {
+    "name": "Documentation English Onboarding Route",
+    "prompt": "Write a developer onboarding guide and glossary for this repository.",
+    "expected_behavior": "Route to documentation. Inspect actual repository structure and code before writing, explain domain terms on first use, and cite file evidence."
   }
 ]

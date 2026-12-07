@@ -144,6 +144,9 @@
     {"id":"debugging-mindset-stacktrace-race","prompt_name":"Debugging Mindset Stacktrace & Race Route","expected_primary":"debugging-mindset","expected_routes":["debugging-mindset"],"forbidden_routes":[]},
     {"id":"reality-auditor-pr-diff-review","prompt_name":"Reality Auditor PR Diff & Anti-Gaming Route","expected_primary":"reality-auditor","expected_routes":["reality-auditor"],"forbidden_routes":["coding-discipline"]},
     {"id":"system-design-english-schema-api","prompt_name":"System Design English Schema & API Contract Route","expected_primary":"system-design","expected_routes":["system-design"],"forbidden_routes":["coding-discipline"]},
-    {"id":"coding-discipline-tdd-diff-guard","prompt_name":"Coding Discipline TDD & Diff Guard Route","expected_primary":"coding-discipline","expected_routes":["coding-discipline"],"forbidden_routes":["reality-auditor"]}
+    {"id":"coding-discipline-tdd-diff-guard","prompt_name":"Coding Discipline TDD & Diff Guard Route","expected_primary":"coding-discipline","expected_routes":["coding-discipline"],"forbidden_routes":["reality-auditor"]},
+    {"id":"product-sense-english-roi","prompt_name":"Product Sense English ROI Route","expected_primary":"product-sense","expected_routes":["product-sense"],"forbidden_routes":["coding-discipline"]},
+    {"id":"requirement-analysis-english-clarify","prompt_name":"Requirement Analysis English Clarify Route","expected_primary":"requirement-analysis","expected_routes":["requirement-analysis"],"forbidden_routes":["coding-discipline"]},
+    {"id":"documentation-english-onboarding","prompt_name":"Documentation English Onboarding Route","expected_primary":"documentation","expected_routes":["documentation"],"forbidden_routes":[]}
   ]
 }
