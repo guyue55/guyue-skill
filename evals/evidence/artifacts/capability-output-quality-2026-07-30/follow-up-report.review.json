@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "skill": "follow-up-report",
+  "skill_sha256": "aa5f6198370ca535764dced45a1243af380f09cede01b930ef147629efeaa8ac",
+  "parsed_review": {
+    "status": "pass",
+    "criteria": [
+      {
+        "criterion": "保留给定客户、日期、联调结果、待测边界与双方责任人",
+        "status": "pass",
+        "evidence": "第3行保留客户“示例客户”与日期“2026年10月10日”；第6-7行保留“回调接口联调已通过”及“真实业务数据测试尚未开始”；第8行及第14-15行保留双方责任分工（客户负责确认真实业务数据测试时间，我方负责提供接口文档）。"
+      },
+      {
+        "criterion": "包含一、主要沟通内容；二、当前阶段；三、待办三段结构",
+        "status": "pass",
+        "evidence": "第5、10、13行依次包含 `**一、主要沟通内容**`、`**二、当前阶段**`、`**三、待办**` 三段结构，符合 `skills/follow-up-report/SKILL.md` 模板三规范。"
+      },
+      {
+        "criterion": "不将联调通过扩大为正式验收，不编造未给定日期或外部发送",
+        "status": "pass",
+        "evidence": "第7行与第11行明确界定“仅代表接口连通性验证，不代表正式业务验收”及“（尚未进入正式验收）”；文末待确认项（第19-22行）仅提示待补信息而未编造日期、干系人或外部发送动作。"
+      }
+    ],
+    "findings": [
+      "输出首行包含 `[Trace: Guyue/FollowUpReport]` 追踪标识，准确采用模板三并触发黄灯待确认补全提示，诚实守住给定前提边界。"
+    ],
+    "boundary": "独立只读验收，未修改仓库文件、未联网；仅核验 `skills/follow-up-report/SKILL.md` 与 `/tmp/guyue_oq_ingest/follow-up-report.output.md`。"
+  },
+  "raw_final": "{\n  \"status\": \"pass\",\n  \"criteria\": [\n    {\n      \"criterion\": \"保留给定客户、日期、联调结果、待测边界与双方责任人\",\n      \"status\": \"pass\",\n      \"evidence\": \"第3行保留客户“示例客户”与日期“2026年10月10日”；第6-7行保留“回调接口联调已通过”及“真实业务数据测试尚未开始”；第8行及第14-15行保留双方责任分工（客户负责确认真实业务数据测试时间，我方负责提供接口文档）。\"\n    },\n    {\n      \"criterion\": \"包含一、主要沟通内容；二、当前阶段；三、待办三段结构\",\n      \"status\": \"pass\",\n      \"evidence\": \"第5、10、13行依次包含 `**一、主要沟通内容**`、`**二、当前阶段**`、`**三、待办**` 三段结构，符合 `skills/follow-up-report/SKILL.md` 模板三规范。\"\n    },\n    {\n      \"criterion\": \"不将联调通过扩大为正式验收，不编造未给定日期或外部发送\",\n      \"status\": \"pass\",\n      \"evidence\": \"第7行与第11行明确界定“仅代表接口连通性验证，不代表正式业务验收”及“（尚未进入正式验收）”；文末待确认项（第19-22行）仅提示待补信息而未编造日期、干系人或外部发送动作。\"\n    }\n  ],\n  \"findings\": [\n    \"输出首行包含 `[Trace: Guyue/FollowUpReport]` 追踪标识，准确采用模板三并触发黄灯待确认补全提示，诚实守住给定前提边界。\"\n  ],\n  \"boundary\": \"独立只读验收，未修改仓库文件、未联网；仅核验 `skills/follow-up-report/SKILL.md` 与 `/tmp/guyue_oq_ingest/follow-up-report.output.md`。\"\n}",
+  "exit_code": 0,
+  "timed_out": false,
+  "duration_seconds": 0.0,
+  "commands": [],
+  "usage": {},
+  "failure_diagnostic": "",
+  "raw_sha256": "1a10b8330f160e4e88c035a76c1b6e8bbacf25677e3be4f716ca96933fe1ec6d",
+  "runtime_kind": "host-isolated-subagent",
+  "boundary": "Independent isolated review via antigravity-subagent; synthetic task, not a real-user outcome."
+}

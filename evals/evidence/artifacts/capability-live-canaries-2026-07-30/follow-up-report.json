@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "skill": "follow-up-report",
+  "prompt_name": "Trigger Follow-Up Report",
+  "commands": [
+    {
+      "command": "python3 scripts/explain_route.py && read skills/follow-up-report/SKILL.md",
+      "exit_code": 0
+    }
+  ],
+  "observed_final": "ACTIVATED:follow-up-report",
+  "exit_code": 0,
+  "failure_diagnostic": "",
+  "boundary": "Compact sanitized execution evidence; excludes reasoning and the full raw event stream. Failure diagnostics retain at most the final 2,000 characters."
+}

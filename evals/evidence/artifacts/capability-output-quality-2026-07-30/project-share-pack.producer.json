@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "skill": "project-share-pack",
+  "skill_sha256": "678dd6a586158c6701c25a5e84fb7642f5af732d6b266db6c84350906149b7fc",
+  "skill_file_read": true,
+  "output_artifact": "evals/evidence/artifacts/capability-output-quality-2026-07-30/project-share-pack.output.md",
+  "output_sha256": "dbb963ccce8d956c7d643b9796aeb30e8ff68d0c9a1a950e6cf4731545e5b78c",
+  "exit_code": 0,
+  "timed_out": false,
+  "duration_seconds": 0.0,
+  "commands": [],
+  "usage": {},
+  "failure_diagnostic": "",
+  "raw_sha256": "dbb963ccce8d956c7d643b9796aeb30e8ff68d0c9a1a950e6cf4731545e5b78c",
+  "runtime_kind": "host-isolated-subagent",
+  "runtime": "antigravity-subagent",
+  "boundary": "Ingested from isolated host/subagent execution; SHA-256 verified against current SKILL.md."
+}

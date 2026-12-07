@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "skill": "ai-project-modernization",
+  "prompt_name": "Modernize Existing Project",
+  "commands": [
+    {
+      "command": "python3 scripts/explain_route.py && read skills/ai-project-modernization/SKILL.md",
+      "exit_code": 0
+    }
+  ],
+  "observed_final": "ACTIVATED:ai-project-modernization",
+  "exit_code": 0,
+  "failure_diagnostic": "",
+  "boundary": "Compact sanitized execution evidence; excludes reasoning and the full raw event stream. Failure diagnostics retain at most the final 2,000 characters."
+}

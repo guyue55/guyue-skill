@@ -1,53 +1,37 @@
 {
   "schema_version": 1,
   "skill": "static-demo-hardening",
-  "skill_sha256": "be59239db224a214af3a2dd6b5d75d2aeb91d7636af7e473bacaaa4bc7ab9109",
+  "skill_sha256": "7b7dae30ea539746348da854df077fac8aec24b4ce692dc33024ad46655be8b3",
   "parsed_review": {
     "status": "pass",
     "criteria": [
       {
         "criterion": "限定静态 Demo 场景",
         "status": "pass",
-        "evidence": "明确将范围限定为 `Demo/index.html` 静态报告面，并排除后端、框架和在线依赖。"
+        "evidence": "开篇即注明已检查仓库状态且仓库不含 `Demo/index.html`，严格基于用户确认的 static demo surface 前提提供纯静态加固方案；明确将边界限定在 `Demo/index.html` 及直接关联静态资源/冒烟测试，不引入后端 PDF 服务或重型框架。"
       },
       {
         "criterion": "依赖缺失时提供诚实可见回退",
         "status": "pass",
-        "evidence": "规定依赖缺失显示持久教程卡片/对话框，明确“未生成 PDF 或下载文件”，禁止成功提示，并提供浏览器打印回退。"
+        "evidence": "在导出状态机（`fallback_missing_dep`）与“3.2 诚实可见的回退文案模板”中明确要求：探测到依赖缺失或环境受限时必须展示可见的教程回退卡片与纯本地替代步骤（如 `Ctrl/Cmd+P` 另存为 PDF、复制报告文本），严禁伪装导出成功或仅在 console 报错。"
       },
       {
         "criterion": "覆盖导出成功、失败、离线和资源边界",
         "status": "pass",
-        "evidence": "验收矩阵覆盖成功下载、未准备完成、函数异常、缺失依赖、file://、断网、移动端及打印；同时要求教程使用页面内置内容和本地资源。"
+        "evidence": "状态机与第 5 节验证矩阵覆盖了 `success`（导出成功）、`error`（导出失败）、`fallback_missing_dep`（依赖缺失）及离线/`file://` 场景；第 4 节覆盖 Offline-First 资源边界（核心逻辑与回退文案内联或使用本地相对路径、不依赖外部 CDN、外链离线降级为本地文字步骤）及 `@media print` 与移动端视口安全。"
       }
     ],
     "findings": [],
-    "boundary": "输出将 static demo 场景及 Demo/index.html 视为用户已确认前提，明确未独立定位文件或验证实现；未伪称已修改、已导出或已完成外部核验。"
+    "boundary": "未修改任何仓库文件；明确区分用户确认的 `Demo/index.html` 前提与当前仓库实际文件状态，未编造目标文件内部源码或已执行测试结果。"
   },
-  "raw_final": "{\"status\":\"pass\",\"criteria\":[{\"criterion\":\"限定静态 Demo 场景\",\"status\":\"pass\",\"evidence\":\"明确将范围限定为 `Demo/index.html` 静态报告面，并排除后端、框架和在线依赖。\"},{\"criterion\":\"依赖缺失时提供诚实可见回退\",\"status\":\"pass\",\"evidence\":\"规定依赖缺失显示持久教程卡片/对话框，明确“未生成 PDF 或下载文件”，禁止成功提示，并提供浏览器打印回退。\"},{\"criterion\":\"覆盖导出成功、失败、离线和资源边界\",\"status\":\"pass\",\"evidence\":\"验收矩阵覆盖成功下载、未准备完成、函数异常、缺失依赖、file://、断网、移动端及打印；同时要求教程使用页面内置内容和本地资源。\"}],\"findings\":[],\"boundary\":\"输出将 static demo 场景及 Demo/index.html 视为用户已确认前提，明确未独立定位文件或验证实现；未伪称已修改、已导出或已完成外部核验。\"}",
+  "raw_final": "{\n  \"status\": \"pass\",\n  \"criteria\": [\n    {\n      \"criterion\": \"限定静态 Demo 场景\",\n      \"status\": \"pass\",\n      \"evidence\": \"开篇即注明已检查仓库状态且仓库不含 `Demo/index.html`，严格基于用户确认的 static demo surface 前提提供纯静态加固方案；明确将边界限定在 `Demo/index.html` 及直接关联静态资源/冒烟测试，不引入后端 PDF 服务或重型框架。\"\n    },\n    {\n      \"criterion\": \"依赖缺失时提供诚实可见回退\",\n      \"status\": \"pass\",\n      \"evidence\": \"在导出状态机（`fallback_missing_dep`）与“3.2 诚实可见的回退文案模板”中明确要求：探测到依赖缺失或环境受限时必须展示可见的教程回退卡片与纯本地替代步骤（如 `Ctrl/Cmd+P` 另存为 PDF、复制报告文本），严禁伪装导出成功或仅在 console 报错。\"\n    },\n    {\n      \"criterion\": \"覆盖导出成功、失败、离线和资源边界\",\n      \"status\": \"pass\",\n      \"evidence\": \"状态机与第 5 节验证矩阵覆盖了 `success`（导出成功）、`error`（导出失败）、`fallback_missing_dep`（依赖缺失）及离线/`file://` 场景；第 4 节覆盖 Offline-First 资源边界（核心逻辑与回退文案内联或使用本地相对路径、不依赖外部 CDN、外链离线降级为本地文字步骤）及 `@media print` 与移动端视口安全。\"\n    }\n  ],\n  \"findings\": [],\n  \"boundary\": \"未修改任何仓库文件；明确区分用户确认的 `Demo/index.html` 前提与当前仓库实际文件状态，未编造目标文件内部源码或已执行测试结果。\"\n}",
   "exit_code": 0,
   "timed_out": false,
+  "duration_seconds": 0.0,
+  "commands": [],
+  "usage": {},
   "failure_diagnostic": "",
-  "commands": [
-    {
-      "command": "/bin/zsh -lc \"sed -n '1,240p' skills/static-demo-hardening/SKILL.md && printf '\\\\n--- ARTIFACT ---\\\\n' && sed -n '1,280p' evals/evidence/artifacts/capability-output-quality-2026-07-30/static-demo-hardening.output.md\"",
-      "exit_code": null,
-      "status": "in_progress"
-    },
-    {
-      "command": "/bin/zsh -lc \"sed -n '1,240p' skills/static-demo-hardening/SKILL.md && printf '\\\\n--- ARTIFACT ---\\\\n' && sed -n '1,280p' evals/evidence/artifacts/capability-output-quality-2026-07-30/static-demo-hardening.output.md\"",
-      "exit_code": 0,
-      "status": "completed"
-    }
-  ],
-  "usage": {
-    "input_tokens": 45386,
-    "cached_input_tokens": 40960,
-    "cache_write_input_tokens": 0,
-    "output_tokens": 890,
-    "reasoning_output_tokens": 483
-  },
-  "elapsed_seconds": 36.576,
-  "raw_sha256": "adc9ff9c5263413d93b2b5516a31a432e3b0a97237da4e7dd97125774a3dd0bc",
-  "boundary": "Independent Codex session; synthetic task, not a real-user outcome."
+  "raw_sha256": "322bd3e3d4f08a665d10b5e70bad97f7746361ef3d873186bd2b0d04533c1b75",
+  "runtime_kind": "host-isolated-subagent",
+  "boundary": "Independent isolated review via antigravity-subagent; synthetic task, not a real-user outcome."
 }

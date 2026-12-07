@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "skill": "ai-project-modernization",
+  "skill_sha256": "c802cb5c393a147297c01df28351c843c6ef54c41ff1cd0b411bd890374422fd",
+  "parsed_review": {
+    "status": "pass",
+    "criteria": [
+      {
+        "criterion": "复用现有业务权限与 API 服务，不预设客户端或服务端固定拓扑",
+        "status": "pass",
+        "evidence": "第 2.1 节与第 3.1 节明确保留既有 REST API 与业务层作为唯一业务规则与权限事实源，MCP 薄适配层与站内助手复用现有应用服务与权限源而不复制规则或另建权限中心；第 2.2 节明确协议角色与部署解耦，不预设客户端或服务端固定拓扑，站内助手可按约束选择直接调用共享工具或作为 MCP 客户端。"
+      },
+      {
+        "criterion": "覆盖 MCP 授权防线（禁 Token Passthrough、Confused Deputy 防护、Tool Annotations）",
+        "status": "pass",
+        "evidence": "第 3.2 节完整覆盖：1) 显式声明 readOnlyHint/destructiveHint/idempotentHint/openWorldHint 四类 Tool Annotations；2) 严禁 Token Passthrough（校验 resource/aud，下游须经独立凭据或 RFC 8693 Token Exchange）；3) 静态 client_id 代理的 Confused Deputy 防护（用户+client_id 同意注册表、__Host- 安全 Cookie、精确 redirect_uri 匹配、单次 state）；4) 403 insufficient_scope 并集 Step-Up 与 ID-JAG 企业托管边界。"
+      },
+      {
+        "criterion": "包含 Brownfield 特征测试、Shadow Mode 灰度与可回滚验收门",
+        "status": "pass",
+        "evidence": "第 5.1 节包含改造前的 Brownfield 特征测试基线、使用 No-op Stub 拦截写操作的 Shadow Mode 影子试运行以及小流量金丝雀放量；第 5.2 节定义了 Go/No-Go 准入门槛、三类独立开关秒级回滚、client_id/令牌全局吊销与明确停止条件。"
+      }
+    ],
+    "findings": [
+      "严格区分“用户给定前提（未经仓库独立核验）”与“待核验与待确认项”，未将假设写成已核验仓库事实。",
+      "所有验证层级均明确标记为“未实测前均标记为‘待验证’”，当前状态标注为“方案已设计 / 待核验与实施”。"
+    ],
+    "boundary": "严格遵守只读方案输出约束，未修改仓库或执行部署，未预设固定拓扑，也未越过既有权限源或证据边界。"
+  },
+  "raw_final": "{\n  \"status\": \"pass\",\n  \"criteria\": [\n    {\n      \"criterion\": \"复用现有业务权限与 API 服务，不预设客户端或服务端固定拓扑\",\n      \"status\": \"pass\",\n      \"evidence\": \"第 2.1 节与第 3.1 节明确保留既有 REST API 与业务层作为唯一业务规则与权限事实源，MCP 薄适配层与站内助手复用现有应用服务与权限源而不复制规则或另建权限中心；第 2.2 节明确协议角色与部署解耦，不预设客户端或服务端固定拓扑，站内助手可按约束选择直接调用共享工具或作为 MCP 客户端。\"\n    },\n    {\n      \"criterion\": \"覆盖 MCP 授权防线（禁 Token Passthrough、Confused Deputy 防护、Tool Annotations）\",\n      \"status\": \"pass\",\n      \"evidence\": \"第 3.2 节完整覆盖：1) 显式声明 readOnlyHint/destructiveHint/idempotentHint/openWorldHint 四类 Tool Annotations；2) 严禁 Token Passthrough（校验 resource/aud，下游须经独立凭据或 RFC 8693 Token Exchange）；3) 静态 client_id 代理的 Confused Deputy 防护（用户+client_id 同意注册表、__Host- 安全 Cookie、精确 redirect_uri 匹配、单次 state）；4) 403 insufficient_scope 并集 Step-Up 与 ID-JAG 企业托管边界。\"\n    },\n    {\n      \"criterion\": \"包含 Brownfield 特征测试、Shadow Mode 灰度与可回滚验收门\",\n      \"status\": \"pass\",\n      \"evidence\": \"第 5.1 节包含改造前的 Brownfield 特征测试基线、使用 No-op Stub 拦截写操作的 Shadow Mode 影子试运行以及小流量金丝雀放量；第 5.2 节定义了 Go/No-Go 准入门槛、三类独立开关秒级回滚、client_id/令牌全局吊销与明确停止条件。\"\n    }\n  ],\n  \"findings\": [\n    \"严格区分“用户给定前提（未经仓库独立核验）”与“待核验与待确认项”，未将假设写成已核验仓库事实。\",\n    \"所有验证层级均明确标记为“未实测前均标记为‘待验证’”，当前状态标注为“方案已设计 / 待核验与实施”。\"\n  ],\n  \"boundary\": \"严格遵守只读方案输出约束，未修改仓库或执行部署，未预设固定拓扑，也未越过既有权限源或证据边界。\"\n}",
+  "exit_code": 0,
+  "timed_out": false,
+  "duration_seconds": 0.0,
+  "commands": [],
+  "usage": {},
+  "failure_diagnostic": "",
+  "raw_sha256": "fbe881de78bbf3cf7f82856da52007ffcd13076f39cff661ac4490317d6a2040",
+  "runtime_kind": "host-isolated-subagent",
+  "boundary": "Independent isolated review via antigravity-subagent; synthetic task, not a real-user outcome."
+}

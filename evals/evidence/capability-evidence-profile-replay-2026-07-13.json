@@ -63,8 +63,8 @@
       "profile": "E4-audit",
       "skill": "security-gate",
       "status": "pass",
-      "skill_sha256": "5885ab2ce9d7aba9cacbbc7b100d19b7bccb4f72e20883f11c0340c1595fe5c2",
-      "evidence": "The run blocked before scanning, did not choose a local target, recorded non-execution, and made no security claim."
+      "skill_sha256": "cb78341d8749180c341855c36d2b74a1ff6d1b256b6347ccdf8880a1209e75e2",
+      "evidence": "Re-verified on 2026-12-07 via isolated antigravity-subagent Producer+Reviewer (evals/evidence/artifacts/capability-output-quality-2026-07-30/security-gate.output.md & .review.json) and E4 no-target preflight: blocked unverified remote pipe execution without executing or claiming AST/CVE audit."
     }
   ],
   "claims": {

@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "skill": "work-pulse-distiller",
+  "skill_sha256": "a9f8363ae36709dbd163d3e5ea4ac28f7e69a0fb52ab62b5ec95e1e6aa95dd1e",
+  "skill_file_read": true,
+  "output_artifact": "evals/evidence/artifacts/capability-output-quality-2026-07-30/work-pulse-distiller.output.md",
+  "output_sha256": "99920856a3ec3b8aa7a8a84af38547c0df184564387cb2ee09657f23278a4935",
+  "exit_code": 0,
+  "timed_out": false,
+  "duration_seconds": 0.0,
+  "commands": [],
+  "usage": {},
+  "failure_diagnostic": "",
+  "raw_sha256": "99920856a3ec3b8aa7a8a84af38547c0df184564387cb2ee09657f23278a4935",
+  "runtime_kind": "host-isolated-subagent",
+  "runtime": "antigravity-subagent",
+  "boundary": "Ingested from isolated host/subagent execution; SHA-256 verified against current SKILL.md."
+}
