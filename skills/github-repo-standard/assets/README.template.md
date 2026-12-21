@@ -44,4 +44,4 @@ docs/       # 规范与手册
 - 安全上报：[SECURITY.md](./SECURITY.md) · 变更记录：[CHANGELOG.md](./CHANGELOG.md)
 
 ## 贡献与许可
-详见 [CONTRIBUTING.md](./CONTRIBUTING.md)。本项目采用 [Apache-2.0](./LICENSE) 许可（见 [NOTICE](./NOTICE)）。
+详见 [CONTRIBUTING.md](./CONTRIBUTING.md)。本项目采用 Apache-2.0（见根目录 `LICENSE`） 许可（见 `NOTICE`）。

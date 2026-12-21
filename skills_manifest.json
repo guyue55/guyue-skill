@@ -2285,7 +2285,7 @@
             "root_exposure": "explicit",
             "evidence_profile": "E2-change",
             "activation_policy": "model-or-explicit",
-            "live_canary_required": false
+            "live_canary_required": true
         }
     ],
     "external_dependencies": [
