@@ -34,7 +34,7 @@ license: Apache-2.0
    # 需要机器可读结果时加 --json
    ```
 2. **输出固定结构**：
-   - 脚本总览得分（`PASS / WARN / MISS`）与明细表；
+   - 脚本加权得分（`required=3` / `recommended=2` / `optional=0`，`PASS / WARN / MISS / INFO`；`INFO` 不计入分母、仅透明提示）与明细表；
    - 按 4 层归纳：**高优先（低风险可直接补） / 需容器或架构配合（禁盲改） / 按需可选 / GitHub 后台人工确认**。
 3. **只读边界**：未获写入授权前不改目标仓库文件、不推送、不改后台 Settings。
 
