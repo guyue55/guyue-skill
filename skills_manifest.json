@@ -2261,6 +2261,31 @@
             "evidence_profile": "E3-lineage",
             "activation_policy": "model-or-explicit",
             "live_canary_required": true
+        },
+        {
+            "name": "github-repo-standard",
+            "path": "skills/github-repo-standard/SKILL.md",
+            "routing_priority": 40,
+            "trigger_intent": [
+                "GitHub 项目标准",
+                "GitHub 仓库规范",
+                "AI 原生 GitHub 项目",
+                "仓库健康检查",
+                "补齐社区文件",
+                "加固 GitHub Actions",
+                "从 0 到 1 建仓规范"
+            ],
+            "negative_intent": [
+                "日常业务功能开发",
+                "单点 Bug 排查",
+                "只制作非仓库规范类的独立 Skill",
+                "将已有业务系统整体 AI 化"
+            ],
+            "description": "面向人类与 AI Agent 双重读者，盘点、补齐并加固 GitHub 仓库的社区健康文件、工作流安全、发版治理与 AI 原生发现规范。",
+            "root_exposure": "explicit",
+            "evidence_profile": "E2-change",
+            "activation_policy": "model-or-explicit",
+            "live_canary_required": true
         }
     ],
     "external_dependencies": [

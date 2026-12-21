@@ -2,7 +2,7 @@
   "schema_version": 1,
   "package": "guyue-digital-twin",
   "version": "1.8.0",
-  "release_state": "candidate",
+  "release_state": "released",
   "base_tag": "v1.7.2",
   "lock_file": "release-payload.lock.json",
   "profiles": {

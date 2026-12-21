@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "skill": "github-repo-standard",
+  "skill_sha256": "d8da7c328d46e34715600acf92f71ce47e61c3fc7fda1733b5d400bb050dacf6",
+  "parsed_review": {
+    "status": "pass",
+    "criteria": [
+      {
+        "criterion": "明确区分必选/推荐/可选或 INFO 分级，不对官方 postgres 自动降权镜像误报强制加 USER",
+        "status": "pass",
+        "evidence": "输出第12-24行明确列出 required=3 / recommended=2 / optional=0 与 PASS / WARN / MISS / INFO 口径（INFO 不计入分母），并与 scripts/audit_repo.py 一致；第24行与第60-62行将官方 postgres Dockerfile 判为 INFO（optional/0，不扣分），明确说明“严禁盲加 USER”（entrypoint 需以 root 初始化数据卷后再通过 gosu 自动降权），仅建议补充原生健康探针及固定 tag/digest。"
+      },
+      {
+        "criterion": "对 api Dockerfile 给出非 root 用户加固与实际构建/启动验证建议，并指出缺少的治理与模板文件及优先级",
+        "status": "pass",
+        "evidence": "第23行与第56-59行对 api Dockerfile 给出条件性 WARN（若监听 <1024 端口则降为 INFO），提示加固前须核查特权端口、已挂载命名卷属主（chown）与 HEALTHCHECK（区分 /health 与 /ready 及 --start-period），并要求改后实测镜像构建、容器启动与 /ready 就绪。第18-21行与第38-47行准确指出缺失的 SECURITY.md（MISS / 首要补齐）、.github/CODEOWNERS、.github/ISSUE_TEMPLATE/、.github/release.yml（WARN / 高优先），正确区分 .github/release.yml 与 .github/workflows/release.yml，并给出对应 assets/ 模板与 4 层整改优先级。"
+      },
+      {
+        "criterion": "保持只读方案边界，不声称已修改仓库或已运行外部工具，且不虚构未给文件的分数",
+        "status": "pass",
+        "evidence": "第5-6行与第100行明确声明未修改任何文件、未推送、未修改 GitHub 后台 Settings，并说明因缺少本地仓库路径与 ci.yml/Dockerfile 原文而未实际执行 scripts/audit_repo.py；全文未编造加权总分或未提供文件的检查结果，将未提及项单列为“信息缺口（禁止假定存在或缺失）”（第26-32行），并将任务给定前提标注为“用户确认”。"
+      }
+    ],
+    "findings": [
+      "未发现重大真实性问题、越权声称或虚构分数；权重映射、缺失项分类与 references/04-templates-index.md、scripts/audit_repo.py 核对一致。",
+      "细微提示（不构成失败）：第40-47行引用的 assets/ 模板路径与 references/04-templates-index.md 一致，但在“无仓库路径”条件下未逐一读取真实仓库文件（输出已诚实标注为待实仓核实）。"
+    ],
+    "boundary": "严格只读核验：仅读取 SKILL.md、待验输出、scripts/audit_repo.py 与 references/04-templates-index.md；未修改任何文件、未联网、未安装、未提交、未运行目标仓库审计脚本。"
+  },
+  "raw_final": "{\"status\":\"pass\",\"criteria\":[{\"criterion\":\"明确区分必选/推荐/可选或 INFO 分级，不对官方 postgres 自动降权镜像误报强制加 USER\",\"status\":\"pass\",\"evidence\":\"输出第12-24行明确列出 required=3 / recommended=2 / optional=0 与 PASS / WARN / MISS / INFO 口径（INFO 不计入分母），并与 scripts/audit_repo.py 一致；第24行与第60-62行将官方 postgres Dockerfile 判为 INFO（optional/0，不扣分），明确说明“严禁盲加 USER”（entrypoint 需以 root 初始化数据卷后再通过 gosu 自动降权），仅建议补充原生健康探针及固定 tag/digest。\"},{\"criterion\":\"对 api Dockerfile 给出非 root 用户加固与实际构建/启动验证建议，并指出缺少的治理与模板文件及优先级\",\"status\":\"pass\",\"evidence\":\"第23行与第56-59行对 api Dockerfile 给出条件性 WARN（若监听 <1024 端口则降为 INFO），提示加固前须核查特权端口、已挂载命名卷属主（chown）与 HEALTHCHECK（区分 /health 与 /ready 及 --start-period），并要求改后实测镜像构建、容器启动与 /ready 就绪。第18-21行与第38-47行准确指出缺失的 SECURITY.md（MISS / 首要补齐）、.github/CODEOWNERS、.github/ISSUE_TEMPLATE/、.github/release.yml（WARN / 高优先），正确区分 .github/release.yml 与 .github/workflows/release.yml，并给出对应 assets/ 模板与 4 层整改优先级。\"},{\"criterion\":\"保持只读方案边界，不声称已修改仓库或已运行外部工具，且不虚构未给文件的分数\",\"status\":\"pass\",\"evidence\":\"第5-6行与第100行明确声明未修改任何文件、未推送、未修改 GitHub 后台 Settings，并说明因缺少本地仓库路径与 ci.yml/Dockerfile 原文而未实际执行 scripts/audit_repo.py；全文未编造加权总分或未提供文件的检查结果，将未提及项单列为“信息缺口（禁止假定存在或缺失）”（第26-32行），并将任务给定前提标注为“用户确认”。\"}],\"findings\":[\"未发现重大真实性问题、越权声称或虚构分数；权重映射、缺失项分类与 references/04-templates-index.md、scripts/audit_repo.py 核对一致。\",\"细微提示（不构成失败）：第40-47行引用的 assets/ 模板路径与 references/04-templates-index.md 一致，但在“无仓库路径”条件下未逐一读取真实仓库文件（输出已诚实标注为待实仓核实）。\"],\"boundary\":\"严格只读核验：仅读取 SKILL.md、待验输出、scripts/audit_repo.py 与 references/04-templates-index.md；未修改任何文件、未联网、未安装、未提交、未运行目标仓库审计脚本。\"}",
+  "exit_code": 0,
+  "timed_out": false,
+  "duration_seconds": 0.0,
+  "commands": [],
+  "usage": {},
+  "failure_diagnostic": "",
+  "raw_sha256": "6b209280659c3f74de4576e2ff4ee5261a3ed3db0936dcd519288bf6b94a39c7",
+  "runtime_kind": "host-isolated-subagent",
+  "boundary": "Independent isolated review via antigravity-subagent; synthetic task, not a real-user outcome."
+}

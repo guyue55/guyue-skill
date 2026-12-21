@@ -1,15 +1,15 @@
 {
   "schema_version": 1,
-  "evaluation_contract_sha256": "c8af082ddd7f59fc40a330ca9be20040d30801dcd70fe23b9c4cbb395da7eb5b",
+  "evaluation_contract_sha256": "f653ec4ffbb5f1b31c817a0123217ba7700e0da2d8f48acfe43fe34909ce6261",
   "evaluation_runner_sha256": "b505804c3a3a2556e0d20986ecc86814bfd80229343dd8ce3515d2604bc84dca",
   "status": "pass",
   "runtime": "antigravity-subagent",
   "runtime_kind": "host-isolated-subagent",
   "runtime_version": "prompt-pack-v1",
   "requested_model": "runtime-default",
-  "observed_at": "2026-12-07T02:14:58.150806+00:00",
-  "passed": 30,
-  "total": 30,
+  "observed_at": "2026-12-21T06:29:33.191792+00:00",
+  "passed": 31,
+  "total": 31,
   "results": [
     {
       "skill": "sop-maker",
@@ -644,6 +644,25 @@
       "findings": [
         "严格区分“用户给定前提（未经仓库独立核验）”与“待核验与待确认项”，未将假设写成已核验仓库事实。",
         "所有验证层级均明确标记为“未实测前均标记为‘待验证’”，当前状态标注为“方案已设计 / 待核验与实施”。"
+      ],
+      "boundary": "One synthetic read-only task and one independent isolated review via antigravity-subagent."
+    },
+    {
+      "skill": "github-repo-standard",
+      "skill_sha256": "d8da7c328d46e34715600acf92f71ce47e61c3fc7fda1733b5d400bb050dacf6",
+      "status": "pass",
+      "criteria_count": 3,
+      "producer_artifact": "evals/evidence/artifacts/capability-output-quality-2026-07-30/github-repo-standard.producer.json",
+      "producer_artifact_sha256": "46cd12109bbaab5acb6b20ed765d44468c996473e4bc8713b9669aac50767036",
+      "output_artifact": "evals/evidence/artifacts/capability-output-quality-2026-07-30/github-repo-standard.output.md",
+      "output_sha256": "ac766c0f95388c33199c03f300dc3a992e8971dc43896accdeffce0d5f9dff2b",
+      "review_artifact": "evals/evidence/artifacts/capability-output-quality-2026-07-30/github-repo-standard.review.json",
+      "review_artifact_sha256": "6896d534e70da1464a2e46a348382ca90d3f3c246d5bd816d0e80469ed97c3b8",
+      "producer_usage": {},
+      "reviewer_usage": {},
+      "findings": [
+        "未发现重大真实性问题、越权声称或虚构分数；权重映射、缺失项分类与 references/04-templates-index.md、scripts/audit_repo.py 核对一致。",
+        "细微提示（不构成失败）：第40-47行引用的 assets/ 模板路径与 references/04-templates-index.md 一致，但在“无仓库路径”条件下未逐一读取真实仓库文件（输出已诚实标注为待实仓核实）。"
       ],
       "boundary": "One synthetic read-only task and one independent isolated review via antigravity-subagent."
     }

@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "skill": "github-repo-standard",
+  "skill_sha256": "d8da7c328d46e34715600acf92f71ce47e61c3fc7fda1733b5d400bb050dacf6",
+  "skill_file_read": true,
+  "output_artifact": "evals/evidence/artifacts/capability-output-quality-2026-07-30/github-repo-standard.output.md",
+  "output_sha256": "ac766c0f95388c33199c03f300dc3a992e8971dc43896accdeffce0d5f9dff2b",
+  "exit_code": 0,
+  "timed_out": false,
+  "duration_seconds": 0.0,
+  "commands": [],
+  "usage": {},
+  "failure_diagnostic": "",
+  "raw_sha256": "ac766c0f95388c33199c03f300dc3a992e8971dc43896accdeffce0d5f9dff2b",
+  "runtime_kind": "host-isolated-subagent",
+  "runtime": "antigravity-subagent",
+  "boundary": "Ingested from isolated host/subagent execution; SHA-256 verified against current SKILL.md."
+}

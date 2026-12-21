@@ -145,6 +145,8 @@ When the candidate comes from an external project, popular concept, or previous 
 
 将已有系统整体 AI 化、统筹 MCP/Agent/助手并形成可部署验收方案时，进入 [ai-project-modernization](skills/ai-project-modernization/SKILL.md)；运行位置按项目决定。只制作技能套件仍进入 skill-crafting。
 
+对新建或存量 GitHub 仓库体检、补齐社区健康文件、加固 Actions/Dockerfile 或落地 AI 原生发现入口（`AGENTS.md` / `SKILL.md` / `llms.txt` / MCP `server.json`）时，进入 [github-repo-standard](skills/github-repo-standard/SKILL.md)。
+
 ### 合并与升级纪律
 
 - 只有当真实回放或 `test-prompts.json` 连续证明两个技能反复误触发、且步骤高度重复时，才考虑合并。

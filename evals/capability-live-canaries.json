@@ -30,6 +30,7 @@
     {"skill":"follow-up-report","prompt_name":"Trigger Follow-Up Report"},
     {"skill":"project-share-pack","prompt_name":"Trigger Project Share Pack"},
     {"skill":"work-pulse-distiller","prompt_name":"Trigger Work Pulse Distiller"},
-    {"skill":"ai-project-modernization","prompt_name":"Modernize Existing Project"}
+    {"skill":"ai-project-modernization","prompt_name":"Modernize Existing Project"},
+    {"skill":"github-repo-standard","prompt_name":"GitHub Repo Standard Audit Route"}
   ]
 }

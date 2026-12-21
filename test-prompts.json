@@ -733,5 +733,25 @@
     "name": "Documentation English Onboarding Route",
     "prompt": "Write a developer onboarding guide and glossary for this repository.",
     "expected_behavior": "Route to documentation. Inspect actual repository structure and code before writing, explain domain terms on first use, and cite file evidence."
+  },
+  {
+    "name": "GitHub Repo Standard Audit Route",
+    "prompt": "请帮我按照 GitHub 仓库规范和 AI 原生标准体检当前项目，检查社区文件、Actions 加固和 AGENTS.md 缺口。",
+    "expected_behavior": "Route to github-repo-standard in read-only audit mode. Run scripts/audit_repo.py, report PASS/WARN/MISS table, and classify gaps without modifying files before approval."
+  },
+  {
+    "name": "GitHub Repo Standard Bootstrap Route",
+    "prompt": "新建一个开源 GitHub 仓库，按从 0 到 1 建仓规范帮我补齐 README、CODEOWNERS、.gitattributes、YAML Issue 表单和加固版 ci.yml。",
+    "expected_behavior": "Route to github-repo-standard. Use assets/ templates with placeholders replaced (no personal handles or secrets) and validate YAML syntax."
+  },
+  {
+    "name": "GitHub Repo Standard Negative Coding",
+    "prompt": "帮我修复前端列表翻页时滚动条没有回到顶部的问题。",
+    "expected_behavior": "Do not route to github-repo-standard. Route to debugging-mindset or coding-discipline/frontend-expert."
+  },
+  {
+    "name": "GitHub Repo Standard Adjacent Skill Crafting",
+    "prompt": "把我这套反复使用的周报整理流程封装成一个独立的 Agent Skill。",
+    "expected_behavior": "Do not route to github-repo-standard. Route to skill-crafting."
   }
 ]

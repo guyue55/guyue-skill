@@ -1,8 +1,8 @@
 # Changelog
 
-## v1.8.0 - 2026-07-31
+## v1.8.0 - 2026-12-21
 
-Status: Candidate
+Status: Released
 
 ### Changed
 
@@ -11,11 +11,12 @@ Status: Candidate
 - Add a deterministic contract checker with positive and negative self-tests. Its visible claim boundary states that structural validity does not prove implementation, product maturity or runtime behavior.
 - Require the verifier to audit frozen contracts, anti-copying boundaries, executable acceptance evidence, independent checker ownership, loop stops and stage-specific maturity claims.
 - Treat “use Guyue to create a Skill” as a method choice rather than ownership transfer; require explicit owner, host, destination, install, publication and rollback decisions before writing.
+- Add `github-repo-standard` (31st built-in Skill) with 25 sanitized templates, zero-dependency `scripts/audit_repo.py` (weighted scoring + `INFO` tier for official DB auto-dropping images and workers), and `scripts/test_audit_repo.py`.
 - Keep Guyue self-contained through the root `SKILL.md`; missing `AGENTS.md` or `RTK.md` is not a warning or blocker and must not create a host adapter.
 
 ### Verification
 
-- Pending final release-candidate evidence refresh and full-suite replay.
+- `PYTHONDONTWRITEBYTECODE=1 bash scripts/test_suite.sh`: 15/15 gates passed (`31` skills, `151/151` routes, `254/254` near-misses, `567/567` internal triggers, `0` collisions, `live_activation_checks: 31/31`, `stale_output_quality_skills: []`, `warnings: []`, `errors: []`).
 
 ### Boundaries
 

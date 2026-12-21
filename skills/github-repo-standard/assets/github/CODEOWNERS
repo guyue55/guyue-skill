@@ -1,0 +1,7 @@
+# 默认全局负责人（复制后替换为你的组织团队或个人 Handle）
+* @<owner>
+
+# 关键发布、基础设施与授权边界
+/.github/workflows/ @<owner>
+/infra/ @<owner>
+/scripts/ @<owner>

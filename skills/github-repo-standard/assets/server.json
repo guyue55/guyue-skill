@@ -1,0 +1,31 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.<owner>/<repo>",
+  "title": "Your Project Name (<repo>)",
+  "description": "Short factual summary under 100 characters.",
+  "version": "0.1.0",
+  "repository": {
+    "url": "https://github.com/<owner>/<repo>",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://{domain}/mcp",
+      "variables": {
+        "domain": {
+          "description": "Your self-hosted hostname (e.g., app.example.com)",
+          "isRequired": true
+        }
+      },
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "OIDC Bearer JWT token (e.g., Bearer <token>)",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
