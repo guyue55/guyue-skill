@@ -138,21 +138,41 @@ def audit_repository(repo: pathlib.Path) -> dict:
             else:
                 results.append(CheckResult("actions", rel, "PASS", "permissions/concurrency/timeout/persist-credentials 齐全"))
 
-    # Dockerfile HEALTHCHECK & 非 root USER 检查
+    # Dockerfile HEALTHCHECK & 非 root USER 检查（识别官方自动降权 DB 镜像与无 HTTP 端口 Worker）
+    db_entrypoint_re = re.compile(
+        r"^FROM\s+(?:docker\.io/)?(?:library/)?(?:pgvector/pgvector|postgres|mysql|mariadb|redis|mongo)[:@/\s]",
+        re.M | re.I,
+    )
     for df in sorted(repo.rglob("Dockerfile")):
         if any(part in {"node_modules", ".venv", ".git"} for part in df.parts):
             continue
         text = _read_text(df)
         rel = str(df.relative_to(repo))
+        final_stage = text.split("\nFROM ")[-1] if "\nFROM " in text else text
+        is_db_image = bool(db_entrypoint_re.search(f"FROM {final_stage}" if not final_stage.lstrip().startswith("FROM ") else final_stage))
+        has_expose = bool(re.search(r"^\s*EXPOSE\s+", final_stage, re.M))
+        is_worker = not has_expose and bool(re.search(r"\b(worker|taskiq|celery)\b", final_stage, re.I))
+        has_hc = "HEALTHCHECK" in final_stage
+        has_non_root = bool(re.search(r"^\s*USER\s+(?!root\b)\S+", final_stage, re.M))
         issues = []
-        if "HEALTHCHECK" not in text:
-            issues.append("缺 HEALTHCHECK")
-        if not re.search(r"^\s*USER\s+(?!root\b)\S+", text, re.M):
-            issues.append("缺非 root USER")
+        notes = []
+        if not has_hc:
+            if is_worker:
+                notes.append("无 HTTP 端口 Worker，免 HTTP HEALTHCHECK")
+            elif is_db_image:
+                notes.append("官方 DB 镜像（建议在 Compose 或镜像内配原生探针）")
+            else:
+                issues.append("缺 HEALTHCHECK")
+        if not has_non_root:
+            if is_db_image:
+                notes.append("官方 DB 镜像由 entrypoint 自动降权（勿盲加 USER）")
+            else:
+                issues.append("缺非 root USER")
         if issues:
-            results.append(CheckResult("docker", rel, "WARN", "；".join(issues)))
+            results.append(CheckResult("docker", rel, "WARN", "；".join(issues + notes)))
         else:
-            results.append(CheckResult("docker", rel, "PASS", "HEALTHCHECK 与非 root USER 齐全"))
+            detail = "；".join(notes) if notes else "HEALTHCHECK 与非 root USER 齐全"
+            results.append(CheckResult("docker", rel, "PASS", detail))
 
     passed = sum(1 for r in results if r.status == "PASS")
     warned = sum(1 for r in results if r.status == "WARN")

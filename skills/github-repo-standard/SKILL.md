@@ -48,6 +48,8 @@ license: Apache-2.0
 | 异常 / 冲突 | 处置方式 |
 | :--- | :--- |
 | `Dockerfile` 监听特权端口（如 `80`） | 禁止盲加非 root `USER`；注明须同步改端口（如 `8080`）与代理配置并实测镜像启动。 |
+| 官方 DB 镜像（`postgres`/`pgvector` 等） | 入口须以 `root` 初始化卷后自动 `gosu` 降权，**严禁盲加 `USER`**。 |
+| 已有命名卷的服务切非 root `USER` | 升级前须确认卷内既有文件属主（避免写缓存时报 `PermissionError`），并在迁移说明中附 `chown`。 |
 | 计划开启 GitHub **Immutable Releases** | 先确认 `release.yml` 走 `Draft → 上传资产 → Publish` 两步流程，否则发版会中断。 |
 | 锁文件版本更新（如 `uv.lock`） | 严禁全局替换 `version = "..."`，必须按 `name = "<local-pkg>"` 精准匹配防撞号。 |
 | `GITHUB_TOKEN` 创建的 Release 未触发下游 | 改用 `workflow_call` 在 `release.yml` 末尾串联后续发布任务。 |
