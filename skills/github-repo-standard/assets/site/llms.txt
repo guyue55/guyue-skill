@@ -1,0 +1,9 @@
+# Your Project Name
+
+> One-sentence summary of what the project does and who it is for.
+
+## Docs
+
+- [Quick Start & Skill](https://raw.githubusercontent.com/<owner>/<repo>/main/skills/<skill-name>/SKILL.md): Agent-ready setup and integration guide
+- [OpenAPI Spec](https://<owner>.github.io/<repo>/openapi.json): Complete HTTP API contract
+- [Release Guide](https://github.com/<owner>/<repo>/blob/main/docs/releasing.md): SemVer release checklist

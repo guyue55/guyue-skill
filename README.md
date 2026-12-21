@@ -194,6 +194,7 @@ bash scripts/test_suite.sh
 - 📦 **项目分享包 (project-share-pack)**：为内部/外部交付生成兼具网页演示与文档的证据型分享材料，并适配飞书发布规范。
 - **跟进汇报 (follow-up-report)**：将已有客户沟通整理为沟通内容、当前阶段和待办，关键信息缺失时追问，不编造进展或承诺。
 - 🤖 **项目 AI 化改造 (ai-project-modernization)**：统筹已有业务系统的 Agent、MCP（2026-07-28 授权与安全边界）、特征测试、Shadow Mode 与分层验收落地，不预设客户端/服务端拓扑。
+- 🏗️ **GitHub 仓库标准与 AI 原生规范 (github-repo-standard)**：内置零依赖体检脚本 `audit_repo.py` 与 25 份脱敏开箱模板，覆盖社区健康、Actions/Dockerfile 加固、发版治理与 AI 原生发现入口。
 
 ## 能力路由：相邻能力怎么选
 

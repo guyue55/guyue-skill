@@ -1,0 +1,18 @@
+# 环境变量与私钥（严禁入库）
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# 依赖、虚拟环境与构建产物
+node_modules/
+.venv/
+dist/
+build/
+__pycache__/
+*.pyc
+
+# 本地临时与系统文件
+tmp/
+.DS_Store

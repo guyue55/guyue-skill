@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      # 生产级仓库推荐替换为完整 40 位 Commit SHA + 版本注释（可用 pinact 强校验）
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run repository checks
+        run: |
+          git diff --check
+          ./scripts/verify-all.sh
