@@ -25,8 +25,21 @@ Detect the host environment before running commands instead of assuming POSIX Ba
 
 ## 2. Quick Deployment
 
-1. Copy/generate `.env` with strong random secrets (`mode 0600`).
-2. Start services pinned to `<version>` (never `:latest`).
+0. **Clone repository** (skip if already inside the repo; on Windows run inside the WSL2 filesystem):
+   ```bash
+   git clone https://github.com/<owner>/<repo>.git
+   cd <repo>
+   ```
+1. Copy/generate `.env` with strong random secrets (`mode 0600`). Choose `PUBLIC_DOMAIN` / origin by target (ask the user if unclear):
+   - Local (no domain): keep `http://localhost` (no HTTPS cert required).
+   - Public server with a domain: `https://<your-domain>`.
+   - LAN / bare IP: `http://<ip>` works for startup, but browsers restrict Web Crypto (`subtle`) outside `localhost`/HTTPS (may affect OIDC PKCE login).
+2. Pull prebuilt images and start services pinned to `<version>` (never `:latest`); pass `--no-build` on services with prebuilt images to prevent silent source-build fallback when the registry is unreachable (use `--build` only for local dev or offline builds):
+   ```bash
+   APP_VERSION=<version> docker compose --env-file .env pull <app-services>
+   APP_VERSION=<version> docker compose --env-file .env up -d --no-build
+   ```
+   *(PowerShell equivalent: `$env:APP_VERSION="<version>"; docker compose --env-file .env pull <app-services>; docker compose --env-file .env up -d --no-build`)*
 
 ## 3. Health & Readiness Checks
 
