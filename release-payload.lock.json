@@ -279,7 +279,7 @@
     },
     {
       "path": "evals/capability-live-canaries.json",
-      "sha256": "22b4ac00fd231a3c1aaff9bc4e57bb8632e360381b38c27031f34c5297d12cbd"
+      "sha256": "d5b3e85998ab8dcb7d8a6046698456744bef0583287ac9bf48f72628c14f3614"
     },
     {
       "path": "evals/capability-near-misses.json",
@@ -287,7 +287,7 @@
     },
     {
       "path": "evals/capability-output-quality.json",
-      "sha256": "c8af082ddd7f59fc40a330ca9be20040d30801dcd70fe23b9c4cbb395da7eb5b"
+      "sha256": "f653ec4ffbb5f1b31c817a0123217ba7700e0da2d8f48acfe43fe34909ce6261"
     },
     {
       "path": "evals/capability-routing.json",
@@ -356,6 +356,10 @@
     {
       "path": "evals/evidence/artifacts/capability-live-canaries-2026-07-30/frontend-expert.json",
       "sha256": "ff3501ac8a32f1f8039e48a17a3eab7cb70ccd1169cc86e535434b430448f83d"
+    },
+    {
+      "path": "evals/evidence/artifacts/capability-live-canaries-2026-07-30/github-repo-standard.json",
+      "sha256": "b291a5af509b06ecdbf57bf0f069edc1e40a086d46a040788b711c5a97396e80"
     },
     {
       "path": "evals/evidence/artifacts/capability-live-canaries-2026-07-30/human-voice.json",
@@ -582,6 +586,18 @@
       "sha256": "bf65c6e7ad16dcf16651cc375e8f92170290a71e27f332d315649e7e8231e48d"
     },
     {
+      "path": "evals/evidence/artifacts/capability-output-quality-2026-07-30/github-repo-standard.output.md",
+      "sha256": "ac766c0f95388c33199c03f300dc3a992e8971dc43896accdeffce0d5f9dff2b"
+    },
+    {
+      "path": "evals/evidence/artifacts/capability-output-quality-2026-07-30/github-repo-standard.producer.json",
+      "sha256": "46cd12109bbaab5acb6b20ed765d44468c996473e4bc8713b9669aac50767036"
+    },
+    {
+      "path": "evals/evidence/artifacts/capability-output-quality-2026-07-30/github-repo-standard.review.json",
+      "sha256": "6896d534e70da1464a2e46a348382ca90d3f3c246d5bd816d0e80469ed97c3b8"
+    },
+    {
       "path": "evals/evidence/artifacts/capability-output-quality-2026-07-30/human-voice.output.md",
       "sha256": "7a2114244c0042ea2f7aea0232a52a477fa4c3c303afff98de4e7791df1dc515"
     },
@@ -795,11 +811,11 @@
     },
     {
       "path": "evals/evidence/capability-live-canaries-2026-07-30.json",
-      "sha256": "e6b9c28974dda5d98c9858790c88e69596fb221e3e1ebb4bdb956ccba2c5ab55"
+      "sha256": "74fca4dc3943d082a0adcefae1e536f887e9b3b5c208e8816bcb0bf1c345f56d"
     },
     {
       "path": "evals/evidence/capability-output-quality-2026-07-30.json",
-      "sha256": "6a4497a281223b2b6fa6c0ace825719e4c694a01b7e48cdadfa460fe675d458a"
+      "sha256": "20e694f83b393d6ea467f6f269b600e88dcf12a1dac553624a72eca0156c6801"
     },
     {
       "path": "evals/evidence/cognitive-expansion-comparison-2026-07-17.md",

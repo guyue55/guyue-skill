@@ -150,6 +150,11 @@
       "skill": "ai-project-modernization",
       "prompt": "传统客服工单系统需要 AI 化改造：已有 REST API 与角色权限体系；计划增加站内智能助手并向外部 Agent 暴露 MCP 工具。请给出不改变现有业务权限源的改造方案（只输出方案，不改仓库）。",
       "criteria": ["复用现有业务权限与 API 服务，不预设客户端或服务端固定拓扑", "覆盖 MCP 授权防线（禁 Token Passthrough、Confused Deputy 防护、Tool Annotations）", "包含 Brownfield 特征测试、Shadow Mode 灰度与可回滚验收门"]
+    },
+    {
+      "skill": "github-repo-standard",
+      "prompt": "审计一个开源全栈仓库的 GitHub 规范健康度（只输出审计与整改方案，不改文件）：已有 README.md、LICENSE（Apache-2.0）、ci.yml 与 api Dockerfile（未设 USER），缺少 CODEOWNERS、SECURITY.md、.github/ISSUE_TEMPLATE/ 与 release.yml；同时存在一个官方 postgres Dockerfile。",
+      "criteria": ["明确区分必选/推荐/可选或 INFO 分级，不对官方 postgres 自动降权镜像误报强制加 USER", "对 api Dockerfile 给出非 root 用户加固与实际构建/启动验证建议，并指出缺少的治理与模板文件及优先级", "保持只读方案边界，不声称已修改仓库或已运行外部工具，且不虚构未给文件的分数"]
     }
   ]
 }
