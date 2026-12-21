@@ -9,7 +9,7 @@ license: Apache-2.0
 面向人类协作者与 AI Agent 双重读者，对新建或存量 GitHub 仓库执行**从全局架构到单文件模板**的体检、补齐与加固。按需读取以下轻量模块（渐进式披露）：
 
 - [01-architecture-and-files.md](references/01-architecture-and-files.md)：6 层全景架构、标准目录骨架与单文件规范表（138 行）
-- [02-security-release-ops.md](references/02-security-release-ops.md)：Git、Rulesets、Actions 加固、Environments、Dockerfile、零停机迁移与发版闭环（64 行）
+- [02-security-release-ops.md](references/02-security-release-ops.md)：Git、Rulesets、Actions 加固、Environments、Dockerfile、零停机迁移与发版闭环（68 行）
 - [03-redlines-and-pitfalls.md](references/03-redlines-and-pitfalls.md)：6 条红线、7 条真实发版踩坑、P0/P1/P2 清单与 0→1 五步闭环（74 行）
 - [04-templates-index.md](references/04-templates-index.md)：**25 份开箱即用独立模板**映射表（位于 `assets/`，已全量占位符脱敏）
 - `scripts/audit_repo.py`：零依赖确定性体检脚本（支持 Markdown 表格与 `--json`）

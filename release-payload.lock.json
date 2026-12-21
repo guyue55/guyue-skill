@@ -2,8 +2,8 @@
   "schema_version": 1,
   "package": "guyue-digital-twin",
   "version": "1.8.0",
-  "release_state": "released",
-  "base_tag": "v1.7.2",
+  "release_state": "development",
+  "base_tag": "v1.8.0",
   "files": [
     {
       "path": ".claude-plugin/marketplace.json",
@@ -899,7 +899,7 @@
     },
     {
       "path": "release-manifest.json",
-      "sha256": "446f8da3471f8f1069ba39568d4abe90b7f5535f627fe164924fd75fc88af00e"
+      "sha256": "cb996ec256bbbf7b23fcec0bc25ffe442cda8e1b9d93ca7ef8d1cceae4c8aca6"
     },
     {
       "path": "requirements.txt",
@@ -1271,7 +1271,7 @@
     },
     {
       "path": "skills/github-repo-standard/SKILL.md",
-      "sha256": "d8da7c328d46e34715600acf92f71ce47e61c3fc7fda1733b5d400bb050dacf6"
+      "sha256": "54adc720003fb86fd476381331b178b581ff09d67eed5d85eeb93ec93958f6e0"
     },
     {
       "path": "skills/github-repo-standard/assets/AGENTS.template.md",
@@ -1371,7 +1371,7 @@
     },
     {
       "path": "skills/github-repo-standard/assets/skills/SKILL.template.md",
-      "sha256": "60591397efb37cafa74539a7ebd7f627a2b5e846418b1d6e65aa9c3ff8528246"
+      "sha256": "17426f08ab710da50ee56442c8b73466774660156f1d2608becb99ba26df5345"
     },
     {
       "path": "skills/github-repo-standard/references/01-architecture-and-files.md",
@@ -1379,7 +1379,7 @@
     },
     {
       "path": "skills/github-repo-standard/references/02-security-release-ops.md",
-      "sha256": "6fcea9af18ace9de8b41c3f1478b7daf706bdce5a78ccf26eaaa9bf8ff2a2c7f"
+      "sha256": "c3b2dc82cd9aa63c5e463b9934ce493590561cdb9798708e66f18ea61e8ff8ad"
     },
     {
       "path": "skills/github-repo-standard/references/03-redlines-and-pitfalls.md",

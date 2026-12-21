@@ -43,7 +43,10 @@
 
 ### 5.4 运行时可观测性与运维底线（服务型项目）
 - **GitHub Environments 部署保护**：生产发布/部署 Job 绑定 `environment: production`，配置 **Required reviewers**（人工审批）、**Wait timer**、仅允许 `main` / `v*` 分支部署，并将生产密钥收口至 **Environment Secrets**。
-- **生产 `Dockerfile` 底线**：多阶段构建 + 多架构（`linux/amd64,linux/arm64`）+ **非 root `USER`** + 内置 `HEALTHCHECK`（含 `--start-period` 避免冷启动误杀）+ 绑定 `sha256` digest 部署。
+- **生产 `Dockerfile` 底线**：多阶段构建 + 原生双架构（`linux/amd64` + `linux/arm64`）+ **非 root `USER`** + 内置 `HEALTHCHECK`（含 `--start-period` 避免冷启动误杀）+ 绑定 `sha256` digest 部署。
+  - **推荐原生双架构构建方式（公开仓免费）**：GitHub Actions 使用 `ubuntu-24.04` 与 `ubuntu-24.04-arm` 并行原生构建（避免慢且易挂的 QEMU），通过 `push-by-digest=true` 与按架构隔离的 BuildKit GHA 缓存输出摘要，再经 `merge-manifest` 任务用 `docker buildx imagetools create` 合并为统一 OCI Image Index；前端构建阶段加 `FROM --platform=$BUILDPLATFORM` 加速。
+  - **双架构 SBOM/Provenance 关键避坑**：`anchore/sbom-action` 在多架构 Manifest List 上仅扫描当前 runner 原生架构；应改用 BuildKit 原生每架构 `sbom: true` + `provenance: mode=max`，并在 `merge-manifest` 阶段对合并后的 **OCI Index Digest** 执行 `actions/attest-build-provenance@v1`。
+  - **Windows 兼容说明**：基于 Linux 的容器栈在 Windows 上通过 Docker Desktop（WSL2 Linux 容器模式）原生拉取 `linux/amd64` 或 `linux/arm64`；**不要**尝试构建或声称支持 Windows Server 原生容器。
 - **零停机数据库迁移（Expand & Contract）**：禁止直接破坏性删改列；按 **Expand（新增兼容结构）→ 回填数据 → Switchover（切换读写）→ Contract（后续版本再删旧结构）** 分步演进，保证新旧版本滚动共存期向后兼容。
 - **文档体系（Diátaxis + MADR）**：中大型项目文档建议按 [Diátaxis](https://diataxis.fr/) 分为 `tutorials/`（入门学习）、`how-to/`（目标导向配方）、`reference/`（API/参数字典）、`explanation/`（架构与概念讨论）；重大架构取舍写入 `docs/adr/0001-*.md`（MADR 模板含 Context / Considered Options / Decision Outcome）。
 - 区分 **`/health`（存活探针：进程是否活着）** 与 **`/ready`（就绪探针：必需配置、数据库迁移与关键依赖是否全部达标）**；切流与验收以 `/ready` 为门槛。
@@ -54,10 +57,11 @@
 2. **重导契约**：更新 `openapi.json`（及路由数变更时同步 `site/llms.txt`）。
 3. **发版前门禁**：`check-version-sync.py --tag vX.Y.Z` + 锁文件 `--offline` 校验 + `git diff --check` + 全量测试构建。
 4. **提交 + 附注 Tag + 推送**：`git tag -a vX.Y.Z -m "Release vX.Y.Z"`，推送 `main` 与 Tag。
-5. **流水线串联**：`verify` → 构建推送带 Digest 的镜像（含 SPDX SBOM + SLSA v1 Provenance）→ `create-release` → 通过 `workflow_call` 调用 `publish-mcp.yml`。
+5. **流水线串联**：`verify` → 原生双架构并发构建 `publish-images`（`push-by-digest=true` + BuildKit 每架构 `sbom: true` / `provenance: mode=max`）→ `merge-manifest`（`docker buildx imagetools create` + 顶层 Index Digest `attest-build-provenance`）→ `create-release` → 通过 `workflow_call` 调用 `publish-mcp.yml`。
 6. **发版后全链路验收**：
    - `CI` / `Release` / `Pages` 全部 `success`；
-   - `gh attestation verify` 验证所有已发布容器镜像；
+   - `docker buildx imagetools inspect` 核对 `linux/amd64`、`linux/arm64`、各架构 `attestation-manifest` 及 `X.Y` / `latest` 标签摘要完全一致；
+   - `gh attestation verify` 验证所有已发布容器镜像（指向合并后的 OCI Index Digest）；
    - 核对 **`repo` / `live` / `pages` 三端 OpenAPI 摘要**完全一致；
    - 实测 Pages 各核心路由 `HTTP 200`、官方 MCP Registry 最新版本 `isLatest=True`、本机 `/ready` 就绪。
 
