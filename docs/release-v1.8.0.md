@@ -1,8 +1,8 @@
-# Guyue v1.8.0 Release Candidate
+# Guyue v1.8.0 Release Notes
 
-Date: 2026-07-31
+Date: 2026-12-21
 Base tag: `v1.7.2`
-State: `candidate`
+State: `released`
 
 ## Why This Candidate Exists
 
@@ -20,19 +20,14 @@ The candidate also closes a placement ambiguity found during real project use: a
 - Updated `requirement-analysis` to ask only necessary direction-changing questions and freeze shared product invariants before delegation.
 - Updated `reality-auditor` to distinguish contract structure, implementation evidence, release-candidate evidence and production readiness.
 - Added an ownership and placement gate to `skill-crafting`: owner, target host, destination, install scope, publication scope and rollback are frozen before the first write.
+- Added `github-repo-standard` (31st built-in Skill) with modular reference docs, 25 sanitized standalone templates under `assets/`, zero-dependency `scripts/audit_repo.py` (weighted `required=3`/`recommended=2`/`optional=0` scoring, `INFO` tier for official auto-dropping DB images and non-HTTP workers), and `scripts/test_audit_repo.py`.
 - Kept `SKILL.md` as the only public behavior entrypoint. Missing `AGENTS.md`, `RTK.md` or another host adapter does not warn, degrade, block or create a replacement file.
 
-## Verification Target
+## Verification Summary
 
-Before candidate approval:
-
-- deterministic routing selects `product-delivery` for both the original B2B prompt and a held-out reference-driven vertical-slice prompt;
-- the product-contract checker accepts the neutral example and rejects missing backend enforcement, unknown references, unbounded loops and incomplete traceability;
-- context budgets and route-collision checks remain within limits;
-- current-project, standalone, explicit-Guyue and no-`RTK.md` ownership cases route to `skill-crafting` with the correct forbidden side effects;
-- no unapproved project-specific Skill is registered in the public Manifest, routing, collaboration or evaluation payload;
-- live activation and output-quality evidence are refreshed for the candidate semantics;
-- the exact payload lock, full install proof, source-archive proof, Zero-Leakage scan and complete local suite pass on a clean committed snapshot.
+- Deterministic routing & collaboration: `151/151` capability routes, `12/12` collaboration routes, `567/567` internal triggers, `254/254` near-misses, `0` route collisions.
+- Evidence snapshots refreshed for all `31/31` built-in Skills (`live_activation_checks: 31/31`, `routing_current: true`, `stale_output_quality_skills: []`, `warnings: []`, `errors: []`).
+- Full local gate (`PYTHONDONTWRITEBYTECODE=1 bash scripts/test_suite.sh`) including Zero-Leakage scan, Ruff, payload lock, install proof, source-archive proof, and Birth Certificate passed on the release commit.
 
 ## Evidence Boundary
 

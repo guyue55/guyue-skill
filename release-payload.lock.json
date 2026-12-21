@@ -2,7 +2,7 @@
   "schema_version": 1,
   "package": "guyue-digital-twin",
   "version": "1.8.0",
-  "release_state": "candidate",
+  "release_state": "released",
   "base_tag": "v1.7.2",
   "files": [
     {
@@ -11,7 +11,7 @@
     },
     {
       "path": "CHANGELOG.md",
-      "sha256": "347779908bdcfe388657a0d2fd36e09a193e7def5fbcfd6a1f0235d305d2e213"
+      "sha256": "a194330476eb4b50422403ae190c7014df72783bc294299eba4548dff165cee1"
     },
     {
       "path": "GUYUE_PRINCIPLES.md",
@@ -23,7 +23,7 @@
     },
     {
       "path": "README.md",
-      "sha256": "c493df61a972dc39ae00f638ccb42aae1b5a08feb9366b37609a2499355545cd"
+      "sha256": "cb0b5affffaef68c7ad005d8e18d94c9e6fea3548070a6bd3a62db66d6944d03"
     },
     {
       "path": "SKILL.md",
@@ -251,7 +251,7 @@
     },
     {
       "path": "docs/release-v1.8.0.md",
-      "sha256": "40d519403b2ec493f158e614c74a6628d604b8e9c420222e8a79cf9dab27cbd0"
+      "sha256": "65413cf13ac7300522b46defccce6da2aecc2e39df18059592551471d785d1eb"
     },
     {
       "path": "docs/security.md",
@@ -899,7 +899,7 @@
     },
     {
       "path": "release-manifest.json",
-      "sha256": "2982a75b984a88f5ec87c3aaeb1d85f6fabb5cf9c3e10f6096c1d3c12a15d8de"
+      "sha256": "446f8da3471f8f1069ba39568d4abe90b7f5535f627fe164924fd75fc88af00e"
     },
     {
       "path": "requirements.txt",

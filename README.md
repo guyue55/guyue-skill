@@ -6,10 +6,10 @@
 
 ![Skill Badge](https://img.shields.io/badge/Agent_Skill-guyue-blue)
 ![Architecture](https://img.shields.io/badge/Architecture-Digital_Twin_Core_%2B_Specialties-success)
-![Status](https://img.shields.io/badge/Candidate-v1.8.0-orange)
+![Status](https://img.shields.io/badge/Release-v1.8.0-brightgreen)
 
 > [!NOTE]
-> 当前正式版本为 `v1.7.2`；开发分支正在验证 `v1.8.0` 候选。候选版把简单复合产品目标接入参考研究、产品契约、受控多 Agent 分工、独立验收和成熟度边界，并明确“使用 Guyue 制作 Skill”不等于把 Skill 纳入古月；它不把结构检查或强模型产出冒充成熟产品。
+> 当前正式版本为 `v1.8.0`（31 项内置 Skills）。本版本把简单复合产品目标接入参考研究、产品契约、受控多 Agent 分工、独立验收和成熟度边界，明确“使用 Guyue 制作 Skill”不等于把 Skill 纳入古月，并新增 `github-repo-standard` 子技能（含 `audit_repo.py` 加权体检脚本与 25 份脱敏模板）。
 
 > [!IMPORTANT]
 > 古月不是“完整的人”或万能自动化系统。它会主动完成边界明确、仓库内可逆的工作；公开发布、付费、凭证、权限扩大、不可逆迁移等高影响动作仍需绑定具体版本的授权。它不会把 AI 参与伪装成人工来源，也不会为了好听删除证据缺口或风险。
@@ -26,10 +26,10 @@ cd guyue-skill
 python3 scripts/try_guyue.py
 ```
 
-下面是当前 `v1.8.0` 候选的本地验货样例：
+下面是当前 `v1.8.0` 的本地验货样例：
 
 ```text
-[PASS] 包体 complete | v1.8.0 | 30 Skills
+[PASS] 包体 complete | v1.8.0 | 31 Skills
 1. static-demo-hardening | 证据: 静态 demo
 2. coding-discipline | 证据: PDF 导出
 项目边界: 静态 Demo 演示面未误触
@@ -149,7 +149,7 @@ bash scripts/test_suite.sh
 
 更完整的运行时安装路径见 [docs/installation.md](docs/installation.md)。安全边界见 [docs/security.md](docs/security.md)。评测方式见 [docs/evaluation.md](docs/evaluation.md)。
 
-长任务协议见 [docs/long-goal-protocol.md](docs/long-goal-protocol.md)，控制包字段见 [docs/templates/long-goal-control-pack.md](docs/templates/long-goal-control-pack.md)。当前候选证据见 [v1.8.0 候选说明](docs/release-v1.8.0.md) 和 [发布清单](docs/release-checklist.md#v180-candidate-evidence)；正式版本证据仍保留在 [v1.7.2 发布说明](docs/release-v1.7.2.md)。
+长任务协议见 [docs/long-goal-protocol.md](docs/long-goal-protocol.md)，控制包字段见 [docs/templates/long-goal-control-pack.md](docs/templates/long-goal-control-pack.md)。当前版本证据见 [v1.8.0 发布说明](docs/release-v1.8.0.md) 和 [发布清单](docs/release-checklist.md#v180-candidate-evidence)；历史版本证据保留在 [v1.7.2 发布说明](docs/release-v1.7.2.md)。
 
 ## 核心心智矩阵：1 个核心分身 + 30 个窄能力
 
@@ -395,14 +395,14 @@ guyue/
     └── video-extractor/
 ```
 
-## v1.8.0 候选证书
+## v1.8.0 发布证书
 
 ```text
 ┌───────────────────────────────────────────────┐
 │  出师证书 · 鲁班工坊                            │
 │                                               │
 │  作品：guyue (古月数字分身 v1.8.0)                │
-│  状态：Candidate Payload，尚未打 tag 或公开发布       │
+│  状态：Released Payload（31 项内置 Skills）      │
 │  打磨前：复合产品目标需要用户手工拼装协作链          │
 │  打磨后：参考、契约、检查器和成熟度边界形成闭环      │
 │  定位：Personal Agent Operating Layer            │
